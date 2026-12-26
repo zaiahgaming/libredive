@@ -259,12 +259,43 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
   });
 
   it('instantiates and wire-verifies EVERY SINGLE ONE of the 29 ProviderKinds', async () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(29);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(30);
     const verifiedProviders: ProviderKind[] = [];
 
     for (const kind of ALL_PROVIDER_KINDS) {
       const entry = PROVIDER_CATALOG[kind];
       const defaultModel = entry.defaultModels[0]?.id ?? 'custom-vlm-1';
+
+      // Local authenticated OpenAI Codex CLI (uses Node runner instead of direct HTTP endpoint)
+      if (kind === 'codex-cli') {
+        const { CodexCliAdapter } = await import('../adapters/codex-cli.js');
+        const cliAdapter = new CodexCliAdapter(
+          {},
+          {
+            async checkStatus() {
+              return { installed: true, authenticated: true, authMode: 'chatgpt' };
+            },
+            async *streamTurn() {
+              yield { type: 'text_delta', text: 'Codex CLI ok.' };
+              yield {
+                type: 'computer_action',
+                action: { kind: 'click', button: 'left', clicks: 1, x: 500, y: 500 },
+              };
+              yield { type: 'done' };
+            },
+          },
+        );
+        const chunks = await collect(
+          cliAdapter.streamTurn({
+            model: defaultModel,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hi' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'computer_action')).toBe(true);
+        verifiedProviders.push(kind);
+        continue;
+      }
 
       // Special in-browser WebGPU provider (no HTTP endpoint)
       if (kind === 'webgpu-browser') {
@@ -430,8 +461,8 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
       verifiedProviders.push(kind);
     }
 
-    expect(verifiedProviders).toHaveLength(29);
-    expect(new Set(verifiedProviders).size).toBe(29);
+    expect(verifiedProviders).toHaveLength(30);
+    expect(new Set(verifiedProviders).size).toBe(30);
   });
 
   it('enforces cloud/enterprise API key & config validation while permitting zero-key local & custom providers', async () => {

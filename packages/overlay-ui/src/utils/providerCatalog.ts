@@ -236,6 +236,21 @@ export const PROVIDER_CATALOG_METADATA: readonly ProviderMetadata[] = [
     recommendedModels: ['LiquidAI/LFM3-Omni-2B-ONNX-WebGPU', 'LiquidAI/LFM3-VL-2B-ONNX'],
     badge: 'ZERO-INSTALL WEBGPU',
   },
+  {
+    kind: 'codex-cli',
+    id: 'codex-cli',
+    label: 'OpenAI Codex CLI (Local Auth)',
+    category: 'local',
+    defaultBaseUrl: 'codex://local',
+    freeTier: true,
+    isLocal: true,
+    requiresApiKey: false,
+    supportsAudio: false,
+    supportsVision: true,
+    supportsNativeCua: false,
+    recommendedModels: ['default', 'gpt-5.3-codex', 'gpt-5-codex'],
+    badge: 'LOCAL AUTH',
+  },
 
   // Free-Tier Cloud & High-Speed Inference (10)
   {

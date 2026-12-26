@@ -1033,6 +1033,26 @@ export class SkydiveDaemon {
         return;
       }
 
+      // POST /api/providers/test (returns live healthCheck status + exact error details)
+      if (method === 'POST' && pathname === '/api/providers/test') {
+        const body = (await this.readJsonBody(req)) as { providerId?: string };
+        const providerId = typeof body?.providerId === 'string' ? body.providerId.trim() : '';
+        if (!providerId) {
+          this.sendJson(res, 400, { ok: false, error: 'providerId is required' });
+          return;
+        }
+        const status = await this.orchestrator.testProvider(providerId);
+        this.sendJson(res, status.ok ? 200 : 502, { ok: status.ok, status });
+        return;
+      }
+
+      // POST /api/cursor/test (glides separate AI cursor + click ripple without moving OS mouse)
+      if (method === 'POST' && pathname === '/api/cursor/test') {
+        const result = await this.orchestrator.testSeparateCursor();
+        this.sendJson(res, 200, result);
+        return;
+      }
+
       // POST /api/providers/auto-apply (Wave 17A: discover & apply recommended routing preset cleanly)
       if (method === 'POST' && pathname === '/api/providers/auto-apply') {
         const body = (await this.readJsonBody(req)) as {

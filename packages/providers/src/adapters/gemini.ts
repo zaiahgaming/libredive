@@ -115,12 +115,23 @@ export class GeminiAdapter implements ModelAdapter {
           name: string;
           displayName?: string;
           inputTokenLimit?: number;
+          supportedGenerationMethods?: string[];
         }>;
       };
       if (!Array.isArray(json.models)) {
         return getProviderCatalogEntry('gemini').defaultModels;
       }
-      return json.models.map((m) => {
+      const usable = json.models.filter((m) => {
+        if (!Array.isArray(m.supportedGenerationMethods) || m.supportedGenerationMethods.length === 0) {
+          return true;
+        }
+        return (
+          m.supportedGenerationMethods.includes('generateContent') ||
+          m.supportedGenerationMethods.includes('streamGenerateContent')
+        );
+      });
+      const list = usable.length > 0 ? usable : json.models;
+      return list.map((m) => {
         const cleanId = m.name.replace(/^models\//, '');
         return {
           id: cleanId,
@@ -144,21 +155,38 @@ export class GeminiAdapter implements ModelAdapter {
     signal?: AbortSignal,
   ): Promise<{ ok: boolean; latencyMs: number; error?: string }> {
     const start = Date.now();
-    const { signal: timeoutSignal, cleanup } = createTimeoutSignal(5_000, signal);
+    const apiKey = resolveApiKey(this.config);
+    if (!apiKey) {
+      return {
+        ok: false,
+        latencyMs: 0,
+        error: 'Missing Gemini API key. Paste your AI Studio key and click Save & Test.',
+      };
+    }
+    const { signal: timeoutSignal, cleanup } = createTimeoutSignal(6_000, signal);
     try {
       const res = await fetch(joinUrl(this.getBaseUrl(), '/models'), {
         headers: this.buildHeaders(),
         signal: timeoutSignal,
       });
       if (!res.ok) {
-        return { ok: false, latencyMs: Date.now() - start, error: `HTTP ${res.status}` };
+        const errText = await res.text().catch(() => '');
+        const detail = extractGeminiErrorMessage(errText, res.statusText);
+        return {
+          ok: false,
+          latencyMs: Date.now() - start,
+          error: redactSecrets(`HTTP ${res.status}: ${detail}`, [this.config.apiKey, apiKey]),
+        };
       }
       return { ok: true, latencyMs: Date.now() - start };
     } catch (err) {
       return {
         ok: false,
         latencyMs: Date.now() - start,
-        error: err instanceof Error ? err.message : String(err),
+        error: redactSecrets(err instanceof Error ? err.message : String(err), [
+          this.config.apiKey,
+          apiKey,
+        ]),
       };
     } finally {
       cleanup();
@@ -188,8 +216,39 @@ export class GeminiAdapter implements ModelAdapter {
 
     try {
       if (params.enableNativeComputerUse) {
-        yield* this.runInteractionsComputerUse(params, systemInstruction, contents, signal);
-        return;
+        // Attempt Interactions Computer Use, but if the endpoint/model returns 400/404
+        // (schema or model mismatch on free/standard keys), fall back cleanly to standard
+        // :streamGenerateContent?alt=sse on the SAME real Gemini model!
+        let sawOutput = false;
+        let retryWithStandard = false;
+        let lastError: StreamChunk | null = null;
+        for await (const chunk of this.runInteractionsComputerUse(
+          params,
+          systemInstruction,
+          contents,
+          signal,
+        )) {
+          if (
+            chunk.type === 'error' &&
+            !sawOutput &&
+            (chunk.error?.statusCode === 400 || chunk.error?.statusCode === 404)
+          ) {
+            retryWithStandard = true;
+            lastError = chunk;
+            break;
+          }
+          if (chunk.type === 'text_delta' || chunk.type === 'tool_call' || chunk.type === 'computer_action') {
+            sawOutput = true;
+          }
+          yield chunk;
+        }
+        if (!retryWithStandard) {
+          return;
+        }
+        if (!params.model) {
+          if (lastError) yield lastError;
+          return;
+        }
       }
 
       const body: Record<string, unknown> = {
@@ -210,7 +269,7 @@ export class GeminiAdapter implements ModelAdapter {
             functionDeclarations: params.tools.map((t) => ({
               name: t.name,
               description: t.description,
-              parameters: t.parameters,
+              parameters: sanitizeGeminiSchema(t.parameters),
             })),
           },
         ];
@@ -227,7 +286,8 @@ export class GeminiAdapter implements ModelAdapter {
       if (!res.ok) {
         const errText = await res.text().catch(() => '');
         const retryTag = formatRetryAfterTag(res.headers.get('retry-after'));
-        const safeErr = redactSecrets(errText || res.statusText, [
+        const detail = extractGeminiErrorMessage(errText, res.statusText);
+        const safeErr = redactSecrets(detail, [
           this.config.apiKey,
           resolveApiKey(this.config),
         ]);
@@ -517,6 +577,54 @@ export class GeminiAdapter implements ModelAdapter {
       contents,
     };
   }
+}
+
+function extractGeminiErrorMessage(rawText: string, fallback: string): string {
+  const trimmed = rawText.trim();
+  if (!trimmed) return fallback || 'Request failed';
+  try {
+    const parsed = JSON.parse(trimmed) as { error?: { message?: string; status?: string } };
+    if (parsed?.error?.message) {
+      return parsed.error.status
+        ? `${parsed.error.status}: ${parsed.error.message}`
+        : parsed.error.message;
+    }
+  } catch {
+    // Non-JSON response body
+  }
+  return trimmed.slice(0, 320);
+}
+
+/**
+ * Strips JSON Schema metadata keys rejected by Gemini REST `functionDeclarations.parameters`
+ * (`additionalProperties`, `$schema`, `$id`, `default`) while preserving structure.
+ */
+function sanitizeGeminiSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) {
+    return schema.map(sanitizeGeminiSchema);
+  }
+  if (!schema || typeof schema !== 'object') {
+    return schema;
+  }
+  const src = schema as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(src)) {
+    if (k === 'additionalProperties' || k === '$schema' || k === '$id' || k === 'default') {
+      continue;
+    }
+    if (k === 'properties' && v && typeof v === 'object' && !Array.isArray(v)) {
+      const propsOut: Record<string, unknown> = {};
+      for (const [pk, pv] of Object.entries(v as Record<string, unknown>)) {
+        propsOut[pk] = sanitizeGeminiSchema(pv);
+      }
+      out[k] = propsOut;
+    } else if (k === 'items') {
+      out[k] = sanitizeGeminiSchema(v);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
 }
 
 export interface GeminiLiveOptions {

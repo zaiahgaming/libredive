@@ -19,6 +19,7 @@ export const ProviderKindSchema = z.enum([
   'liquid-cloud',
   'gemini',
   'openai',
+  'codex-cli',
   'anthropic',
   'xai-grok',
   'openrouter',
@@ -103,6 +104,8 @@ export const ProviderConfigSchema = z.object({
   apiKeyEnvVar: z.string().optional(),
   /** Runtime-only resolved secret; never write to git or plaintext telemetry. */
   apiKey: z.string().optional(),
+  /** Non-secret indicator that an API key or local CLI auth session is stored/configured. */
+  hasApiKey: z.boolean().optional(),
   extraHeaders: z.record(z.string()).optional(),
   region: z.string().optional(),
   projectId: z.string().optional(),

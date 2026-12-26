@@ -32,6 +32,7 @@ export * from './app-profiles.js';
 export * from './routine-compiler.js';
 export * from './session-recorder.js';
 export * from './fallback-driver.js';
+export * from './codex-cli-runner.js';
 export * from './orchestrator.js';
 export * from './daemon.js';
 

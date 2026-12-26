@@ -144,26 +144,40 @@ const PillWindowApp: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [audio, bridge, closeOverlayPanel, drawerPanel, sendCommand]);
 
-  // Dynamically fit PillWindow bounds smoothly as content resizes (idle -> typing -> drawers -> settings).
+  // Dynamically fit PillWindow bounds cleanly ONLY when in 'pill' mode (never fight Settings/drawer
+  // preset bounds!) and debounce with an 8px epsilon to eliminate GUI jitter on voice/speech ticks.
+  const isPillOnlyMode = !state.settingsOpen && drawerPanel === 'none';
+  const lastObservedSizeRef = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || !bridge || typeof ResizeObserver === 'undefined') {
+    if (!el || !bridge || !isPillOnlyMode || typeof ResizeObserver === 'undefined') {
       return;
     }
 
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
       const width = Math.ceil(entry.contentRect.width + 48);
       const height = Math.ceil(entry.contentRect.height + 36);
-      if (width >= 180 && height >= 56) {
-        void bridge.resizePill({ width, height, animate: false });
+      if (width < 180 || height < 56) return;
+      const prev = lastObservedSizeRef.current;
+      if (Math.abs(width - prev.width) < 8 && Math.abs(height - prev.height) < 8) {
+        return;
       }
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        lastObservedSizeRef.current = { width, height };
+        void bridge.resizePill({ width, height, animate: false });
+      }, 60);
     });
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [bridge]);
+    return () => {
+      if (timer) clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [bridge, isPillOnlyMode]);
 
   // Smooth pointer drag along top edge snapping to top-left / top-center / top-right.
   const handleDragStart = useCallback(
@@ -254,6 +268,12 @@ const PillWindowApp: React.FC = () => {
           onChangeCalloutColor={setDefaultCalloutColor}
           onToggleEchoGate={setEchoGateEnabled}
           onCalibrateNoiseFloor={calibrateNoiseFloor}
+          onTestAiCursor={() => {
+            if (bridge) {
+              void bridge.closeSettings();
+            }
+            sendCommand({ type: 'test_ai_cursor' });
+          }}
           onTabChange={(tab) => {
             if (tab === 'tools') {
               void refreshToolsAndMcp();

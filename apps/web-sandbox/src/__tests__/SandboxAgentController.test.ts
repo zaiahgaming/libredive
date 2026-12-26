@@ -293,7 +293,7 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
     const ctrl = new SandboxAgentController(mutator);
 
     const catalog = ctrl.getProviderCatalog();
-    expect(catalog).toHaveLength(29);
+    expect(catalog).toHaveLength(30);
     expect(catalog.some((p) => p.kind === 'llama-cpp')).toBe(true);
     expect(catalog.some((p) => p.kind === 'webgpu-browser')).toBe(true);
     expect(catalog.some((p) => p.kind === 'openrouter')).toBe(true);
@@ -324,7 +324,8 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
     expect(report.health.some((h) => h.kind === 'webgpu-browser')).toBe(true);
     expect(ctrl.getDiscoverySnapshot().models.length).toBeGreaterThan(20);
 
-    // Direct provider configured against unreachable local port still falls back seamlessly to Demo Brain!
+    // Direct provider configured against unreachable local port surfaces a real error talk bubble
+    // (NEVER silently pretends to be AI with hardcoded Photo Studio mock edits!).
     ctrl.setBackendMode('direct-provider', {
       provider: 'ollama',
       baseUrl: 'http://127.0.0.1:1/v1',
@@ -333,9 +334,24 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
     expect(ctrl.getBackendMode()).toBe('direct-provider');
 
     await ctrl.submitPrompt('Add color and boost warmth, then zoom in');
-    expect(state.photo.vibrance).toBe(58);
-    expect(state.photo.warmth).toBe(46);
-    expect(state.photo.zoom).toBe(130);
+    expect(state.photo.vibrance).toBe(12);
+    expect(ctrl.getState().lastReplyText).toBeTruthy();
+    expect(
+      ctrl
+        .getState()
+        .annotations.some((a) => a.kind === 'callout' && a.bgColor === '#E5484D'),
+    ).toBe(true);
+  });
+
+  it('replies to "hello" with an emerald green talk bubble in demo-local mode', async () => {
+    const { mutator } = createMockDesktop();
+    const ctrl = new SandboxAgentController(mutator);
+    ctrl.timingScale = 0;
+
+    await ctrl.submitPrompt('hello');
+    const callout = ctrl.getState().annotations.find((a) => a.kind === 'callout');
+    expect(callout).toBeDefined();
+    expect(callout?.kind === 'callout' && callout.bgColor).toBe('#33C557');
   });
 });
 

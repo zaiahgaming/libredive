@@ -303,16 +303,17 @@ export class DesktopWindowManager {
   syncState(state: OverlayState): void {
     this.anchor = state.anchor;
 
+    const effectivePanel: DesktopActivePanel = state.settingsOpen ? 'settings' : this.activePanel;
     const targetPreset =
-      this.activePanel === 'onboarding'
+      effectivePanel === 'onboarding'
         ? PILL_WINDOW_PRESETS.onboarding
-        : this.activePanel === 'timeline'
+        : effectivePanel === 'timeline'
           ? PILL_WINDOW_PRESETS.timeline
-          : this.activePanel === 'shortcuts'
+          : effectivePanel === 'shortcuts'
             ? PILL_WINDOW_PRESETS.shortcuts
             : getPillPresetSizeForState(
                 state.hudState,
-                state.settingsOpen || this.activePanel === 'settings',
+                effectivePanel === 'settings',
                 Boolean(state.lastReplyText || state.usageNotice),
               );
 
@@ -320,7 +321,11 @@ export class DesktopWindowManager {
       Math.abs(targetPreset.width - this.pillSize.width) > 4 ||
       Math.abs(targetPreset.height - this.pillSize.height) > 4
     ) {
-      this.resizePill({ width: targetPreset.width, height: targetPreset.height, animate: true });
+      this.resizePill({
+        width: targetPreset.width,
+        height: targetPreset.height,
+        animate: effectivePanel !== 'pill',
+      });
     }
 
     if (state.hudState === 'hidden') {
@@ -373,15 +378,20 @@ export class DesktopWindowManager {
 
   /**
    * Smoothly resizes PillWindow while preserving its top-edge anchor (`top-left`/`top-center`/`top-right`).
+   * Skips redundant native `setBounds` calls when size changed by <= 4px to prevent jitter/thrashing.
    */
   resizePill(payload: PillResizePayload): Rect {
     const workArea = screen.getPrimaryDisplay().workArea;
-    this.pillSize = clampPillSize({ width: payload.width, height: payload.height }, workArea);
+    const clamped = clampPillSize({ width: payload.width, height: payload.height }, workArea);
+    const unchanged =
+      Math.abs(clamped.width - this.pillSize.width) <= 4 &&
+      Math.abs(clamped.height - this.pillSize.height) <= 4;
+    this.pillSize = clamped;
     const nextBounds = computePillBounds(workArea, this.pillSize, this.anchor, {
       platform: this.platform,
     });
 
-    if (this.pillWin && !this.pillWin.isDestroyed()) {
+    if (!unchanged && this.pillWin && !this.pillWin.isDestroyed()) {
       this.pillWin.setBounds(nextBounds, Boolean(payload.animate) && this.platform === 'darwin');
       this.broadcastWhitelistRects('pill');
     }

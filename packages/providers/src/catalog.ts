@@ -35,7 +35,8 @@ export type WireAdapterKind =
   | 'anthropic'
   | 'realtime-cloud'
   | 'enterprise'
-  | 'webgpu-browser';
+  | 'webgpu-browser'
+  | 'codex-cli';
 
 export interface ProviderCatalogEntry {
   kind: ProviderKind;
@@ -723,6 +724,81 @@ export const PROVIDER_CATALOG: Record<ProviderKind, ProviderCatalogEntry> = {
           maxContextTokens: 1_000_000,
         }),
         { tags: ['frontier', 'flagship'] },
+      ),
+    ],
+  },
+
+  'codex-cli': {
+    kind: 'codex-cli',
+    id: 'codex-cli',
+    label: 'OpenAI Codex CLI (Local Auth)',
+    category: 'local',
+    defaultBaseUrl: 'codex://local',
+    authScheme: 'none',
+    wireAdapter: 'codex-cli',
+    isFreeTier: true,
+    freeBadge: 'LOCAL AUTH',
+    isLocal: true,
+    defaultCapabilities: caps({
+      supportsAudioIn: false,
+      supportsAudioOut: false,
+      supportsVision: true,
+      supportsToolCalling: true,
+      supportsStructuredOutput: true,
+      supportsThinking: true,
+      isFree: true,
+      isLocal: true,
+      coordinateSpace: 'screenshot-pixels',
+      maxContextTokens: 200_000,
+      maxImageEdgePx: 2048,
+      maxImagesPerTurn: 4,
+      requiresBase64Images: true,
+    }),
+    defaultModels: [
+      makeModel(
+        'codex-cli',
+        'codex-cli',
+        'default',
+        'Codex CLI Default (Signed-in Account)',
+        caps({
+          supportsVision: true,
+          supportsToolCalling: true,
+          isFree: true,
+          isLocal: true,
+          coordinateSpace: 'screenshot-pixels',
+          maxContextTokens: 200_000,
+        }),
+        { tags: ['local-auth', 'codex', 'zero-key'] },
+      ),
+      makeModel(
+        'codex-cli',
+        'codex-cli',
+        'gpt-5.3-codex',
+        'Codex CLI — GPT-5.3 Codex',
+        caps({
+          supportsVision: true,
+          supportsToolCalling: true,
+          isFree: true,
+          isLocal: true,
+          coordinateSpace: 'screenshot-pixels',
+          maxContextTokens: 200_000,
+        }),
+        { tags: ['local-auth', 'codex'] },
+      ),
+      makeModel(
+        'codex-cli',
+        'codex-cli',
+        'gpt-5-codex',
+        'Codex CLI — GPT-5 Codex',
+        caps({
+          supportsVision: true,
+          supportsToolCalling: true,
+          isFree: true,
+          isLocal: true,
+          coordinateSpace: 'screenshot-pixels',
+          maxContextTokens: 200_000,
+        }),
+        { tags: ['local-auth', 'codex'] },
       ),
     ],
   },

@@ -72,7 +72,7 @@ export function parseCoreCliArgs(argv: string[]): CoreCliArgs {
     preset: envPreset,
     workspaceRoot: process.env.LIBREDIVE_WORKSPACE_ROOT,
     enableDemoMcp: process.env.LIBREDIVE_DEMO_MCP === '1',
-    enableDemoFallback: process.env.LIBREDIVE_NO_DEMO_FALLBACK !== '1',
+    enableDemoFallback: process.env.LIBREDIVE_DEMO_FALLBACK === '1',
     autoStartVision: process.env.LIBREDIVE_NO_VISION !== '1',
     runInitialDiscovery: false,
     help: false,
@@ -88,6 +88,10 @@ export function parseCoreCliArgs(argv: string[]): CoreCliArgs {
     }
     if (flag === '--demo-mcp') {
       result.enableDemoMcp = true;
+      continue;
+    }
+    if (flag === '--demo-fallback') {
+      result.enableDemoFallback = true;
       continue;
     }
     if (flag === '--no-demo-fallback') {

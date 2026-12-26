@@ -108,6 +108,13 @@ export {
   type Lfm3OmniForConditionalGeneration,
   type WebGpuLfm3OmniOptions,
 } from './adapters/realtime-cloud.js';
+export {
+  CodexCliAdapter,
+  getCodexCliRunner,
+  setCodexCliRunner,
+  type CodexCliRunner,
+  type CodexCliStatus,
+} from './adapters/codex-cli.js';
 export { DemoMockAdapter, DemoMockRealtimeAdapter } from './adapters/demo-mock.js';
 
 // 4. Audio/Voice Modular Adapters & PCM16 Resampler

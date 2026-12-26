@@ -901,6 +901,10 @@ export class SkydiveOrchestrator {
         }
         return;
       }
+      case 'test_ai_cursor': {
+        await this.testSeparateCursor();
+        return;
+      }
       case 'ping': {
         this.emit({ type: 'pong', ts: message.ts });
         return;
@@ -1306,7 +1310,23 @@ export class SkydiveOrchestrator {
       }
       const message = err instanceof Error ? err.message : String(err);
       taskItem.status = 'needs-attention';
+      this.state.lastReplyText = message;
+      this.emit({
+        type: 'transcript_delta',
+        role: 'assistant',
+        delta: message,
+        isFinal: true,
+      });
+      await this.streamGuideCallout({
+        kind: 'guide_callout',
+        text: message,
+        x: 390,
+        y: 112,
+        bgColor: '#E5484D',
+        textColor: '#FFFFFF',
+      }).catch(() => {});
       this.reportError('ORCHESTRATOR_ERROR', message);
+      this.emitSnapshot();
       return { ok: false, actionsExecuted, taskTitle: initialTitle };
     } finally {
       if (this.activeTurnController === controller) {
@@ -2355,13 +2375,16 @@ export class SkydiveOrchestrator {
     }
 
     if (collectedActions.length === 0) {
-      // If model replied with text only in Guide mode, render a streaming callout card!
-      if (mode === 'guide' && speakText.trim()) {
+      // Whenever the model replies with text only (e.g. "hello" / "hi" / answers / explanations),
+      // render a crisp floating emerald talk bubble (matching compare_06_guide_callout.png) in ALL modes!
+      if (speakText.trim()) {
         collectedActions.push({
           kind: 'guide_callout',
           text: speakText.trim(),
-          x: 520,
-          y: 260,
+          x: Math.max(120, Math.round((perception.frame?.logicalWidth ?? 1280) / 2 - 180)),
+          y: 112,
+          bgColor: '#33C557',
+          textColor: '#0B1A10',
         });
       } else {
         collectedActions.push({ kind: 'wait', seconds: 0 });
@@ -2383,7 +2406,33 @@ export class SkydiveOrchestrator {
     mode: ControlMode,
     elements: AccessibilityElement[],
   ): ActionBatch {
-    const lower = prompt.toLowerCase();
+    const lower = prompt.toLowerCase().trim();
+    if (
+      /^(hi|hello|hey|yo|sup|hiya|good\s+(morning|afternoon|evening)|what'?s\s+up|how\s+are\s+you|thanks|thank\s+you|who\s+are\s+you|what\s+can\s+you\s+do|can\s+you\s+hear\s+me)[\s!?.]*$/i.test(
+        lower,
+      )
+    ) {
+      const greeting = /\b(thanks|thank you)\b/.test(lower)
+        ? "You're welcome! Let me know what you need next."
+        : /\b(hear me)\b/.test(lower)
+          ? 'Yes, I can hear you loud and clear!'
+          : "Hi! I'm LibreDive — ready to guide you or move my separate AI cursor.";
+      return {
+        taskTitle: 'Saying hi',
+        speak: greeting,
+        actions: [
+          {
+            kind: 'guide_callout',
+            text: greeting,
+            x: 460,
+            y: 112,
+            bgColor: '#33C557',
+            textColor: '#0B1A10',
+          },
+        ],
+      };
+    }
+
     const matched = fuzzyMatchA11yTargets(prompt, elements)[0];
 
     if (mode === 'guide' || /\b(guide|show me|point to|highlight|explain)\b/.test(lower)) {
@@ -2850,27 +2899,99 @@ export class SkydiveOrchestrator {
     return id;
   }
 
+  /**
+   * Demonstrates the separate click-through AI cursor gliding across the OverlayWindow
+   * with a crisp `#216EE9` click ripple + `#33C557` talk bubble without touching the user's OS mouse.
+   */
+  public async testSeparateCursor(): Promise<{ ok: boolean; pathPoints: number }> {
+    const waypoints: Array<{ x: number; y: number; label: string }> = [
+      { x: 320, y: 240, label: 'Separate AI cursor' },
+      { x: 640, y: 360, label: 'Gliding independently…' },
+      { x: 520, y: 280, label: 'Click ripple test' },
+    ];
+    this.setPhase('acting', 'expanded-acting', 'Testing AI cursor');
+    for (const pt of waypoints) {
+      await this.animateCursorMove(pt.x, pt.y, pt.label);
+    }
+    const last = waypoints[waypoints.length - 1]!;
+    const ripple: ClickRippleEvent = {
+      id: `ripple-test-${randomUUID().slice(0, 6)}`,
+      x: last.x,
+      y: last.y,
+      button: 'left',
+      clicks: 1,
+      timestampMs: Date.now(),
+    };
+    this.state.ripples = [...this.state.ripples.slice(-9), ripple];
+    this.emit({ type: 'click_ripple', ripple });
+    this.updateCursor({
+      visible: true,
+      x: last.x,
+      y: last.y,
+      label: 'AI Cursor OK — real mouse untouched',
+      mode: 'clicking',
+    });
+    await this.streamGuideCallout({
+      kind: 'guide_callout',
+      text: 'Separate AI cursor is active! Your real mouse stays free.',
+      x: 420,
+      y: 112,
+      bgColor: '#33C557',
+      textColor: '#0B1A10',
+      arrowTo: { x: last.x, y: last.y },
+    });
+    const holdMs = Math.round(1400 * this.actionDelayScale);
+    if (holdMs > 0) {
+      await sleep(holdMs);
+    }
+    this.setPhase('idle', 'expanded-idle', 'Listening');
+    this.emitSnapshot();
+    return { ok: true, pathPoints: waypoints.length };
+  }
+
   private async animateCursorMove(
     targetX: number,
     targetY: number,
     label?: string,
     signal?: AbortSignal,
   ): Promise<void> {
+    const startX = this.state.cursor.visible ? this.state.cursor.x : Math.round(targetX * 0.5);
+    const startY = this.state.cursor.visible ? this.state.cursor.y : 160;
     const baseTravelMs = SKYDIVE_MOTION.cursorTravelMs[this.state.settings.mouseSpeed];
-    this.updateCursor({
-      visible: true,
-      x: this.state.cursor.x,
-      y: this.state.cursor.y,
-      targetX,
-      targetY,
-      durationMs: baseTravelMs,
-      label,
-      mode: 'moving',
-    });
-
     const waitMs = Math.round(baseTravelMs * this.actionDelayScale);
+
     if (waitMs > 0) {
-      await sleep(waitMs, signal);
+      const steps = 6;
+      const stepWait = Math.max(16, Math.round(waitMs / steps));
+      for (let i = 1; i <= steps; i++) {
+        if (signal?.aborted) break;
+        const t = i / steps;
+        const eased = 1 - Math.pow(1 - t, 3);
+        const ix = Math.round(startX + (targetX - startX) * eased);
+        const iy = Math.round(startY + (targetY - startY) * eased);
+        this.updateCursor({
+          visible: true,
+          x: ix,
+          y: iy,
+          targetX,
+          targetY,
+          durationMs: stepWait,
+          label,
+          mode: 'moving',
+        });
+        await sleep(stepWait, signal);
+      }
+    } else {
+      this.updateCursor({
+        visible: true,
+        x: startX,
+        y: startY,
+        targetX,
+        targetY,
+        durationMs: baseTravelMs,
+        label,
+        mode: 'moving',
+      });
     }
 
     this.updateCursor({
@@ -3322,10 +3443,12 @@ export function sanitizeSettingsForPublic(settings: SkydiveSettings): SkydiveSet
   return {
     ...settings,
     providerConfigs: settings.providerConfigs.map((cfg) => {
-      const { apiKey: _redacted, extraHeaders, baseUrl, wsUrl, ...rest } = cfg;
+      const { apiKey, hasApiKey, extraHeaders, baseUrl, wsUrl, ...rest } = cfg;
       const cleanHeaders = sanitizeProviderExtraHeaders(extraHeaders);
+      const isConfigured = Boolean(hasApiKey || (apiKey && apiKey.trim().length > 0));
       return {
         ...rest,
+        ...(isConfigured ? { hasApiKey: true } : {}),
         ...(baseUrl !== undefined ? { baseUrl: stripUrlCredentials(baseUrl) } : {}),
         ...(wsUrl !== undefined ? { wsUrl: stripUrlCredentials(wsUrl) } : {}),
         ...(cleanHeaders !== undefined ? { extraHeaders: cleanHeaders } : {}),

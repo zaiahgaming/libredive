@@ -212,8 +212,8 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
   });
 
   it('covers exactly all 29 ProviderKinds', () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(29);
-    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(29);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(30);
+    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(30);
   });
 
   it.each(ALL_PROVIDER_KINDS)(
@@ -222,6 +222,31 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
       const entry = PROVIDER_CATALOG[kind];
       const modelId = entry.defaultModels[0]?.id ?? 'custom-model-v1';
       const secretKey = `sk-matrix-secret-${kind}-42424242`;
+
+      if (kind === 'codex-cli') {
+        const { CodexCliAdapter } = await import('../adapters/codex-cli.js');
+        const cli = new CodexCliAdapter(
+          {},
+          {
+            async checkStatus() {
+              return { installed: true, authenticated: true, authMode: 'chatgpt' };
+            },
+            async *streamTurn() {
+              yield { type: 'text_delta', text: 'Codex matrix ok' };
+              yield { type: 'done' };
+            },
+          },
+        );
+        const chunks = await collect(
+          cli.streamTurn({
+            model: modelId,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'done')).toBe(true);
+        return;
+      }
 
       if (kind === 'webgpu-browser') {
         const wg = new WebGpuLfm3OmniAdapter(

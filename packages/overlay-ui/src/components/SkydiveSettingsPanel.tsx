@@ -175,6 +175,7 @@ export interface SkydiveSettingsPanelProps {
   onChangeWakePhrase?: (phrase: string) => void;
   onToggleEchoGate?: (enabled: boolean) => void;
   onCalibrateNoiseFloor?: () => void;
+  onTestAiCursor?: () => void;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -332,12 +333,14 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
   onChangeWakePhrase,
   onToggleEchoGate,
   onCalibrateNoiseFloor,
+  onTestAiCursor,
   className,
   style,
 }) => {
   const resolvedTheme = useResolvedTheme(theme ?? settings.theme);
   const aa = getAccessibleAccentPalette(resolvedTheme);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const pointerDownOnBackdropRef = useRef(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -353,10 +356,14 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
   const [instructionsDraft, setInstructionsDraft] = useState(settings.customInstructions);
   const [confirmResetMemory, setConfirmResetMemory] = useState(false);
 
-  // Providers tab selected provider config drawer + auto-discovery result
+  // Providers tab selected provider config drawer + local draft inputs (never lose keystrokes on daemon echo!)
   const [selectedConfigProviderId, setSelectedConfigProviderId] = useState<string>(
     settings.roleAssignments.plannerProviderId || 'llama-cpp-local',
   );
+  const [draftBaseUrl, setDraftBaseUrl] = useState('');
+  const [draftApiKey, setDraftApiKey] = useState('');
+  const [localSavedKeyIds, setLocalSavedKeyIds] = useState<Record<string, boolean>>({});
+  const [savedConfigNotice, setSavedConfigNotice] = useState<string | null>(null);
   const [localDiscovering, setLocalDiscovering] = useState(false);
   const [localDiscoverySummary, setLocalDiscoverySummary] =
     useState<ProviderDiscoverySummary | null>(null);
@@ -492,12 +499,64 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
     );
   }, [selectedProviderMeta, settings.providerConfigs]);
 
-  const upsertProviderConfig = (patch: Partial<ProviderConfig>) => {
-    const nextConfig: ProviderConfig = { ...selectedProviderConfig, ...patch };
+  useEffect(() => {
+    setDraftBaseUrl(selectedProviderConfig.baseUrl ?? selectedProviderMeta.defaultBaseUrl);
+    setDraftApiKey(selectedProviderConfig.apiKey ?? '');
+    setSavedConfigNotice(null);
+    // Intentionally sync only when switching which provider is selected so daemon echoes never wipe typing!
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedProviderMeta.id]);
+
+  const handleSaveAndUseProvider = (activateAsPlanner: boolean) => {
+    const trimmedKey = draftApiKey.trim();
+    const trimmedUrl = draftBaseUrl.trim() || selectedProviderMeta.defaultBaseUrl;
+    const isSavedKey = Boolean(
+      trimmedKey || selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id],
+    );
+    const nextConfig: ProviderConfig = {
+      ...selectedProviderConfig,
+      id: selectedProviderMeta.id,
+      kind: selectedProviderMeta.kind,
+      label: selectedProviderMeta.label,
+      enabled: true,
+      baseUrl: trimmedUrl,
+      ...(trimmedKey ? { apiKey: trimmedKey, hasApiKey: true } : isSavedKey ? { hasApiKey: true } : {}),
+    };
     const others = settings.providerConfigs.filter(
       (c) => c.id !== nextConfig.id && c.kind !== nextConfig.kind,
     );
-    patchSettings({ providerConfigs: [...others, nextConfig] });
+    const nextRoleAssignments = activateAsPlanner
+      ? {
+          ...settings.roleAssignments,
+          plannerProviderId: selectedProviderMeta.id,
+          plannerModel:
+            selectedProviderMeta.recommendedModels[0] ?? settings.roleAssignments.plannerModel,
+          ...(selectedProviderMeta.kind === 'gemini'
+            ? {
+                grounderProviderId: selectedProviderMeta.id,
+                grounderModel: selectedProviderMeta.recommendedModels[0] ?? settings.roleAssignments.grounderModel,
+              }
+            : {}),
+        }
+      : settings.roleAssignments;
+
+    patchSettings({
+      providerConfigs: [...others, nextConfig],
+      ...(activateAsPlanner
+        ? { activePresetId: 'custom', roleAssignments: nextRoleAssignments }
+        : {}),
+    });
+
+    if (trimmedKey) {
+      setLocalSavedKeyIds((prev) => ({ ...prev, [selectedProviderMeta.id]: true }));
+      setDraftApiKey('');
+    }
+    setSavedConfigNotice(
+      activateAsPlanner
+        ? `Saved & switched Planner to ${selectedProviderMeta.label}. Testing…`
+        : `Saved ${selectedProviderMeta.label} config locally.`,
+    );
+    onTestProvider?.(selectedProviderMeta.id);
   };
 
   const handleApplyPreset = (presetId: Exclude<RouterPresetId, 'custom'>) => {
@@ -1095,6 +1154,27 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   (controlMode) => patchSettings({ controlMode }),
                 )}
               </div>
+
+              {onTestAiCursor && (
+                <div className="skydive-settings-row">
+                  <div>
+                    <div style={{ fontWeight: 500 }}>Separate AI Cursor</div>
+                    <small className="skydive-settings-subtext">
+                      Preview the independent AI pointer, click ripple, and green talk bubble without touching your real mouse.
+                    </small>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="skydive-test-ai-cursor-btn"
+                    onClick={onTestAiCursor}
+                    className="skydive-settings-control"
+                    style={{ fontSize: '12px', padding: '5px 12px', cursor: 'pointer' }}
+                  >
+                    <Sparkles size={12} aria-hidden="true" />
+                    Test AI Cursor
+                  </button>
+                </div>
+              )}
 
               <div className="skydive-settings-row">
                 <div>
@@ -1716,16 +1796,62 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   >
                     {selectedProviderMeta.badge}
                   </span>
+                  {(selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]) && (
+                    <span
+                      style={{
+                        fontSize: '10.5px',
+                        padding: '1px 7px',
+                        borderRadius: '999px',
+                        background: aa.emeraldBg,
+                        color: aa.emerald,
+                        fontWeight: 650,
+                      }}
+                    >
+                      Key saved
+                    </span>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onTestProvider?.(selectedProviderMeta.id)}
-                  className="skydive-settings-control"
-                  style={{ fontSize: '12px', padding: '4px 10px' }}
-                >
-                  <Sparkles size={12} aria-hidden="true" />
-                  Test
-                </button>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <button
+                    type="button"
+                    data-testid="skydive-provider-save-use-btn"
+                    onClick={() => handleSaveAndUseProvider(true)}
+                    className="skydive-settings-control"
+                    style={{
+                      fontSize: '12px',
+                      padding: '4px 10px',
+                      background: aa.ctaBg,
+                      color: '#FFFFFF',
+                      border: 0,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Save &amp; Use
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSaveAndUseProvider(false)}
+                    className="skydive-settings-control"
+                    style={{ fontSize: '12px', padding: '4px 10px' }}
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (draftApiKey.trim()) {
+                        handleSaveAndUseProvider(false);
+                      } else {
+                        onTestProvider?.(selectedProviderMeta.id);
+                      }
+                    }}
+                    className="skydive-settings-control"
+                    style={{ fontSize: '12px', padding: '4px 10px' }}
+                  >
+                    <Sparkles size={12} aria-hidden="true" />
+                    Test
+                  </button>
+                </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -1739,8 +1865,11 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   <input
                     id="skydive-provider-baseurl"
                     type="url"
-                    value={selectedProviderConfig.baseUrl ?? selectedProviderMeta.defaultBaseUrl}
-                    onChange={(e) => upsertProviderConfig({ baseUrl: e.target.value })}
+                    value={draftBaseUrl}
+                    onChange={(e) => setDraftBaseUrl(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSaveAndUseProvider(false);
+                    }}
                     className="skydive-settings-control"
                     style={{ width: '100%', boxSizing: 'border-box', cursor: 'text' }}
                   />
@@ -1751,22 +1880,55 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                     htmlFor="skydive-provider-apikey"
                     style={{ display: 'block', fontSize: '11.5px', color: 'var(--skydive-settings-muted)', marginBottom: 4 }}
                   >
-                    API Key {selectedProviderMeta.requiresApiKey ? '(Stored Locally)' : '(Not Required)'}
+                    API Key {selectedProviderMeta.requiresApiKey ? '(Click Save & Use)' : '(Not Required)'}
                   </label>
                   <input
                     id="skydive-provider-apikey"
                     type="password"
                     autoComplete="off"
                     placeholder={
-                      selectedProviderMeta.requiresApiKey ? 'sk-… / AIza… / gsk_…' : 'No key needed'
+                      selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]
+                        ? 'Saved locally (paste to replace)'
+                        : selectedProviderMeta.requiresApiKey
+                          ? 'sk-… / AIza… / gsk_…'
+                          : 'No key needed'
                     }
-                    value={selectedProviderConfig.apiKey ?? ''}
-                    onChange={(e) => upsertProviderConfig({ apiKey: e.target.value })}
+                    value={draftApiKey}
+                    onChange={(e) => setDraftApiKey(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSaveAndUseProvider(true);
+                    }}
                     className="skydive-settings-control"
                     style={{ width: '100%', boxSizing: 'border-box', cursor: 'text' }}
                   />
                 </div>
               </div>
+              {(savedConfigNotice || statusByKind.get(selectedProviderMeta.id)) && (
+                <div
+                  data-testid="skydive-provider-status-line"
+                  style={{
+                    marginTop: '8px',
+                    fontSize: '11.5px',
+                    color: (() => {
+                      const st = statusByKind.get(selectedProviderMeta.id);
+                      if (st && !st.ok) return '#F05252';
+                      if (st?.ok) return aa.emerald;
+                      return 'var(--skydive-settings-muted)';
+                    })(),
+                  }}
+                >
+                  {(() => {
+                    const st = statusByKind.get(selectedProviderMeta.id);
+                    if (st?.ok) {
+                      return `Connected in ${st.latencyMs} ms${st.modelsCount ? ` (${st.modelsCount} models available)` : ''}`;
+                    }
+                    if (st && !st.ok && st.error) {
+                      return `Error: ${st.error}`;
+                    }
+                    return savedConfigNotice;
+                  })()}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -2657,10 +2819,14 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
       ref={dialogRef}
       aria-labelledby={headingId}
       className="skydive-native-dialog"
+      onPointerDown={(e) => {
+        pointerDownOnBackdropRef.current = e.target === dialogRef.current;
+      }}
       onClick={(e) => {
-        if (e.target === dialogRef.current) {
+        if (pointerDownOnBackdropRef.current && e.target === dialogRef.current) {
           onClose?.();
         }
+        pointerDownOnBackdropRef.current = false;
       }}
       onCancel={(e) => {
         e.preventDefault();

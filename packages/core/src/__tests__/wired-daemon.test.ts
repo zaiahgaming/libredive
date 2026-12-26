@@ -280,7 +280,7 @@ describe('Wired LibreDive Daemon End-to-End Integration', () => {
     };
     expect(providersBody.activePresetId).toBe('free-local-lfm3-omni');
     expect(providersBody.providers).toHaveLength(ALL_PROVIDER_KINDS.length);
-    expect(providersBody.providers).toHaveLength(29);
+    expect(providersBody.providers).toHaveLength(30);
     expect(providersBody.presets).toHaveLength(5);
 
     const openaiPublic = providersBody.providers.find((p) => p.id === 'openai');

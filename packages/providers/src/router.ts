@@ -18,6 +18,7 @@ import {
 } from './catalog.js';
 import { resolvePresetProfile } from './presets.js';
 import { AnthropicAdapter } from './adapters/anthropic.js';
+import { CodexCliAdapter } from './adapters/codex-cli.js';
 import { DemoMockAdapter, DemoMockRealtimeAdapter } from './adapters/demo-mock.js';
 import { GeminiAdapter, GeminiLiveRealtimeAdapter } from './adapters/gemini.js';
 import { Lfm3OmniRealtimeAdapter, LlamaCppAdapter } from './adapters/llama-cpp.js';
@@ -186,6 +187,8 @@ export function createModelAdapter(config: ProviderConfig): ModelAdapter {
       return new MlxLocalAdapter(config);
     case 'webgpu-browser':
       return new WebGpuLfm3OmniAdapter(config);
+    case 'codex-cli':
+      return new CodexCliAdapter(config);
     default:
       return new OpenAICompatAdapter(config);
   }
@@ -417,7 +420,11 @@ export class UnifiedProviderRouter {
    * circuit breakers, transparent failover across `fallbacks[]`, and zero-key demo fallback.
    */
   async *streamPlannerTurn(
-    params: Omit<StreamTurnParams, 'model'> & { model?: string; providerId?: string },
+    params: Omit<StreamTurnParams, 'model'> & {
+      model?: string;
+      providerId?: string;
+      disableDemoFallback?: boolean;
+    },
   ): AsyncIterable<StreamChunk> {
     const roleB = this.profile.roles.roleB_planner;
     const primary: ModelTarget = {
@@ -499,8 +506,8 @@ export class UnifiedProviderRouter {
       }
     }
 
-    // Ultimate zero-key graceful fallback to DemoMockAdapter when enabled
-    if (this.enableDemoFallback) {
+    // Ultimate zero-key graceful fallback to DemoMockAdapter ONLY when explicitly enabled
+    if (this.enableDemoFallback && !params.disableDemoFallback) {
       if (previousTarget && this.onFailover) {
         this.onFailover({
           from: previousTarget,

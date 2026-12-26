@@ -242,6 +242,7 @@ export function reduceOverlayState(
     case 'state_snapshot':
       return {
         ...message.state,
+        settingsOpen: prev.settingsOpen,
         daemonConnected: true,
       };
 

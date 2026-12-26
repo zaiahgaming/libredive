@@ -24,7 +24,8 @@ describe('@libredive/shared protocol, settings & constants', () => {
   });
 
   it('supports all 29 provider kinds from UNIFIED_ROUTER_SPEC', () => {
-    expect(ProviderKindSchema.options.length).toBe(29);
+    expect(ProviderKindSchema.options.length).toBe(30);
+    expect(ProviderKindSchema.options).toContain('codex-cli');
     expect(ProviderKindSchema.options).toContain('llama-cpp');
     expect(ProviderKindSchema.options).toContain('webgpu-browser');
     expect(ProviderKindSchema.options).toContain('openrouter');

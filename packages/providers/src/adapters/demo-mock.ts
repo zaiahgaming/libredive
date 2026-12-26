@@ -216,9 +216,40 @@ function buildDeterministicPlan(
   prompt: string,
   screen?: StreamTurnParams['screenContext'],
 ): DemoPlan {
-  const lower = prompt.toLowerCase();
+  const lower = prompt.toLowerCase().trim();
   const w = screen?.width ?? 1280;
   const h = screen?.height ?? 800;
+
+  // 0. Greetings / casual conversation — reply warmly in a green talk bubble (NEVER click center-screen!)
+  if (
+    /^(hi|hello|hey|yo|sup|hiya|good\s+(morning|afternoon|evening)|what'?s\s+up|how\s+are\s+you|thanks|thank\s+you|who\s+are\s+you|what\s+can\s+you\s+do|can\s+you\s+hear\s+me)[\s!?.]*$/i.test(
+      lower,
+    )
+  ) {
+    const reply = /\b(thanks|thank you)\b/.test(lower)
+      ? "You're welcome! Tell me what you'd like to do next."
+      : /\b(who are you|what can you do)\b/.test(lower)
+        ? "I'm LibreDive — I can guide you with arrows and bubbles, or move my separate AI cursor to help on screen."
+        : /\b(hear me)\b/.test(lower)
+          ? 'Yes, I can hear you loud and clear!'
+          : "Hi! I'm ready. Try asking me to guide you somewhere or connect a live model in Settings (Gemini, Codex CLI, Ollama, or llama.cpp).";
+    return {
+      narration: reply,
+      actions: [
+        {
+          action: {
+            kind: 'guide_callout',
+            text: reply,
+            x: Math.round(w * 0.5 - 170),
+            y: 112,
+            bgColor: '#33C557',
+            textColor: '#0B1A10',
+            intent: 'Conversational greeting reply',
+          },
+        },
+      ],
+    };
+  }
 
   // 1. Guide Mode / Tutorial / Explain requests (NEVER clicks — emits spatial guide overlays!)
   if (/\b(guide|show me|how do i|how to|where is|explain|teach|highlight|walk me through)\b/.test(lower)) {
@@ -430,24 +461,40 @@ function buildDeterministicPlan(
     };
   }
 
-  // 6. Generic fallback: extract element reference [N] if present in prompt, or click center-top workspace
+  // 6. Generic fallback: extract element reference [N] if present, otherwise reply in a talk bubble (NEVER blindly click center-screen!)
   const refMatch = /\[(\d+)\]/.exec(prompt);
   const elementId = refMatch?.[1] ? Number.parseInt(refMatch[1], 10) : undefined;
+  if (elementId !== undefined) {
+    return {
+      narration: `Interacting with element [${elementId}] as requested.`,
+      actions: [
+        {
+          action: {
+            kind: 'click',
+            button: 'left',
+            clicks: 1,
+            elementId,
+            targetDescription: prompt.slice(0, 64) || `Element ${elementId}`,
+            intent: prompt.slice(0, 60) || 'Performing desktop action',
+          },
+        },
+      ],
+    };
+  }
+
+  const demoMsg = `Demo Mode heard: "${prompt.slice(0, 80)}". Connect a live provider in Settings (Gemini, Codex CLI, Ollama, or llama.cpp) for real desktop actions.`;
   return {
-    narration: elementId
-      ? `Interacting with element [${elementId}] as requested.`
-      : 'Focusing the active workspace and performing your requested step.',
+    narration: demoMsg,
     actions: [
       {
         action: {
-          kind: 'click',
-          button: 'left',
-          clicks: 1,
-          elementId,
-          x: elementId ? undefined : Math.round(w * 0.5),
-          y: elementId ? undefined : Math.round(h * 0.45),
-          targetDescription: prompt.slice(0, 64) || 'Active control',
-          intent: prompt.slice(0, 60) || 'Performing desktop action',
+          kind: 'guide_callout',
+          text: demoMsg,
+          x: Math.round(w * 0.5 - 180),
+          y: 112,
+          bgColor: '#33C557',
+          textColor: '#0B1A10',
+          intent: 'Demo fallback reply bubble',
         },
       },
     ],

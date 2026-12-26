@@ -174,6 +174,7 @@ export interface DesktopSettingsAdapterProps {
   onChangeCalloutColor: (color: string | null) => void;
   onToggleEchoGate: (enabled: boolean) => void;
   onCalibrateNoiseFloor: () => void;
+  onTestAiCursor?: () => void;
   onTabChange?: (tab: SettingsTabId) => void;
   onClose: () => void;
 }
@@ -205,6 +206,7 @@ export const DesktopSettingsView: React.FC<DesktopSettingsAdapterProps> = ({
   onChangeCalloutColor,
   onToggleEchoGate,
   onCalibrateNoiseFloor,
+  onTestAiCursor,
   onTabChange,
   onClose,
 }) => (
@@ -240,6 +242,7 @@ export const DesktopSettingsView: React.FC<DesktopSettingsAdapterProps> = ({
     onChangeCalloutColor={onChangeCalloutColor}
     onToggleEchoGate={onToggleEchoGate}
     onCalibrateNoiseFloor={onCalibrateNoiseFloor}
+    onTestAiCursor={onTestAiCursor}
   />
 );
 

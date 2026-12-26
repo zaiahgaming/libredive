@@ -120,6 +120,9 @@ export const ClientToDaemonMessageSchema = z.discriminatedUnion('type', [
     logicalHeight: z.number().positive(),
   }),
   z.object({
+    type: z.literal('test_ai_cursor'),
+  }),
+  z.object({
     type: z.literal('ping'),
     ts: z.number().int(),
   }),

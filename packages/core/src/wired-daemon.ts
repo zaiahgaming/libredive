@@ -17,10 +17,12 @@ import {
   discoverAllProviders,
   listPresetProfiles,
   resolvePresetProfile,
+  setCodexCliRunner,
   type AdvisorCandidateInput,
   type DiscoveryOptions,
   type FailoverEvent,
 } from '@libredive/providers';
+import { NodeCodexCliRunner } from './codex-cli-runner.js';
 import {
   createDesktopDriver,
   mergeA11yWithCvProposals,
@@ -321,10 +323,12 @@ function sanitizeHeadersForPublic(
  * before exposing `ProviderConfig[]` over HTTP/WS (P0-CORE-3).
  */
 function sanitizeProviderConfigForPublic(config: ProviderConfig): ProviderConfig {
-  const { apiKey: _redacted, extraHeaders, baseUrl, wsUrl, ...rest } = config;
+  const { apiKey, hasApiKey, extraHeaders, baseUrl, wsUrl, ...rest } = config;
   const cleanHeaders = sanitizeHeadersForPublic(extraHeaders);
+  const isConfigured = Boolean(hasApiKey || (apiKey && apiKey.trim().length > 0));
   return {
     ...rest,
+    ...(isConfigured ? { hasApiKey: true } : {}),
     ...(baseUrl !== undefined ? { baseUrl: stripUrlCredentialsForPublic(baseUrl) } : {}),
     ...(wsUrl !== undefined ? { wsUrl: stripUrlCredentialsForPublic(wsUrl) } : {}),
     ...(cleanHeaders !== undefined ? { extraHeaders: cleanHeaders } : {}),
@@ -624,6 +628,8 @@ class RouterBackedModelAdapter implements ModelAdapter {
  */
 export function createWiredDaemon(options: WiredDaemonOptions = {}): WiredDaemonHandle {
   const enableDemoFallback = options.enableDemoFallback ?? true;
+  const codexCliRunner = new NodeCodexCliRunner();
+  setCodexCliRunner(codexCliRunner);
   const driver =
     options.driver ?? resolveDesktopDriver(options.driverChoice ?? 'auto', options.driverOptions);
 
@@ -979,6 +985,31 @@ export function createWiredDaemon(options: WiredDaemonOptions = {}): WiredDaemon
         ...options.discoveryOptions,
         includeOpenRouterCatalog,
       });
+
+      // Also detect signed-in local OpenAI Codex CLI (`codex login status` — zero secret leakage)
+      const codexStart = Date.now();
+      const codexStatus = await codexCliRunner.checkStatus().catch(() => ({
+        installed: false,
+        authenticated: false,
+        error: 'Codex CLI check failed',
+      }));
+      const codexAdapter = router.getAdapter('codex-cli');
+      const codexModels =
+        codexStatus.authenticated && codexAdapter ? await codexAdapter.listModels() : [];
+      const codexHealth: ProviderHealthStatus = {
+        providerId: 'codex-cli',
+        kind: 'codex-cli',
+        ok: codexStatus.authenticated,
+        latencyMs: Math.max(0, Date.now() - codexStart),
+        modelsCount: codexModels.length,
+        error: codexStatus.authenticated ? undefined : codexStatus.error,
+        checkedAtMs: Date.now(),
+      };
+      report.health.push(codexHealth);
+      if (codexStatus.authenticated && codexAdapter) {
+        report.detectedProviders.push({ ...codexAdapter.config, enabled: true, hasApiKey: true });
+        report.models.push(...codexModels);
+      }
 
       // Hot-register any live local servers detected during discovery into the router
       if (report.detectedProviders.length > 0) {

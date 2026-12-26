@@ -345,12 +345,45 @@ export function parseCommandToPlan(
     };
   }
 
-  // Conversational check ("Can you hear me?")
-  if (/can you hear me|hello skydive|hey skydive|are you there/.test(lower)) {
+  // Conversational check & greetings ("hi", "hello", "hey", "Can you hear me?")
+  if (
+    /^(hi|hello|hey|yo|sup|hiya|good\s+(morning|afternoon|evening)|what'?s\s+up|how\s+are\s+you|thanks|thank\s+you|who\s+are\s+you|what\s+can\s+you\s+do|can\s+you\s+hear\s+me|hello\s+skydive|hey\s+skydive|are\s+you\s+there)[\s!?.]*$/i.test(
+      lower,
+    ) ||
+    /can you hear me|hello skydive|hey skydive|are you there/.test(lower)
+  ) {
+    const reply = /\b(hear me|are you there)\b/.test(lower)
+      ? 'Yes, I can hear you!'
+      : /\b(thanks|thank you)\b/.test(lower)
+        ? "You're welcome! What would you like to try next?"
+        : "Hi! I'm LibreDive. Ask me to guide you, or connect a live model (Gemini, Codex CLI, Ollama) for real AI responses.";
     return {
-      taskTitle: 'Listening',
-      replyText: 'Yes, I can hear you.',
-      steps: [],
+      taskTitle: 'Saying hi',
+      targetApp: activeApp,
+      replyText: reply,
+      steps: [
+        {
+          id: 'greeting-callout',
+          description: 'Show greeting talk bubble',
+          isMutating: false,
+          callout: {
+            id: `greeting-${Date.now()}`,
+            text: reply,
+            x: 420,
+            y: 112,
+            bgColor: '#33C557',
+            textColor: '#0B1A10',
+          },
+          actionDescriptor: {
+            kind: 'guide_callout',
+            text: reply,
+            x: 420,
+            y: 112,
+            bgColor: '#33C557',
+            textColor: '#0B1A10',
+          },
+        },
+      ],
     };
   }
 
@@ -1761,11 +1794,66 @@ export class SandboxAgentController {
   }
 
   updateSettings(patch: Partial<SkydiveSettings>): void {
-    const nextSettings = { ...this.state.settings, ...patch };
+    const nextSettings: SkydiveSettings = {
+      ...this.state.settings,
+      ...patch,
+      roleAssignments: {
+        ...this.state.settings.roleAssignments,
+        ...(patch.roleAssignments ?? {}),
+      },
+    };
+
+    // Hot-register any updated providerConfigs into the browser router so Settings -> Save & Use
+    // actually connects Gemini / OpenAI / Groq / OpenRouter in the Web Sandbox!
+    if (Array.isArray(patch.providerConfigs) && patch.providerConfigs.length > 0) {
+      for (const cfg of patch.providerConfigs) {
+        if (cfg.apiKey && cfg.apiKey.trim().length > 0) {
+          const entry = getProviderCatalogEntry(cfg.kind);
+          const merged = createDefaultProviderConfig(cfg.kind, {
+            ...cfg,
+            id: cfg.id || entry.id,
+            baseUrl: cfg.baseUrl || entry.defaultBaseUrl,
+            apiKey: cfg.apiKey.trim(),
+            enabled: true,
+          });
+          this.router.registerProvider(merged);
+          // If planner switched to this provider (or no daemon is connected), route direct browser calls to it
+          const targetPlannerId = nextSettings.roleAssignments.plannerProviderId;
+          if (
+            this.backendMode !== 'daemon-ws' &&
+            (targetPlannerId === merged.id || targetPlannerId === merged.kind || patch.roleAssignments)
+          ) {
+            const targetModel =
+              nextSettings.roleAssignments.plannerModel ||
+              entry.defaultModels[0]?.id ||
+              'gemini-3.8-flash';
+            this.directEndpoint = {
+              provider: merged.kind,
+              baseUrl: merged.baseUrl,
+              model: targetModel,
+              apiKey: merged.apiKey,
+            };
+            this.backendMode = 'direct-provider';
+            this.router.switchRoleB(merged.id, targetModel);
+          }
+        }
+      }
+    }
+
+    const activeLabel =
+      this.backendMode === 'direct-provider' && this.directEndpoint
+        ? `${getProviderCatalogEntry(this.directEndpoint.provider).label} (${this.directEndpoint.model})`
+        : this.state.metrics.providerLabel;
+
     this.emit({
       settings: nextSettings,
       controlMode: nextSettings.controlMode,
       anchor: nextSettings.hudAnchor,
+      metrics: {
+        ...this.state.metrics,
+        providerLabel: activeLabel,
+        modelId: this.directEndpoint?.model ?? this.state.metrics.modelId,
+      },
     });
     this.sendToDaemon({ type: 'update_settings', patch });
   }
@@ -2335,20 +2423,22 @@ export class SandboxAgentController {
     prompt: string,
     endpoint: DirectProviderEndpoint,
   ): Promise<SandboxExecutionPlan | null> {
-    try {
-      const entry = getProviderCatalogEntry(endpoint.provider);
-      const abort = new AbortController();
-      const timeout = setTimeout(() => abort.abort(), 6000);
-      let streamedText = '';
-      let inputTokens = 0;
-      let outputTokens = 0;
+    const entry = getProviderCatalogEntry(endpoint.provider);
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 15_000);
+    let streamedText = '';
+    let errorMessage: string | null = null;
+    let inputTokens = 0;
+    let outputTokens = 0;
 
+    try {
       try {
         for await (const chunk of this.router.streamPlannerTurn({
           providerId: entry.id,
           model: endpoint.model,
+          disableDemoFallback: true,
           temperature: 0,
-          maxTokens: 180,
+          maxTokens: 256,
           signal: abort.signal,
           messages: [
             {
@@ -2356,7 +2446,7 @@ export class SandboxAgentController {
               content: [
                 {
                   type: 'text',
-                  text: 'You are LibreDive desktop assistant. Reply with a concise 1-sentence confirmation of the desktop action to perform.',
+                  text: 'You are LibreDive, a friendly desktop AI assistant. Respond naturally and concisely (1-2 short sentences) to greetings, questions, or requests.',
                 },
               ],
             },
@@ -2371,6 +2461,8 @@ export class SandboxAgentController {
           } else if (chunk.type === 'usage' && chunk.usage) {
             inputTokens += chunk.usage.inputTokens;
             outputTokens += chunk.usage.outputTokens;
+          } else if (chunk.type === 'error' && chunk.error) {
+            errorMessage = chunk.error.message;
           }
         }
       } finally {
@@ -2387,14 +2479,129 @@ export class SandboxAgentController {
         });
       }
 
-      const localPlan = parseCommandToPlan(prompt, this.desktop.getActiveApp(), this.state.controlMode);
+      if (errorMessage) {
+        return {
+          taskTitle: 'Provider error',
+          replyText: errorMessage,
+          clearAnnotationsFirst: true,
+          steps: [
+            {
+              id: `provider-err-${Date.now()}`,
+              description: errorMessage,
+              isMutating: false,
+              callout: {
+                id: `err-callout-${Date.now()}`,
+                text: `${entry.label}: ${errorMessage}`,
+                x: 380,
+                y: 112,
+                bgColor: '#E5484D',
+                textColor: '#FFFFFF',
+              },
+              actionDescriptor: {
+                kind: 'guide_callout',
+                text: `${entry.label}: ${errorMessage}`,
+                x: 380,
+                y: 112,
+                bgColor: '#E5484D',
+                textColor: '#FFFFFF',
+              },
+            },
+          ],
+        };
+      }
+
       const reply = streamedText.trim();
+      if (!reply) {
+        const emptyMsg = `${entry.label} returned an empty response for model "${endpoint.model}".`;
+        return {
+          taskTitle: 'Empty response',
+          replyText: emptyMsg,
+          steps: [
+            {
+              id: `provider-empty-${Date.now()}`,
+              description: emptyMsg,
+              isMutating: false,
+              callout: {
+                id: `empty-callout-${Date.now()}`,
+                text: emptyMsg,
+                x: 380,
+                y: 112,
+                bgColor: '#E5484D',
+                textColor: '#FFFFFF',
+              },
+              actionDescriptor: {
+                kind: 'guide_callout',
+                text: emptyMsg,
+                x: 380,
+                y: 112,
+                bgColor: '#E5484D',
+                textColor: '#FFFFFF',
+              },
+            },
+          ],
+        };
+      }
+
+      // Render the REAL AI answer in a crisp green talk bubble (#33C557) — never overwrite it with
+      // hardcoded Photo Studio / Timeline regex scripts!
       return {
-        ...localPlan,
-        replyText: reply || localPlan.replyText,
+        taskTitle: entry.label,
+        replyText: reply,
+        clearAnnotationsFirst: true,
+        steps: [
+          {
+            id: `ai-reply-${Date.now()}`,
+            description: `Reply from ${entry.label}`,
+            isMutating: false,
+            callout: {
+              id: `ai-callout-${Date.now()}`,
+              text: reply,
+              x: 380,
+              y: 112,
+              bgColor: '#33C557',
+              textColor: '#0B1A10',
+            },
+            actionDescriptor: {
+              kind: 'guide_callout',
+              text: reply,
+              x: 380,
+              y: 112,
+              bgColor: '#33C557',
+              textColor: '#0B1A10',
+            },
+          },
+        ],
       };
-    } catch {
-      return null;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return {
+        taskTitle: 'Connection error',
+        replyText: msg,
+        clearAnnotationsFirst: true,
+        steps: [
+          {
+            id: `provider-catch-${Date.now()}`,
+            description: msg,
+            isMutating: false,
+            callout: {
+              id: `catch-callout-${Date.now()}`,
+              text: `${entry.label} error: ${msg}`,
+              x: 380,
+              y: 112,
+              bgColor: '#E5484D',
+              textColor: '#FFFFFF',
+            },
+            actionDescriptor: {
+              kind: 'guide_callout',
+              text: `${entry.label} error: ${msg}`,
+              x: 380,
+              y: 112,
+              bgColor: '#E5484D',
+              textColor: '#FFFFFF',
+            },
+          },
+        ],
+      };
     }
   }
 
