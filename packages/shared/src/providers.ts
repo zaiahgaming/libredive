@@ -3,7 +3,7 @@ import type { AccessibilityElement, ComputerAction, CoordinateSpace, Rect } from
 import { CoordinateSpaceSchema } from './actions.js';
 
 // ============================================================================
-// 1. Provider & Model Capability Descriptors (29 Built-In Provider Kinds)
+// 1. Provider & Model Capability Descriptors (31 Built-In Provider Kinds)
 // ============================================================================
 
 export const ProviderKindSchema = z.enum([
@@ -16,6 +16,7 @@ export const ProviderKindSchema = z.enum([
   'localai',
   'jan',
   'webgpu-browser',
+  'chrome-ai',
   'liquid-cloud',
   'gemini',
   'openai',

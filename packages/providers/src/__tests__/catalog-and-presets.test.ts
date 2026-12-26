@@ -20,7 +20,7 @@ import {
 
 describe('Declarative 29-Provider Catalog & 5 Preset Profiles', () => {
   it('defines all 29 ProviderKinds with schema-valid capabilities and models', () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(30);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(31);
     for (const kind of ProviderKindSchema.options) {
       const entry = PROVIDER_CATALOG[kind];
       expect(entry, `Missing catalog entry for ${kind}`).toBeDefined();

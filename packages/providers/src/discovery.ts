@@ -19,6 +19,7 @@ import { OllamaAdapter } from './adapters/ollama.js';
 import { LlamaCppAdapter } from './adapters/llama-cpp.js';
 import { OpenAICompatAdapter } from './adapters/openai-compat.js';
 import { WebGpuLfm3OmniAdapter } from './adapters/realtime-cloud.js';
+import { ChromeBuiltInAiAdapter } from './adapters/chrome-ai.js';
 import { createTimeoutSignal, joinUrl, redactSecrets } from './utils/isomorphic.js';
 
 export interface LocalProbeTarget {
@@ -35,6 +36,8 @@ export interface DiscoveryOptions {
   targets?: LocalProbeTarget[];
   /** Include browser WebGPU probe (`navigator.gpu`). Default true. */
   includeWebGpu?: boolean;
+  /** Include Chrome Built-in AI probe (`LanguageModel` / Gemini Nano). Default true. */
+  includeChromeAi?: boolean;
   /** Also hydrate OpenRouter public `/api/v1/models` catalog (no API key needed). Default false. */
   includeOpenRouterCatalog?: boolean;
   /** OpenRouter API base URL override for testing. */
@@ -161,6 +164,27 @@ export class ProviderDiscoveryService {
       if (webGpuAvailable) {
         detectedProviders.push(adapter.config);
         models.push(...webGpuModels);
+      }
+    }
+
+    if (opts.includeChromeAi !== false) {
+      const chromeAiStart = Date.now();
+      const probe = await ChromeBuiltInAiAdapter.probe();
+      const adapter = new ChromeBuiltInAiAdapter();
+      const chromeAiReady = probe.status === 'available';
+      const chromeAiModels = chromeAiReady ? await adapter.listModels() : [];
+      health.push({
+        providerId: 'chrome-ai',
+        kind: 'chrome-ai',
+        ok: chromeAiReady,
+        latencyMs: Date.now() - chromeAiStart,
+        modelsCount: chromeAiModels.length,
+        error: chromeAiReady ? undefined : probe.reason,
+        checkedAtMs: Date.now(),
+      });
+      if (chromeAiReady) {
+        detectedProviders.push(adapter.config);
+        models.push(...chromeAiModels);
       }
     }
 
@@ -455,7 +479,7 @@ export interface RoutingChainEntry {
   kind: ProviderKind;
   model: string;
   role: RecommendedRoleTag;
-  source: 'local-live' | 'browser-webgpu' | 'cloud-env' | 'offline-demo';
+  source: 'local-live' | 'browser-webgpu' | 'browser-chrome-ai' | 'cloud-env' | 'offline-demo';
   isFree: boolean;
   estimatedMonthlyCostUsd: number;
   reason: string;
@@ -615,16 +639,18 @@ export async function discoverAllProviders(
   const liveOtherLocal = sanitizedDetectedProviders.find(
     (p) =>
       p.kind !== 'webgpu-browser' &&
+      p.kind !== 'chrome-ai' &&
       p.id !== 'llama-cpp-local' &&
       p.id !== 'llama-cpp-vl' &&
       p.id !== 'llama-cpp-legacy' &&
       p.kind !== 'ollama',
   );
   const liveWebGpu = sanitizedDetectedProviders.find((p) => p.kind === 'webgpu-browser');
+  const liveChromeAi = sanitizedDetectedProviders.find((p) => p.kind === 'chrome-ai');
 
   const configuredByKind = new Map(configuredCloudProviders.map((c) => [c.kind, c]));
 
-  // Build ranked routingChain: Live local -> WebGPU -> Free cloud -> Paid BYOK -> Offline Demo
+  // Build ranked routingChain: Live local -> WebGPU / Chrome Built-in AI -> Free cloud -> Paid BYOK -> Offline Demo
   const routingChain: RoutingChainEntry[] = [];
   const pushRoute = (entry: Omit<RoutingChainEntry, 'rank'>) => {
     routingChain.push({ rank: routingChain.length + 1, ...entry });
@@ -680,6 +706,7 @@ export async function discoverAllProviders(
   for (const local of sanitizedDetectedProviders) {
     if (
       local.kind === 'webgpu-browser' ||
+      local.kind === 'chrome-ai' ||
       local.id === liveLlamaOmni?.id ||
       local.id === liveLlamaVl?.id ||
       local.id === liveOllama?.id
@@ -699,6 +726,19 @@ export async function discoverAllProviders(
       isFree: true,
       estimatedMonthlyCostUsd: 0,
       reason: `Live local ${local.label} server ($0/mo)`,
+    });
+  }
+
+  if (liveChromeAi) {
+    pushRoute({
+      providerId: liveChromeAi.id,
+      kind: 'chrome-ai',
+      model: 'gemini-nano',
+      role: 'planner',
+      source: 'browser-chrome-ai',
+      isFree: true,
+      estimatedMonthlyCostUsd: 0,
+      reason: 'Chrome Built-in AI (Gemini Nano via Prompt API — $0/mo, offline, zero API key)',
     });
   }
 

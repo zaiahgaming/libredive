@@ -77,7 +77,7 @@ describe('@libredive/overlay-ui stylesheet & design tokens', () => {
   it('catalog covers all 29 ProviderKind enum values and 5 presets', () => {
     const schemaKinds = new Set(ProviderKindSchema.options);
     const catalogKinds = new Set(PROVIDER_CATALOG_METADATA.map((p) => p.kind));
-    expect(catalogKinds.size).toBe(30);
+    expect(catalogKinds.size).toBe(31);
     for (const kind of schemaKinds) {
       expect(catalogKinds.has(kind)).toBe(true);
     }

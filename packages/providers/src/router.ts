@@ -18,6 +18,7 @@ import {
 } from './catalog.js';
 import { resolvePresetProfile } from './presets.js';
 import { AnthropicAdapter } from './adapters/anthropic.js';
+import { ChromeBuiltInAiAdapter } from './adapters/chrome-ai.js';
 import { CodexCliAdapter } from './adapters/codex-cli.js';
 import { DemoMockAdapter, DemoMockRealtimeAdapter } from './adapters/demo-mock.js';
 import { GeminiAdapter, GeminiLiveRealtimeAdapter } from './adapters/gemini.js';
@@ -187,6 +188,8 @@ export function createModelAdapter(config: ProviderConfig): ModelAdapter {
       return new MlxLocalAdapter(config);
     case 'webgpu-browser':
       return new WebGpuLfm3OmniAdapter(config);
+    case 'chrome-ai':
+      return new ChromeBuiltInAiAdapter(config);
     case 'codex-cli':
       return new CodexCliAdapter(config);
     default:

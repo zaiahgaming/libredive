@@ -259,12 +259,50 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
   });
 
   it('instantiates and wire-verifies EVERY SINGLE ONE of the 29 ProviderKinds', async () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(30);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(31);
     const verifiedProviders: ProviderKind[] = [];
 
     for (const kind of ALL_PROVIDER_KINDS) {
       const entry = PROVIDER_CATALOG[kind];
       const defaultModel = entry.defaultModels[0]?.id ?? 'custom-vlm-1';
+
+      // Chrome Built-in AI (Gemini Nano via Prompt API — zero API key, on-device)
+      if (kind === 'chrome-ai') {
+        const { ChromeBuiltInAiAdapter } = await import('../adapters/chrome-ai.js');
+        const nanoAdapter = new ChromeBuiltInAiAdapter(
+          {},
+          {
+            languageModel: {
+              async availability() {
+                return 'available';
+              },
+              async create() {
+                return {
+                  async prompt() {
+                    return 'Gemini Nano ok.';
+                  },
+                  promptStreaming() {
+                    return (async function* () {
+                      yield 'Gemini Nano ok.';
+                    })();
+                  },
+                  destroy() {},
+                };
+              },
+            },
+          },
+        );
+        const chunks = await collect(
+          nanoAdapter.streamTurn({
+            model: defaultModel,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hi' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'done')).toBe(true);
+        verifiedProviders.push(kind);
+        continue;
+      }
 
       // Local authenticated OpenAI Codex CLI (uses Node runner instead of direct HTTP endpoint)
       if (kind === 'codex-cli') {
@@ -461,8 +499,8 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
       verifiedProviders.push(kind);
     }
 
-    expect(verifiedProviders).toHaveLength(30);
-    expect(new Set(verifiedProviders).size).toBe(30);
+    expect(verifiedProviders).toHaveLength(31);
+    expect(new Set(verifiedProviders).size).toBe(31);
   });
 
   it('enforces cloud/enterprise API key & config validation while permitting zero-key local & custom providers', async () => {

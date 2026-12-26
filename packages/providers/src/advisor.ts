@@ -144,6 +144,7 @@ const PROVIDER_BASELINE_PRIORS: Record<ProviderKind, BaselinePerfPrior> = {
   localai: { ttftMs: 380, tokensPerSec: 40 },
   jan: { ttftMs: 380, tokensPerSec: 40 },
   'webgpu-browser': { ttftMs: 420, tokensPerSec: 32 },
+  'chrome-ai': { ttftMs: 180, tokensPerSec: 65 },
   'liquid-cloud': { ttftMs: 240, tokensPerSec: 140 },
   gemini: { ttftMs: 320, tokensPerSec: 160 },
   openai: { ttftMs: 380, tokensPerSec: 120 },

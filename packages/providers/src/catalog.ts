@@ -36,6 +36,7 @@ export type WireAdapterKind =
   | 'realtime-cloud'
   | 'enterprise'
   | 'webgpu-browser'
+  | 'chrome-ai'
   | 'codex-cli';
 
 export interface ProviderCatalogEntry {
@@ -527,6 +528,50 @@ export const PROVIDER_CATALOG: Record<ProviderKind, ProviderCatalogEntry> = {
           audioOutputSampleRateHz: AUDIO_SAMPLE_RATES.lfm3OmniOutputHz,
         }),
         { tags: ['free', 'browser', 'webgpu', 'omni'], quantization: 'q4f16', sizeBytes: 2_470_000_000 },
+      ),
+    ],
+  },
+
+  'chrome-ai': {
+    kind: 'chrome-ai',
+    id: 'chrome-ai',
+    label: 'Chrome Built-in AI (Gemini Nano)',
+    category: 'browser',
+    defaultBaseUrl: 'chrome-ai://local',
+    authScheme: 'none',
+    wireAdapter: 'chrome-ai',
+    isFreeTier: true,
+    freeBadge: 'On-Device Free',
+    isLocal: true,
+    defaultCapabilities: caps({
+      ...LOCAL_FREE_BASE,
+      supportsAudioIn: true,
+      supportsAudioOut: false,
+      supportsVision: true,
+      supportsVideoStream: false,
+      supportsToolCalling: true,
+      supportsStructuredOutput: true,
+      maxContextTokens: 8_192,
+      maxImagesPerTurn: 2,
+    }),
+    defaultModels: [
+      makeModel(
+        'chrome-ai',
+        'chrome-ai',
+        'gemini-nano',
+        'Gemini Nano (Chrome Built-in Prompt API)',
+        caps({
+          ...LOCAL_FREE_BASE,
+          supportsAudioIn: true,
+          supportsAudioOut: false,
+          supportsVision: true,
+          supportsVideoStream: false,
+          supportsToolCalling: true,
+          supportsStructuredOutput: true,
+          maxContextTokens: 8_192,
+          maxImagesPerTurn: 2,
+        }),
+        { tags: ['free', 'browser', 'on-device', 'offline', 'multimodal', 'structured-output'] },
       ),
     ],
   },

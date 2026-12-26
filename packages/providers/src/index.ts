@@ -115,6 +115,22 @@ export {
   type CodexCliRunner,
   type CodexCliStatus,
 } from './adapters/codex-cli.js';
+export {
+  ChromeBuiltInAiAdapter,
+  getChromeLanguageModelGlobal,
+  probeChromeAiAvailability,
+  type ChromeAiProbeResult,
+  type ChromeBuiltInAiOptions,
+  type ChromeLanguageModelAvailability,
+  type ChromeLanguageModelCreateOptions,
+  type ChromeLanguageModelDownloadMonitor,
+  type ChromeLanguageModelExpectedIO,
+  type ChromeLanguageModelPromptContentPart,
+  type ChromeLanguageModelPromptMessage,
+  type ChromeLanguageModelPromptOptions,
+  type ChromeLanguageModelSession,
+  type ChromeLanguageModelStatic,
+} from './adapters/chrome-ai.js';
 export { DemoMockAdapter, DemoMockRealtimeAdapter } from './adapters/demo-mock.js';
 
 // 4. Audio/Voice Modular Adapters & PCM16 Resampler

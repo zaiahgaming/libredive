@@ -212,8 +212,8 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
   });
 
   it('covers exactly all 29 ProviderKinds', () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(30);
-    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(30);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(31);
+    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(31);
   });
 
   it.each(ALL_PROVIDER_KINDS)(
@@ -222,6 +222,43 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
       const entry = PROVIDER_CATALOG[kind];
       const modelId = entry.defaultModels[0]?.id ?? 'custom-model-v1';
       const secretKey = `sk-matrix-secret-${kind}-42424242`;
+
+      if (kind === 'chrome-ai') {
+        const { ChromeBuiltInAiAdapter } = await import('../adapters/chrome-ai.js');
+        const adapter = new ChromeBuiltInAiAdapter(
+          {},
+          {
+            languageModel: {
+              async availability() {
+                return 'available';
+              },
+              async create() {
+                return {
+                  async prompt() {
+                    return 'Chrome Nano ok';
+                  },
+                  promptStreaming() {
+                    return (async function* () {
+                      yield 'Chrome ';
+                      yield 'Nano ok';
+                    })();
+                  },
+                  destroy() {},
+                };
+              },
+            },
+          },
+        );
+        const chunks = await collect(
+          adapter.streamTurn({
+            model: modelId,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'done')).toBe(true);
+        return;
+      }
 
       if (kind === 'codex-cli') {
         const { CodexCliAdapter } = await import('../adapters/codex-cli.js');

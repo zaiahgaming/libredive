@@ -237,6 +237,21 @@ export const PROVIDER_CATALOG_METADATA: readonly ProviderMetadata[] = [
     badge: 'ZERO-INSTALL WEBGPU',
   },
   {
+    kind: 'chrome-ai',
+    id: 'chrome-ai',
+    label: 'Chrome Built-in AI (Gemini Nano)',
+    category: 'local',
+    defaultBaseUrl: 'chrome-ai://local',
+    freeTier: true,
+    isLocal: true,
+    requiresApiKey: false,
+    supportsAudio: true,
+    supportsVision: true,
+    supportsNativeCua: false,
+    recommendedModels: ['gemini-nano'],
+    badge: 'ON-DEVICE FREE',
+  },
+  {
     kind: 'codex-cli',
     id: 'codex-cli',
     label: 'OpenAI Codex CLI (Local Auth)',
@@ -569,6 +584,7 @@ export const LOCAL_SERVER_KINDS: readonly ProviderKind[] = [
   'lm-studio',
   'mlx',
   'webgpu-browser',
+  'chrome-ai',
 ];
 
 export function findProviderMeta(idOrKind: string): ProviderMetadata | undefined {

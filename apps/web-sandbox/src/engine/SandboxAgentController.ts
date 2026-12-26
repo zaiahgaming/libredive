@@ -35,8 +35,10 @@ import {
   UnifiedProviderRouter,
   createDefaultProviderConfig,
   getAllCatalogModels,
+  getChromeLanguageModelGlobal,
   getProviderCatalogEntry,
   listPresetProfiles,
+  probeChromeAiAvailability,
   type DiscoveryOptions,
   type DiscoveryReport,
   type ProviderCatalogEntry,
@@ -1022,6 +1024,7 @@ export class SandboxAgentController {
     this.discoveryService = new ProviderDiscoveryService();
     const hasWebGpu =
       typeof navigator !== 'undefined' && Boolean((navigator as unknown as { gpu?: unknown }).gpu);
+    const hasChromeAi = getChromeLanguageModelGlobal() !== null;
     this.discoveryState = {
       statuses: [
         {
@@ -1031,6 +1034,17 @@ export class SandboxAgentController {
           latencyMs: 0,
           modelsCount: hasWebGpu ? 1 : 0,
           error: hasWebGpu ? undefined : 'WebGPU unavailable in this browser',
+          checkedAtMs: Date.now(),
+        },
+        {
+          providerId: 'chrome-ai',
+          kind: 'chrome-ai',
+          ok: hasChromeAi,
+          latencyMs: 0,
+          modelsCount: hasChromeAi ? 1 : 0,
+          error: hasChromeAi
+            ? undefined
+            : 'Chrome Built-in AI (LanguageModel) unavailable in this browser',
           checkedAtMs: Date.now(),
         },
       ],
@@ -1237,15 +1251,33 @@ export class SandboxAgentController {
       const webGpuProbe = await probeWebGpuLfm3();
       const webGpuHealth = report.health.find((h) => h.kind === 'webgpu-browser');
       const webGpuAvailable = webGpuProbe.supported || Boolean(webGpuHealth?.ok);
-      const statuses = report.health.map((h) =>
-        h.kind === 'webgpu-browser'
-          ? {
-              ...h,
-              ok: webGpuAvailable,
-              error: webGpuAvailable ? undefined : webGpuProbe.reason,
-            }
-          : h,
-      );
+      const chromeAiProbe = await probeChromeAiAvailability();
+      const hasChromeAiEntry = report.health.some((h) => h.kind === 'chrome-ai');
+      const chromeAiStatus: ProviderHealthStatus = {
+        providerId: 'chrome-ai',
+        kind: 'chrome-ai',
+        ok: chromeAiProbe.status === 'available',
+        latencyMs: 0,
+        modelsCount: chromeAiProbe.status === 'available' ? 1 : 0,
+        error: chromeAiProbe.status === 'available' ? undefined : chromeAiProbe.reason,
+        checkedAtMs: Date.now(),
+      };
+      const statuses = report.health.map((h) => {
+        if (h.kind === 'webgpu-browser') {
+          return {
+            ...h,
+            ok: webGpuAvailable,
+            error: webGpuAvailable ? undefined : webGpuProbe.reason,
+          };
+        }
+        if (h.kind === 'chrome-ai') {
+          return chromeAiStatus;
+        }
+        return h;
+      });
+      if (!hasChromeAiEntry) {
+        statuses.push(chromeAiStatus);
+      }
 
       const models = this.mergeCatalogModels(report.models);
 
@@ -1804,16 +1836,20 @@ export class SandboxAgentController {
     };
 
     // Hot-register any updated providerConfigs into the browser router so Settings -> Save & Use
-    // actually connects Gemini / OpenAI / Groq / OpenRouter in the Web Sandbox!
+    // actually connects Gemini / OpenAI / Groq / OpenRouter / Chrome Built-in AI in the Web Sandbox!
     if (Array.isArray(patch.providerConfigs) && patch.providerConfigs.length > 0) {
       for (const cfg of patch.providerConfigs) {
-        if (cfg.apiKey && cfg.apiKey.trim().length > 0) {
-          const entry = getProviderCatalogEntry(cfg.kind);
+        const entry = getProviderCatalogEntry(cfg.kind);
+        const hasKey = Boolean(cfg.apiKey && cfg.apiKey.trim().length > 0);
+        const isZeroKeyBrowser =
+          entry.authScheme === 'none' &&
+          (cfg.kind === 'chrome-ai' || cfg.kind === 'webgpu-browser');
+        if (hasKey || isZeroKeyBrowser) {
           const merged = createDefaultProviderConfig(cfg.kind, {
             ...cfg,
             id: cfg.id || entry.id,
             baseUrl: cfg.baseUrl || entry.defaultBaseUrl,
-            apiKey: cfg.apiKey.trim(),
+            apiKey: hasKey ? cfg.apiKey!.trim() : undefined,
             enabled: true,
           });
           this.router.registerProvider(merged);
@@ -1826,7 +1862,7 @@ export class SandboxAgentController {
             const targetModel =
               nextSettings.roleAssignments.plannerModel ||
               entry.defaultModels[0]?.id ||
-              'gemini-3.8-flash';
+              (cfg.kind === 'chrome-ai' ? 'gemini-nano' : 'gemini-3.8-flash');
             this.directEndpoint = {
               provider: merged.kind,
               baseUrl: merged.baseUrl,
@@ -1837,6 +1873,22 @@ export class SandboxAgentController {
             this.router.switchRoleB(merged.id, targetModel);
           }
         }
+      }
+    } else if (patch.roleAssignments?.plannerProviderId && this.backendMode !== 'daemon-ws') {
+      const targetId = patch.roleAssignments.plannerProviderId;
+      if (targetId === 'chrome-ai' || targetId === 'webgpu-browser') {
+        const entry = getProviderCatalogEntry(targetId);
+        const merged = createDefaultProviderConfig(targetId, { enabled: true });
+        this.router.registerProvider(merged);
+        const targetModel =
+          nextSettings.roleAssignments.plannerModel || entry.defaultModels[0]?.id || 'gemini-nano';
+        this.directEndpoint = {
+          provider: targetId,
+          baseUrl: merged.baseUrl,
+          model: targetModel,
+        };
+        this.backendMode = 'direct-provider';
+        this.router.switchRoleB(merged.id, targetModel);
       }
     }
 

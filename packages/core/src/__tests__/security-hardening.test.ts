@@ -861,7 +861,7 @@ describe('Wave 10 Security Hardening Regression Suite (P0-CORE-1..4, P1-CORE-5..
     expect(statusBody.daemonConnected).toBe(true);
     expect(statusBody.mode).toBe('auto');
     expect(statusBody.activeProvider).toBeTruthy();
-    expect(statusBody.providerCount).toBe(30);
+    expect(statusBody.providerCount).toBe(31);
     expect(statusBody.clients).toBe(0);
     expect(statusBody.visionStats).toBeDefined();
   });

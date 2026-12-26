@@ -293,8 +293,9 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
     const ctrl = new SandboxAgentController(mutator);
 
     const catalog = ctrl.getProviderCatalog();
-    expect(catalog).toHaveLength(30);
+    expect(catalog).toHaveLength(31);
     expect(catalog.some((p) => p.kind === 'llama-cpp')).toBe(true);
+    expect(catalog.some((p) => p.kind === 'chrome-ai')).toBe(true);
     expect(catalog.some((p) => p.kind === 'webgpu-browser')).toBe(true);
     expect(catalog.some((p) => p.kind === 'openrouter')).toBe(true);
 
@@ -322,6 +323,8 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
     });
     expect(report.health.some((h) => h.kind === 'ollama')).toBe(true);
     expect(report.health.some((h) => h.kind === 'webgpu-browser')).toBe(true);
+    expect(report.health.some((h) => h.kind === 'chrome-ai')).toBe(true);
+    expect(ctrl.getDiscoverySnapshot().statuses.some((h) => h.kind === 'chrome-ai')).toBe(true);
     expect(ctrl.getDiscoverySnapshot().models.length).toBeGreaterThan(20);
 
     // Direct provider configured against unreachable local port surfaces a real error talk bubble
@@ -341,6 +344,59 @@ describe('@libredive/providers integration in SandboxAgentController', () => {
         .getState()
         .annotations.some((a) => a.kind === 'callout' && a.bgColor === '#E5484D'),
     ).toBe(true);
+  });
+
+  it('activates zero-key Chrome Built-in AI (Gemini Nano) directly via updateSettings without an API key', async () => {
+    const origLm = (globalThis as unknown as { LanguageModel?: unknown }).LanguageModel;
+    (globalThis as unknown as { LanguageModel?: unknown }).LanguageModel = {
+      async availability() {
+        return 'available';
+      },
+      async create() {
+        return {
+          async prompt() {
+            return 'Hi from on-device Gemini Nano!';
+          },
+          promptStreaming() {
+            return (async function* () {
+              yield 'Hi from on-device ';
+              yield 'Gemini Nano!';
+            })();
+          },
+          destroy() {},
+        };
+      },
+    };
+    try {
+      const { mutator } = createMockDesktop();
+      const ctrl = new SandboxAgentController(mutator);
+      ctrl.timingScale = 0;
+
+      ctrl.updateSettings({
+        roleAssignments: {
+          ...ctrl.getState().settings.roleAssignments,
+          plannerProviderId: 'chrome-ai',
+          plannerModel: 'gemini-nano',
+        },
+      });
+      expect(ctrl.getBackendMode()).toBe('direct-provider');
+      expect(ctrl.getState().metrics.providerLabel).toContain('Chrome Built-in AI');
+
+      await ctrl.submitPrompt('hello');
+      const bubble = ctrl
+        .getState()
+        .annotations.find((a) => a.kind === 'callout' && a.text.includes('Gemini Nano'));
+      expect(bubble).toBeDefined();
+      if (bubble && bubble.kind === 'callout') {
+        expect(bubble.bgColor).toBe('#33C557');
+      }
+    } finally {
+      if (origLm === undefined) {
+        delete (globalThis as unknown as { LanguageModel?: unknown }).LanguageModel;
+      } else {
+        (globalThis as unknown as { LanguageModel?: unknown }).LanguageModel = origLm;
+      }
+    }
   });
 
   it('replies to "hello" with an emerald green talk bubble in demo-local mode', async () => {
