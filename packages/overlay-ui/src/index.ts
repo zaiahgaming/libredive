@@ -74,6 +74,10 @@ export {
 } from './components/SkydiveSettingsPanel.js';
 
 export { UsageNoticeToast, type UsageNoticeToastProps } from './components/UsageNoticeToast.js';
+export {
+  ModelSelectorCombo,
+  type ModelSelectorComboProps,
+} from './components/ModelSelectorCombo.js';
 
 // Wave 5 & 13 Accessibility, Onboarding, Cheatsheet & Inspector Components
 export {

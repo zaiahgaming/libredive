@@ -20,7 +20,7 @@
 
 set -euo pipefail
 
-REPO_URL="${LIBREDIVE_REPO_URL:-https://github.com/libredive/libredive.git}"
+REPO_URL="${LIBREDIVE_REPO_URL:-https://github.com/zaiahgaming/libredive.git}"
 INSTALL_DIR="${LIBREDIVE_DIR:-$HOME/libredive}"
 WITH_LFM3=0
 DRY_RUN=0

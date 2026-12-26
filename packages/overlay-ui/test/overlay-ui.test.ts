@@ -517,6 +517,13 @@ describe('SkydiveSettingsPanel across all 4 tabs', () => {
     expect(html).toContain('skydive-role-voice');
     expect(html).toContain('skydive-role-planner');
     expect(html).toContain('skydive-role-grounder');
+    expect(html).toContain('role="combobox"');
+    expect(html).toContain('label="Local &amp; Browser (No Key Needed)"');
+    expect(html).toContain('label="Free Cloud Tier"');
+    expect(html).toContain('label="Cloud &amp; Enterprise (BYOK / Custom)"');
+    expect(html).toContain('No key needed');
+    expect(html).toContain('Use Provider');
+    expect(html).not.toContain('<datalist');
     expect(html).toContain('$0.00 FREE');
   });
 

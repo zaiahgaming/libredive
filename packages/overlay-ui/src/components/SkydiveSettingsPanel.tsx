@@ -40,6 +40,7 @@ import type {
 import { DEFAULT_SKYDIVE_SETTINGS, OFFICIAL_SKYDIVE_SETTINGS_ROWS } from '@libredive/shared';
 import { SkydiveGlyph } from './SkydiveOrb.js';
 import { UsageNoticeToast } from './UsageNoticeToast.js';
+import { ModelSelectorCombo } from './ModelSelectorCombo.js';
 import type { McpServerSummary } from './SkydiveTimelineDrawer.js';
 import {
   findProviderMeta,
@@ -1655,13 +1656,26 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                 const currentProviderId = settings.roleAssignments[role.providerField];
                 const currentModel = settings.roleAssignments[role.modelField];
                 const meta = findProviderMeta(currentProviderId);
+                const resolvedProviderValue = meta?.id ?? currentProviderId;
                 const roleModels = discoveredModels.filter(
-                  (m) => m.providerId === currentProviderId,
+                  (m) =>
+                    m.providerId === currentProviderId ||
+                    (meta && (m.providerId === meta.id || m.providerKind === meta.kind)),
                 );
-                const suggestions =
-                  roleModels.length > 0
-                    ? roleModels.map((m) => m.id)
-                    : meta?.recommendedModels ?? [];
+                const suggestions = Array.from(
+                  new Set([
+                    ...roleModels.map((m) => m.id),
+                    ...(meta?.recommendedModels ?? []),
+                  ]),
+                );
+
+                const localProviders = PROVIDER_CATALOG_METADATA.filter((p) => p.category === 'local');
+                const freeCloudProviders = PROVIDER_CATALOG_METADATA.filter(
+                  (p) => p.category === 'free-cloud',
+                );
+                const byokProviders = PROVIDER_CATALOG_METADATA.filter(
+                  (p) => p.category !== 'local' && p.category !== 'free-cloud',
+                );
 
                 return (
                   <div
@@ -1680,7 +1694,7 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                       <div style={{ fontSize: '12.5px', fontWeight: 560 }}>{role.label}</div>
                       {meta?.freeTier && (
                         <span style={{ fontSize: '10.5px', color: aa.emerald, fontWeight: 650 }}>
-                          $0.00 FREE TIER
+                          {meta.requiresApiKey ? '$0.00 FREE TIER' : 'FREE · NO KEY'}
                         </span>
                       )}
                     </div>
@@ -1688,15 +1702,16 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                     <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', width: '100%' }}>
                       <select
                         aria-label={`${role.label} provider`}
-                        value={currentProviderId}
+                        value={resolvedProviderValue}
                         onChange={(e) => {
                           const nextMeta = findProviderMeta(e.target.value);
-                          setSelectedConfigProviderId(e.target.value);
+                          setSelectedConfigProviderId(nextMeta?.id ?? e.target.value);
+                          setSavedConfigNotice(null);
                           patchSettings({
                             activePresetId: 'custom',
                             roleAssignments: {
                               ...settings.roleAssignments,
-                              [role.providerField]: e.target.value,
+                              [role.providerField]: nextMeta?.id ?? e.target.value,
                               [role.modelField]: nextMeta?.recommendedModels[0] ?? currentModel,
                             },
                           });
@@ -1704,11 +1719,27 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                         className="skydive-settings-control"
                         style={{ ...selectStyle, width: '100%', fontSize: '12.5px' }}
                       >
-                        {PROVIDER_CATALOG_METADATA.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.label} {p.freeTier ? '(Free)' : '(BYOK)'}
-                          </option>
-                        ))}
+                        <optgroup label="Local & Browser (No Key Needed)">
+                          {localProviders.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Free Cloud Tier">
+                          {freeCloudProviders.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.label} (Free)
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Cloud & Enterprise (BYOK / Custom)">
+                          {byokProviders.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.label} {p.freeTier ? '(Free)' : '(BYOK)'}
+                            </option>
+                          ))}
+                        </optgroup>
                       </select>
                       <ChevronDown
                         size={14}
@@ -1722,36 +1753,21 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                       />
                     </span>
 
-                    <input
-                      type="text"
-                      aria-label={`${role.label} model`}
-                      list={`models-${role.roleKey}-${tabPrefix}`}
+                    <ModelSelectorCombo
+                      ariaLabel={`${role.label} model`}
                       value={currentModel}
-                      title={currentModel}
-                      onChange={(e) =>
+                      options={suggestions}
+                      placeholder="Select or type model ID"
+                      onChange={(nextModel) =>
                         patchSettings({
                           activePresetId: 'custom',
                           roleAssignments: {
                             ...settings.roleAssignments,
-                            [role.modelField]: e.target.value,
+                            [role.modelField]: nextModel,
                           },
                         })
                       }
-                      className="skydive-settings-control"
-                      style={{
-                        width: '100%',
-                        boxSizing: 'border-box',
-                        cursor: 'text',
-                        fontSize: '12.5px',
-                        paddingRight: '10px',
-                        textOverflow: 'ellipsis',
-                      }}
                     />
-                    <datalist id={`models-${role.roleKey}-${tabPrefix}`}>
-                      {suggestions.map((m) => (
-                        <option key={m} value={m} />
-                      ))}
-                    </datalist>
                   </div>
                 );
               })}
@@ -1773,9 +1789,10 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   justifyContent: 'space-between',
                   gap: '8px',
                   marginBottom: '10px',
+                  flexWrap: 'wrap',
                 }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
                   <KeyRound size={14} aria-hidden="true" />
                   <span style={{ fontSize: '13px', fontWeight: 600 }}>
                     Configure Provider: {selectedProviderMeta.label}
@@ -1796,7 +1813,7 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   >
                     {selectedProviderMeta.badge}
                   </span>
-                  {(selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]) && (
+                  {!selectedProviderMeta.requiresApiKey && (
                     <span
                       style={{
                         fontSize: '10.5px',
@@ -1807,9 +1824,24 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                         fontWeight: 650,
                       }}
                     >
-                      Key saved
+                      No key needed
                     </span>
                   )}
+                  {selectedProviderMeta.requiresApiKey &&
+                    (selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]) && (
+                      <span
+                        style={{
+                          fontSize: '10.5px',
+                          padding: '1px 7px',
+                          borderRadius: '999px',
+                          background: aa.emeraldBg,
+                          color: aa.emerald,
+                          fontWeight: 650,
+                        }}
+                      >
+                        Key saved
+                      </span>
+                    )}
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   <button
@@ -1826,7 +1858,7 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                       fontWeight: 600,
                     }}
                   >
-                    Save &amp; Use
+                    {selectedProviderMeta.requiresApiKey ? 'Save & Use' : 'Use Provider'}
                   </button>
                   <button
                     type="button"
@@ -1842,6 +1874,7 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                       if (draftApiKey.trim()) {
                         handleSaveAndUseProvider(false);
                       } else {
+                        setSavedConfigNotice(`Testing ${selectedProviderMeta.label}…`);
                         onTestProvider?.(selectedProviderMeta.id);
                       }
                     }}
@@ -1854,7 +1887,13 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: selectedProviderMeta.requiresApiKey ? '1fr 1fr' : '1fr',
+                  gap: '8px',
+                }}
+              >
                 <div>
                   <label
                     htmlFor="skydive-provider-baseurl"
@@ -1866,7 +1905,10 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                     id="skydive-provider-baseurl"
                     type="url"
                     value={draftBaseUrl}
-                    onChange={(e) => setDraftBaseUrl(e.target.value)}
+                    onChange={(e) => {
+                      setDraftBaseUrl(e.target.value);
+                      setSavedConfigNotice(null);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') handleSaveAndUseProvider(false);
                     }}
@@ -1875,60 +1917,77 @@ export const SkydiveSettingsPanel: React.FC<SkydiveSettingsPanelProps> = ({
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="skydive-provider-apikey"
-                    style={{ display: 'block', fontSize: '11.5px', color: 'var(--skydive-settings-muted)', marginBottom: 4 }}
-                  >
-                    API Key {selectedProviderMeta.requiresApiKey ? '(Click Save & Use)' : '(Not Required)'}
-                  </label>
-                  <input
-                    id="skydive-provider-apikey"
-                    type="password"
-                    autoComplete="off"
-                    placeholder={
-                      selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]
-                        ? 'Saved locally (paste to replace)'
-                        : selectedProviderMeta.requiresApiKey
-                          ? 'sk-… / AIza… / gsk_…'
-                          : 'No key needed'
-                    }
-                    value={draftApiKey}
-                    onChange={(e) => setDraftApiKey(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') handleSaveAndUseProvider(true);
-                    }}
-                    className="skydive-settings-control"
-                    style={{ width: '100%', boxSizing: 'border-box', cursor: 'text' }}
-                  />
-                </div>
+                {selectedProviderMeta.requiresApiKey && (
+                  <div>
+                    <label
+                      htmlFor="skydive-provider-apikey"
+                      style={{ display: 'block', fontSize: '11.5px', color: 'var(--skydive-settings-muted)', marginBottom: 4 }}
+                    >
+                      API Key (Click Save &amp; Use)
+                    </label>
+                    <input
+                      id="skydive-provider-apikey"
+                      type="password"
+                      autoComplete="off"
+                      placeholder={
+                        selectedProviderConfig.hasApiKey || localSavedKeyIds[selectedProviderMeta.id]
+                          ? 'Saved locally (paste to replace)'
+                          : 'sk-… / AIza… / gsk_…'
+                      }
+                      value={draftApiKey}
+                      onChange={(e) => setDraftApiKey(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleSaveAndUseProvider(true);
+                      }}
+                      className="skydive-settings-control"
+                      style={{ width: '100%', boxSizing: 'border-box', cursor: 'text' }}
+                    />
+                  </div>
+                )}
               </div>
-              {(savedConfigNotice || statusByKind.get(selectedProviderMeta.id)) && (
+
+              {selectedProviderMeta.kind === 'llama-cpp' && (
                 <div
-                  data-testid="skydive-provider-status-line"
                   style={{
                     marginTop: '8px',
                     fontSize: '11.5px',
-                    color: (() => {
-                      const st = statusByKind.get(selectedProviderMeta.id);
-                      if (st && !st.ok) return '#F05252';
-                      if (st?.ok) return aa.emerald;
-                      return 'var(--skydive-settings-muted)';
-                    })(),
+                    color: 'var(--skydive-settings-muted)',
+                    lineHeight: 1.4,
                   }}
                 >
-                  {(() => {
-                    const st = statusByKind.get(selectedProviderMeta.id);
-                    if (st?.ok) {
-                      return `Connected in ${st.latencyMs} ms${st.modelsCount ? ` (${st.modelsCount} models available)` : ''}`;
-                    }
-                    if (st && !st.ok && st.error) {
-                      return `Error: ${st.error}`;
-                    }
-                    return savedConfigNotice;
-                  })()}
+                  Zero keys needed: run <code>./scripts/setup-lfm3.sh</code> to auto-start LFM3-Omni-2B
+                  with automatic <strong>Vulkan GPU offload</strong> (works on AMD Polaris RX 470/480/570/580,
+                  RDNA &amp; Intel — no ROCm required).
                 </div>
               )}
+
+              {(() => {
+                const st =
+                  statusByKind.get(selectedProviderMeta.id) ??
+                  statusByKind.get(selectedProviderMeta.kind);
+                if (!savedConfigNotice && !st) return null;
+                return (
+                  <div
+                    data-testid="skydive-provider-status-line"
+                    style={{
+                      marginTop: '8px',
+                      fontSize: '11.5px',
+                      color:
+                        st && !st.ok
+                          ? '#F05252'
+                          : st?.ok
+                            ? aa.emerald
+                            : 'var(--skydive-settings-muted)',
+                    }}
+                  >
+                    {st?.ok
+                      ? `Connected in ${st.latencyMs} ms${st.modelsCount ? ` (${st.modelsCount} models available)` : ''}`
+                      : st && !st.ok && st.error
+                        ? `Error: ${st.error}`
+                        : savedConfigNotice}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
