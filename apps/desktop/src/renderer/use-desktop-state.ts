@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MicCaptureStreamer } from '@libredive/audio';
 import type {
   AddMcpServerInput,
   AdvisorSummary,
@@ -308,6 +309,9 @@ export function useDesktopState(options?: { enableAudio?: boolean }): DesktopRen
   }
   const audio = audioRef.current;
 
+  const sendCommandRef = useRef<(msg: ClientToDaemonMessage) => void>(() => {});
+  const micStreamerRef = useRef<MicCaptureStreamer | null>(null);
+
   useEffect(() => {
     audio.setVoiceRepliesMode(state.settings.voiceReplies);
   }, [audio, state.settings.voiceReplies]);
@@ -480,6 +484,66 @@ export function useDesktopState(options?: { enableAudio?: boolean }): DesktopRen
     },
     [audio, bridge, enableAudio, fallbackWs],
   );
+
+  useEffect(() => {
+    sendCommandRef.current = sendCommand;
+  }, [sendCommand]);
+
+  // Capture live 16 kHz PCM16 microphone audio in the PillWindow whenever voice is connected & unmuted.
+  useEffect(() => {
+    if (!enableAudio || !state.voiceConnected || state.micMuted) {
+      if (micStreamerRef.current) {
+        void micStreamerRef.current.stop();
+        micStreamerRef.current = null;
+      }
+      return;
+    }
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      return;
+    }
+
+    let cancelled = false;
+    let lastLevelUpdateMs = 0;
+    const streamer = new MicCaptureStreamer({
+      targetSampleRateHz: 16_000,
+      chunkDurationMs: 40,
+      // Let daemon VoicePipeline handle silence suppression & end-of-utterance hangover accurately.
+      vadEnabled: false,
+      fallbackToSyntheticOnNoMic: false,
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+      onAudioChunk: (chunk) => {
+        if (cancelled) return;
+        const gate = audio.evaluateMicFrame(chunk.pcm16, chunk.sampleRateHz);
+        if (!gate.allowed) return;
+        sendCommandRef.current({
+          type: 'audio_chunk',
+          pcm16Base64: chunk.pcm16Base64,
+          sampleRateHz: chunk.sampleRateHz,
+        });
+      },
+      onLevels: (levels) => {
+        if (cancelled) return;
+        const now = Date.now();
+        if (now - lastLevelUpdateMs < 66) return;
+        lastLevelUpdateMs = now;
+        setState((prev) => (prev.voiceConnected ? { ...prev, voiceLevels: levels } : prev));
+      },
+    });
+    micStreamerRef.current = streamer;
+    void streamer.start().catch(() => {
+      // Microphone permission denied or unavailable; stay connected for text/TTS.
+    });
+
+    return () => {
+      cancelled = true;
+      void streamer.stop();
+      if (micStreamerRef.current === streamer) {
+        micStreamerRef.current = null;
+      }
+    };
+  }, [audio, enableAudio, state.micMuted, state.voiceConnected]);
 
   const browserFallbackToken = useMemo(() => {
     if (typeof window === 'undefined') return null;

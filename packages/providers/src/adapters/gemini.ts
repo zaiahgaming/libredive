@@ -854,12 +854,18 @@ export class GeminiLiveRealtimeAdapter implements RealtimeVoiceAdapter {
       return; // Respect 1 FPS frame budget
     }
     this.lastVideoFrameMs = now;
+    const isPng =
+      jpegBytes.byteLength >= 4 &&
+      jpegBytes[0] === 0x89 &&
+      jpegBytes[1] === 0x50 &&
+      jpegBytes[2] === 0x4e &&
+      jpegBytes[3] === 0x47;
     const b64 = bytesToBase64(jpegBytes);
     this.ensureAwakeAndSend(() => {
       this.sendJson({
         realtimeInput: {
           video: {
-            mimeType: 'image/jpeg',
+            mimeType: isPng ? 'image/png' : 'image/jpeg',
             data: b64,
           },
         },

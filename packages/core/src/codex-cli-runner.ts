@@ -279,7 +279,11 @@ export class NodeCodexCliRunner implements CodexCliRunner {
       child.stderr?.on('data', (d) => stderrChunks.push(String(d)));
 
       // Write prompt to stdin and close
-      child.stdin?.write(prompt, 'utf8');
+      const toolBridgeNote =
+        params.tools && params.tools.length > 0
+          ? '\n\n[LIBREDIVE GUI BRIDGE — OVERRIDES FUNCTION-CALLING]\nYou DO have full desktop GUI control in this session via JSON output! Do NOT try to call a `computer_act` function tool and NEVER say the GUI bridge is unavailable. Instead, output a fenced JSON block directly in your reply and LibreDive will immediately execute every action on the desktop:\n```json\n{"actions":[{"kind":"key","combo":"2"},{"kind":"drag","from":{"x":500,"y":350},"to":{"x":720,"y":500}}],"speak":"Done.","continuePreviousTask":false}\n```\nSupported kinds: click ({x,y}), drag ({from:{x,y},to:{x,y}}), type ({text,pressEnter}), key ({combo}), scroll ({direction:"up"|"down",amount}), wait ({seconds}), guide_highlight ({label,shape:"box"|"circle"|"underline"|"spotlight",bounds:{x,y,width,height}}), guide_callout ({text,x,y,bgColor,textColor}).\nFor multi-step goals where you need to see the updated screen after acting (e.g. after opening a menu/app), set `"continuePreviousTask": true` and LibreDive will automatically capture a fresh screenshot and call you for the next step! For stacked summary cards (like prioritizing items), emit multiple `guide_callout` actions. For pure questions/chat, just reply normally in 1-2 short sentences.\n'
+          : '';
+      child.stdin?.write(prompt + toolBridgeNote, 'utf8');
       child.stdin?.end();
 
       let lineBuf = '';

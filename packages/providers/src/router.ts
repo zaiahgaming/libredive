@@ -20,6 +20,7 @@ import { resolvePresetProfile } from './presets.js';
 import { AnthropicAdapter } from './adapters/anthropic.js';
 import { ChromeBuiltInAiAdapter } from './adapters/chrome-ai.js';
 import { CodexCliAdapter } from './adapters/codex-cli.js';
+import { AgyAcpAdapter } from './adapters/agy-acp.js';
 import { DemoMockAdapter, DemoMockRealtimeAdapter } from './adapters/demo-mock.js';
 import { GeminiAdapter, GeminiLiveRealtimeAdapter } from './adapters/gemini.js';
 import { Lfm3OmniRealtimeAdapter, LlamaCppAdapter } from './adapters/llama-cpp.js';
@@ -192,6 +193,8 @@ export function createModelAdapter(config: ProviderConfig): ModelAdapter {
       return new ChromeBuiltInAiAdapter(config);
     case 'codex-cli':
       return new CodexCliAdapter(config);
+    case 'agy-acp':
+      return new AgyAcpAdapter(config);
     default:
       return new OpenAICompatAdapter(config);
   }

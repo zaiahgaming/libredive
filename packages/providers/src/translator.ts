@@ -597,10 +597,12 @@ export function translateToolCallToComputerActions(
 
     case 'desktop_drag':
     case 'drag': {
-      const sx = asNumber(args.start_x ?? args.startX);
-      const sy = asNumber(args.start_y ?? args.startY);
-      const ex = asNumber(args.end_x ?? args.endX);
-      const ey = asNumber(args.end_y ?? args.endY);
+      const fromObj = args.from && typeof args.from === 'object' ? (args.from as Record<string, unknown>) : undefined;
+      const toObj = args.to && typeof args.to === 'object' ? (args.to as Record<string, unknown>) : undefined;
+      const sx = asNumber(args.start_x ?? args.startX ?? fromObj?.x);
+      const sy = asNumber(args.start_y ?? args.startY ?? fromObj?.y);
+      const ex = asNumber(args.end_x ?? args.endX ?? toObj?.x);
+      const ey = asNumber(args.end_y ?? args.endY ?? toObj?.y);
       if (sx === undefined || sy === undefined || ex === undefined || ey === undefined) return [];
       const start = toLogicalCoord(sx, sy, coordSpace, screen);
       const end = toLogicalCoord(ex, ey, coordSpace, screen);

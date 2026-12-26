@@ -483,12 +483,26 @@ start_server_instance() {
     --alias "$alias_name"
     --reasoning off
     --temp 0
+    --repeat-penalty 1.15
+    --repeat-last-n 64
     --host "$HOST"
     --port "$port"
     -c "$CTX_SIZE"
     -t "$THREADS_COUNT"
     -ngl "$ngl"
   )
+
+  if [ "$ngl" -gt 0 ]; then
+    server_args+=(
+      --mmproj-offload
+      -fa on
+      -ctk q8_0
+      -ctv q8_0
+      -b 2048
+      -ub 1024
+      --image-max-tokens 256
+    )
+  fi
 
   local cmd=()
   if [ "$(basename "$LLAMA_BIN")" = "llama" ]; then

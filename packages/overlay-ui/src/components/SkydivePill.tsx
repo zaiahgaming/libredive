@@ -772,6 +772,32 @@ export const SkydivePill: React.FC<SkydivePillProps> = ({
                   />
                 )}
 
+                {onCollapse && (
+                  <button
+                    type="button"
+                    onClick={onCollapse}
+                    aria-label="Enter minimal Skydive mode"
+                    title="Minimal Skydive mode"
+                    data-testid="skydive-minimal-mode-button"
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: '50%',
+                      border: 0,
+                      background: 'transparent',
+                      color: 'inherit',
+                      opacity: 0.78,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    <SkydiveOrb size={18} variant="frosted" activity="idle" showPointer={false} />
+                  </button>
+                )}
+
                 {onOpenSettings && (
                   <button
                     type="button"
@@ -869,8 +895,8 @@ export const SkydivePill: React.FC<SkydivePillProps> = ({
                 </button>
               )}
 
-              {/* Collapse to Compact Orb trigger when voice is connected */}
-              {isVoiceAppearance && onCollapse && (
+              {/* Collapse to Compact Orb trigger */}
+              {onCollapse && (
                 <button
                   type="button"
                   onClick={onCollapse}

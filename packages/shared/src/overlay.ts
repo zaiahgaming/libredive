@@ -258,7 +258,7 @@ export const SkydiveSettingsSchema = z.object({
   pushToTalkShortcut: z.string().default(DEFAULT_HOTKEYS.pushToTalk),
   turnEndDebounceMs: z.number().int().min(150).max(2000).default(350),
   /** Reconciles visual-only official Skydive ('off') with LFM3-Omni 24 kHz TTS ('on' / 'confirmations-only'). */
-  voiceReplies: VoiceRepliesModeSchema.default('confirmations-only'),
+  voiceReplies: VoiceRepliesModeSchema.default('off'),
   ttsVoice: z.string().default('af_heart'),
   idleAutoDisconnectSeconds: z.number().int().min(0).max(3600).default(30),
 

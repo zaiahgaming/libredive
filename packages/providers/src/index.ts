@@ -116,6 +116,13 @@ export {
   type CodexCliStatus,
 } from './adapters/codex-cli.js';
 export {
+  AgyAcpAdapter,
+  getAgyAcpRunner,
+  setAgyAcpRunner,
+  type AgyAcpRunner,
+  type AgyAcpStatus,
+} from './adapters/agy-acp.js';
+export {
   ChromeBuiltInAiAdapter,
   getChromeLanguageModelGlobal,
   probeChromeAiAvailability,

@@ -149,6 +149,7 @@ const PROVIDER_BASELINE_PRIORS: Record<ProviderKind, BaselinePerfPrior> = {
   gemini: { ttftMs: 320, tokensPerSec: 160 },
   openai: { ttftMs: 380, tokensPerSec: 120 },
   'codex-cli': { ttftMs: 850, tokensPerSec: 90 },
+  'agy-acp': { ttftMs: 450, tokensPerSec: 150 },
   anthropic: { ttftMs: 420, tokensPerSec: 95 },
   'xai-grok': { ttftMs: 340, tokensPerSec: 110 },
   openrouter: { ttftMs: 520, tokensPerSec: 75 },

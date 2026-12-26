@@ -329,6 +329,14 @@ export const GuideCalloutCard: React.FC<GuideCalloutCardProps> = ({
     : 24;
 
   const showSeedOnly = annotation.showSeedDot && annotation.isStreaming && annotation.text.length === 0;
+  const safeX =
+    typeof window !== 'undefined' && window.innerWidth > 420
+      ? Math.max(24, Math.min(annotation.x, window.innerWidth - 380))
+      : annotation.x;
+  const safeY =
+    typeof window !== 'undefined' && window.innerHeight > 200
+      ? Math.max(24, Math.min(annotation.y, window.innerHeight - 140))
+      : annotation.y;
 
   return (
     <div
@@ -336,8 +344,8 @@ export const GuideCalloutCard: React.FC<GuideCalloutCardProps> = ({
       className="skydive-callout-wrap"
       style={{
         position: 'absolute',
-        left: `${annotation.x}px`,
-        top: `${annotation.y}px`,
+        left: `${safeX}px`,
+        top: `${safeY}px`,
         display: 'inline-flex',
         alignItems: 'center',
         gap: `${SKYDIVE_DIMENSIONS.calloutCard.trailingDotGapPx}px`,

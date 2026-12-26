@@ -257,6 +257,7 @@ export class LinuxDesktopDriver implements DesktopDriver {
   private lastDHash: string | undefined;
   private cachedElements: Map<number, AccessibilityElement> = new Map();
   private takeoverPollTimer: ReturnType<typeof setInterval> | null = null;
+  private atspiCooldownUntilMs = 0;
 
   constructor(opts: LinuxDriverOptions = {}) {
     this.display = opts.display ?? process.env.DISPLAY ?? ':0';
@@ -420,7 +421,17 @@ export class LinuxDesktopDriver implements DesktopDriver {
     const physicalWidth = dims.width;
     const physicalHeight = dims.height;
 
-    const pngBuf = await this.execBuffer('ffmpeg', [
+    // On high-DPI / multi-monitor X11 desktops (e.g. 6144x3456), grabbing an unscaled 21MP PNG
+    // and decoding it in JS stalls the event loop and times out. Downscale natively inside ffmpeg
+    // to 768px max when no explicit ROI crop is requested for 3x faster capture & vision prefill.
+    const targetMaxDim = opts.maxDim ?? (physicalWidth > 1920 || physicalHeight > 1200 ? 768 : 0);
+    const shouldPreScale =
+      !opts.roi && targetMaxDim > 0 && Math.max(physicalWidth, physicalHeight) > targetMaxDim;
+    const preScaleRatio = shouldPreScale
+      ? targetMaxDim / Math.max(physicalWidth, physicalHeight)
+      : 1;
+
+    const ffmpegArgs = [
       '-loglevel',
       'error',
       '-f',
@@ -431,22 +442,49 @@ export class LinuxDesktopDriver implements DesktopDriver {
       `${this.display}+0,0`,
       '-frames:v',
       '1',
-      '-f',
-      'image2pipe',
-      '-vcodec',
-      'png',
-      'pipe:1',
-    ]);
+    ];
+    if (shouldPreScale) {
+      const scaledW = Math.max(2, Math.round(physicalWidth * preScaleRatio) & ~1);
+      const scaledH = Math.max(2, Math.round(physicalHeight * preScaleRatio) & ~1);
+      ffmpegArgs.push('-vf', `scale=${scaledW}:${scaledH}`);
+    }
+    ffmpegArgs.push('-f', 'image2pipe', '-vcodec', 'png', '-compression_level', '1', 'pipe:1');
+
+    const pngBuf = await this.execBuffer('ffmpeg', ffmpegArgs);
 
     let rgba = decodePng(pngBuf);
     const fgWindow = await this.getForegroundWindow().catch(() => null);
-    const zones = [...this.defaultBlackoutZones, ...(opts.blackoutZones ?? [])];
+    const rawZones = [...this.defaultBlackoutZones, ...(opts.blackoutZones ?? [])];
+    const scaleRect = (r: Rect): Rect =>
+      preScaleRatio === 1
+        ? r
+        : {
+            x: Math.round(r.x * preScaleRatio),
+            y: Math.round(r.y * preScaleRatio),
+            width: Math.max(1, Math.round(r.width * preScaleRatio)),
+            height: Math.max(1, Math.round(r.height * preScaleRatio)),
+          };
+    const zones =
+      preScaleRatio === 1
+        ? rawZones
+        : rawZones.map((z) => (z.rect ? { ...z, rect: scaleRect(z.rect) } : z));
+    const scaledFgWindow =
+      fgWindow && preScaleRatio !== 1 && fgWindow.bounds
+        ? { ...fgWindow, bounds: scaleRect(fgWindow.bounds) }
+        : fgWindow;
+    const scaledElements =
+      preScaleRatio === 1
+        ? Array.from(this.cachedElements.values())
+        : Array.from(this.cachedElements.values()).map((el) => ({
+            ...el,
+            bounds: scaleRect(el.bounds),
+          }));
 
     // 1. On-device privacy blackout redaction BEFORE frame leaves capture memory
     const redacted = redactBlackoutZones(rgba, {
       zones,
-      windows: fgWindow ? [fgWindow] : [],
-      elements: Array.from(this.cachedElements.values()),
+      windows: scaledFgWindow ? [scaledFgWindow] : [],
+      elements: scaledElements,
       includeDefaultZones: true,
     });
     rgba = redacted.image;
@@ -456,7 +494,7 @@ export class LinuxDesktopDriver implements DesktopDriver {
       rgba = cropRgba(rgba, opts.roi);
     }
 
-    // 3. Optional maxDim resize
+    // 3. Optional maxDim resize (if not already downscaled by ffmpeg)
     if (opts.maxDim && Math.max(rgba.width, rgba.height) > opts.maxDim) {
       const scale = opts.maxDim / Math.max(rgba.width, rgba.height);
       rgba = resizeRgba(rgba, Math.round(rgba.width * scale), Math.round(rgba.height * scale));
@@ -532,6 +570,11 @@ export class LinuxDesktopDriver implements DesktopDriver {
     }
 
     // 2. Linux AT-SPI2 Python helper with xdotool/xprop window fallback
+    // If AT-SPI2 recently timed out or has no live bus socket, skip for 60s instead of burning 4s per turn.
+    if (Date.now() < this.atspiCooldownUntilMs) {
+      return [];
+    }
+
     const args = [ATSPI_SCRIPT_PATH];
     if (opts?.pid !== undefined) {
       args.push('--pid', String(opts.pid));
@@ -541,14 +584,19 @@ export class LinuxDesktopDriver implements DesktopDriver {
     }
 
     try {
-      const stdout = await this.execText(resolvePythonBin(), args);
+      const { stdout } = await execFileAsync(resolvePythonBin(), args, {
+        env: this.buildEnv(),
+        timeout: Math.min(this.commandTimeoutMs, 800),
+        maxBuffer: 10 * 1024 * 1024,
+      });
       const parsed = JSON.parse(stdout || '[]') as AccessibilityElement[];
       if (Array.isArray(parsed)) {
         this.updateElementCache(parsed);
         return parsed;
       }
     } catch {
-      // Return empty cleanly if AT-SPI2 & xdotool find no windows
+      // Back off 60s when AT-SPI2 bus is unreachable or hangs so turns stay snappy.
+      this.atspiCooldownUntilMs = Date.now() + 60_000;
     }
 
     return [];

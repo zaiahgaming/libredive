@@ -196,6 +196,11 @@ export function computePlatformChromiumSwitches(
       switches.push({ name: 'use-gl', value: 'angle' });
       switches.push({ name: 'use-angle', value: 'swiftshader' });
       switches.push({ name: 'enable-unsafe-swiftshader' });
+    } else {
+      // Maximize GPU compositing & rasterization on Linux hardware GPUs (e.g. AMD RADV / NVIDIA / Intel).
+      switches.push({ name: 'ignore-gpu-blocklist' });
+      switches.push({ name: 'enable-gpu-rasterization' });
+      switches.push({ name: 'enable-zero-copy' });
     }
     if (cli.xvfbTest) {
       switches.push({ name: 'no-sandbox' });

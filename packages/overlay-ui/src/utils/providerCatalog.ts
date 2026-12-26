@@ -266,6 +266,27 @@ export const PROVIDER_CATALOG_METADATA: readonly ProviderMetadata[] = [
     recommendedModels: ['default', 'gpt-5.3-codex', 'gpt-5-codex'],
     badge: 'LOCAL AUTH',
   },
+  {
+    kind: 'agy-acp',
+    id: 'agy-acp',
+    label: 'Antigravity ACP (Local Auth)',
+    category: 'local',
+    defaultBaseUrl: 'agy-acp://local',
+    freeTier: true,
+    isLocal: true,
+    requiresApiKey: false,
+    supportsAudio: true,
+    supportsVision: true,
+    supportsNativeCua: false,
+    recommendedModels: [
+      'gemini-4-hydrogen-low',
+      'gemini-helium-low',
+      'gemini-4-carbon-low',
+      'gemini-4-neon-low',
+      'claude-sonnet-5-5-low',
+    ],
+    badge: 'LOCAL AUTH',
+  },
 
   // Free-Tier Cloud & High-Speed Inference (10)
   {

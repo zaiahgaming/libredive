@@ -212,8 +212,8 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
   });
 
   it('covers exactly all 29 ProviderKinds', () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(31);
-    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(31);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(32);
+    expect(new Set(ALL_PROVIDER_KINDS).size).toBe(32);
   });
 
   it.each(ALL_PROVIDER_KINDS)(
@@ -251,6 +251,31 @@ describe('Full 29-Provider Live Wire Contract Matrix (Wave 21)', () => {
         );
         const chunks = await collect(
           adapter.streamTurn({
+            model: modelId,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'done')).toBe(true);
+        return;
+      }
+
+      if (kind === 'agy-acp') {
+        const { AgyAcpAdapter } = await import('../adapters/agy-acp.js');
+        const acp = new AgyAcpAdapter(
+          {},
+          {
+            async checkStatus() {
+              return { installed: true, authenticated: true, version: '1.6.4' };
+            },
+            async *streamTurn() {
+              yield { type: 'text_delta', text: 'Agy ACP matrix ok' };
+              yield { type: 'done' };
+            },
+          },
+        );
+        const chunks = await collect(
+          acp.streamTurn({
             model: modelId,
             messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }],
           }),

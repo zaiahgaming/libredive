@@ -259,7 +259,7 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
   });
 
   it('instantiates and wire-verifies EVERY SINGLE ONE of the 29 ProviderKinds', async () => {
-    expect(ALL_PROVIDER_KINDS).toHaveLength(31);
+    expect(ALL_PROVIDER_KINDS).toHaveLength(32);
     const verifiedProviders: ProviderKind[] = [];
 
     for (const kind of ALL_PROVIDER_KINDS) {
@@ -299,6 +299,38 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
           }),
         );
         expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'done')).toBe(true);
+        verifiedProviders.push(kind);
+        continue;
+      }
+
+      // Local authenticated Antigravity ACP (`agy acp --stdio`)
+      if (kind === 'agy-acp') {
+        const { AgyAcpAdapter } = await import('../adapters/agy-acp.js');
+        const acpAdapter = new AgyAcpAdapter(
+          {},
+          {
+            async checkStatus() {
+              return { installed: true, authenticated: true, version: '1.6.4' };
+            },
+            async *streamTurn() {
+              yield { type: 'text_delta', text: 'Antigravity ACP ok.' };
+              yield {
+                type: 'computer_action',
+                action: { kind: 'click', button: 'left', clicks: 1, x: 500, y: 500 },
+              };
+              yield { type: 'done' };
+            },
+          },
+        );
+        const chunks = await collect(
+          acpAdapter.streamTurn({
+            model: defaultModel,
+            messages: [{ role: 'user', content: [{ type: 'text', text: 'hi' }] }],
+          }),
+        );
+        expect(chunks.some((c) => c.type === 'text_delta')).toBe(true);
+        expect(chunks.some((c) => c.type === 'computer_action')).toBe(true);
         expect(chunks.some((c) => c.type === 'done')).toBe(true);
         verifiedProviders.push(kind);
         continue;
@@ -499,8 +531,8 @@ describe('All 29 ProviderKinds — Wire-Compatibility, Auth, Vision, Tools, Coor
       verifiedProviders.push(kind);
     }
 
-    expect(verifiedProviders).toHaveLength(31);
-    expect(new Set(verifiedProviders).size).toBe(31);
+    expect(verifiedProviders).toHaveLength(32);
+    expect(new Set(verifiedProviders).size).toBe(32);
   });
 
   it('enforces cloud/enterprise API key & config validation while permitting zero-key local & custom providers', async () => {

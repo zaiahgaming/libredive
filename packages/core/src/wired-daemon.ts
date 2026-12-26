@@ -18,11 +18,13 @@ import {
   listPresetProfiles,
   resolvePresetProfile,
   setCodexCliRunner,
+  setAgyAcpRunner,
   type AdvisorCandidateInput,
   type DiscoveryOptions,
   type FailoverEvent,
 } from '@libredive/providers';
 import { NodeCodexCliRunner } from './codex-cli-runner.js';
+import { NodeAgyAcpRunner } from './agy-acp-runner.js';
 import {
   createDesktopDriver,
   mergeA11yWithCvProposals,
@@ -478,6 +480,14 @@ export class RouterRealtimeVoiceProxy implements RealtimeVoiceAdapter {
     this.activeAdapter?.sendAudioPcm(pcm16, sampleRateHz);
   }
 
+  public commitAudio(): void {
+    this.activeAdapter?.commitAudio?.();
+  }
+
+  public sendScreenContextSummary(axSummary: string): void {
+    this.activeAdapter?.sendScreenContextSummary?.(axSummary);
+  }
+
   public sendVideoFrame(jpegBytes: Uint8Array, width: number, height: number): void {
     this.activeAdapter?.sendVideoFrame(jpegBytes, width, height);
   }
@@ -630,6 +640,8 @@ export function createWiredDaemon(options: WiredDaemonOptions = {}): WiredDaemon
   const enableDemoFallback = options.enableDemoFallback ?? true;
   const codexCliRunner = new NodeCodexCliRunner();
   setCodexCliRunner(codexCliRunner);
+  const agyAcpRunner = new NodeAgyAcpRunner();
+  setAgyAcpRunner(agyAcpRunner);
   const driver =
     options.driver ?? resolveDesktopDriver(options.driverChoice ?? 'auto', options.driverOptions);
 
@@ -1009,6 +1021,31 @@ export function createWiredDaemon(options: WiredDaemonOptions = {}): WiredDaemon
       if (codexStatus.authenticated && codexAdapter) {
         report.detectedProviders.push({ ...codexAdapter.config, enabled: true, hasApiKey: true });
         report.models.push(...codexModels);
+      }
+
+      // Also detect signed-in local Antigravity ACP (`agy acp --stdio`)
+      const agyStart = Date.now();
+      const agyStatus = await agyAcpRunner.checkStatus().catch(() => ({
+        installed: false,
+        authenticated: false,
+        error: 'Antigravity ACP check failed',
+      }));
+      const agyAdapter = router.getAdapter('agy-acp');
+      const agyModels =
+        agyStatus.authenticated && agyAdapter ? await agyAdapter.listModels() : [];
+      const agyHealth: ProviderHealthStatus = {
+        providerId: 'agy-acp',
+        kind: 'agy-acp',
+        ok: agyStatus.authenticated,
+        latencyMs: Math.max(0, Date.now() - agyStart),
+        modelsCount: agyModels.length,
+        error: agyStatus.authenticated ? undefined : agyStatus.error,
+        checkedAtMs: Date.now(),
+      };
+      report.health.push(agyHealth);
+      if (agyStatus.authenticated && agyAdapter) {
+        report.detectedProviders.push({ ...agyAdapter.config, enabled: true, hasApiKey: true });
+        report.models.push(...agyModels);
       }
 
       // Hot-register any live local servers detected during discovery into the router

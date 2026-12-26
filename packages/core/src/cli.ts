@@ -73,7 +73,8 @@ export function parseCoreCliArgs(argv: string[]): CoreCliArgs {
     workspaceRoot: process.env.LIBREDIVE_WORKSPACE_ROOT,
     enableDemoMcp: process.env.LIBREDIVE_DEMO_MCP === '1',
     enableDemoFallback: process.env.LIBREDIVE_DEMO_FALLBACK === '1',
-    autoStartVision: process.env.LIBREDIVE_NO_VISION !== '1',
+    // Capture vision on-demand during prompts/voice instead of burning CPU with 1fps ffmpeg while idle.
+    autoStartVision: process.env.LIBREDIVE_AUTO_VISION === '1',
     runInitialDiscovery: false,
     help: false,
   };

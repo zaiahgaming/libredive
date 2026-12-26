@@ -2,7 +2,7 @@
 
 **The Free, Open-Source, Multi-Provider Alternative to OpenAI Skydive.**
 
-Control, guide, and annotate any desktop or browser app in real time with voice + vision — featuring a **pixel-exact Liquid Glass floating HUD (`9.55–9.80/10` · `0` P0/P1/P2 · `5.80:1` WCAG AA in Light & Dark)**, **100% local voice+vision via Liquid AI `LFM3-Omni-2B` + `LFM3-VL-2B` 2-Model Cascade**, **29 built-in local, free-cloud, and BYOK providers** (`78/78` live wire matrix + zero-leak `discoverAllProviders()` auto-setup), a **`0.76–0.88 ms` Manifest V3 Chrome Companion Extension** with Privacy Auto-Blackout Domain Editor, **`p50 4.03–4.80 ms` pure-TS Classical CV Canvas UI detection**, **`92.08 dB` Blackman-sinc Audio DSP + `+9 dB` Echo Gate + Wake-Word**, a **13-command developer CLI (`@libredive/cli`)** with secret-free `config export/import` & **6 curated Starter Routines**, **hardened deterministic safety gates (`145/145` Red-Team defended + `303`-payload MCP fuzzing, `0` open issues)**, **`100%` WCAG 2.2 AA accessibility**, and native support for **macOS, Windows, Linux, Web Sandbox, and Docker noVNC**. Licensed under **MIT**.
+Control, guide, and annotate any desktop or browser app in real time with voice + vision — featuring a **pixel-exact Liquid Glass floating HUD (`9.55–9.80/10` · `0` P0/P1/P2 · `5.80:1` WCAG AA in Light & Dark)**, **100% local voice+vision via Liquid AI `LFM3-Omni-2B` + `LFM3-VL-2B` (CPU or AMD/NVIDIA Vulkan GPU)**, **32 built-in local, zero-key local-auth (`Antigravity ACP`, `OpenAI Codex CLI`, `Chrome Built-in AI`), free-cloud, and BYOK providers** (`discoverAllProviders()` auto-setup), **pure-GUI Skydive agency** (closed-loop multi-step execution, live in-place callout restyling, stacked frosted summary cards, silent-by-default UX with ambient side-talk `[IGNORE]`), a **`0.76–0.88 ms` Manifest V3 Chrome Companion Extension** with Privacy Auto-Blackout Domain Editor, **`p50 4.03–4.80 ms` pure-TS Classical CV Canvas UI detection**, **`92.08 dB` Blackman-sinc Audio DSP + `+9 dB` Echo Gate + Wake-Word**, a **13-command developer CLI (`@libredive/cli`)** with secret-free `config export/import` & **6 curated Starter Routines**, **hardened deterministic safety gates (`145/145` Red-Team defended + `303`-payload MCP fuzzing, `0` open issues)**, **`100%` WCAG 2.2 AA accessibility**, and native support for **macOS, Windows, Linux, Web Sandbox, and Docker noVNC**. Licensed under **MIT**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Tests: 432/432 PASS](https://img.shields.io/badge/Tests-63%20files%20%C2%B7%20432%2F432%20PASS-16A34A.svg)](./CHANGELOG.md)
@@ -33,7 +33,7 @@ Control, guide, and annotate any desktop or browser app in real time with voice 
 | Capability | OpenAI Skydive | **LibreDive v1.0 (MIT, Free)** |
 | :--- | :--- | :--- |
 | **Pricing & Usage Limits** | `$100–$500/mo` (`Pro` / `Pro 500`), shared 5-hr/wk quota, `50–500 credits/min` | **`$0` Free & Open Source** — unlimited local execution, live **"Savings vs. OpenAI Skydive"** advisor (`Up to $500/mo saved`), or transparent BYOK |
-| **AI Models & Auto-Setup** | Proprietary `GPT-6.1 Terra` only (OpenAI cloud lock-in) | **`LFM3-Omni-2B` + `LFM3-VL-2B` local cascade (`4.40–5.43 GiB` RSS) + 29 providers** (`78/78` live wire matrix + `31 ms` `discoverAllProviders()`, `12 ms` `auto-apply`, RFC 7231 `Retry-After`) |
+| **AI Models & Auto-Setup** | Proprietary `GPT-6.1 Terra` only (OpenAI cloud lock-in) | **`LFM3-Omni-2B` + `LFM3-VL-2B` local Vulkan/CPU cascade + 32 providers** (incl. zero-key **Antigravity ACP `agy-acp`**, **OpenAI Codex CLI `codex-cli`**, **Chrome Built-in AI**, Gemini Live 1 FPS video, Groq, OpenRouter + `discoverAllProviders()`) |
 | **Browser & Canvas Grounding** | Cloud-only pixel clicking | **Auto Tier 0B Chrome MV3 Extension (`p50 0.76–0.91 ms` DOM + Privacy Auto-Blackout Editor)** + **Auto Tier 1B Classical CV (`p50 4.03–4.95 ms`, `100%` recall)** + **2-Stage `768×768` ROI Zoom (`80%` small-target gain)** + **`0.0 px` HiDPI Topology** |
 | **Voice DSP, Echo Gate & Idle Burn** | Text-only replies; always-hot mic burns credits in silence | **Full-Duplex 24 kHz TTS + `92.08 dB` 20-Lobe Blackman-Sinc DSP + `+9 dB` Echo Gate (`0` false barge-ins) + `400 ms` Noise Calibrator (`99.50%` VAD F1, `100%` keyboard-clack rejection) + Wake-Word + `81.47%` silence burn saved** |
 | **Privacy & Screen Redaction** | Streams full desktop to cloud; 30-day flagged logs; no blackout zones | **100% Local-First + On-Device `#0A0B0E` Blackout Zones** — **`0 / 894,960` leaked pixels** + **`0.0%` live VLM extraction leakage** + Chrome Shadow-DOM Privacy Curtain + Show-Password `WeakSet` |
@@ -69,15 +69,21 @@ Every number below is **live-measured** across LibreDive's **13 workspaces** (`1
 
 Choose any setup path below — every path runs free out of the box.
 
-### Option 1: 100% Free Local (`LFM3-Omni-2B` + Optional `LFM3-VL-2B` 2-Model Cascade)
+### Option 1: 100% Free Local (`LFM3-Omni-2B` + Optional `LFM3-VL-2B` Vulkan/CPU Cascade)
 **macOS & Linux:**
 ```bash
-git clone https://github.com/libredive/libredive.git && cd libredive
+git clone https://github.com/zaiahgaming/libredive.git && cd libredive
 ./scripts/install.sh --with-lfm3     # Installs deps, builds workspaces, caches LFM3-Omni-2B (~1.33 GiB)
-./scripts/setup-lfm3.sh --with-vl    # Boots LFM3-Omni (:9931) + LFM3-VL (:9932) — 4.40–5.43 GiB combined RSS
+./scripts/setup-lfm3.sh --vulkan     # Runs LFM3-Omni (:9931) on Vulkan GPU (or omit --vulkan for CPU)
 npm run dev                          # Starts authenticated daemon (:43120) + Web Sandbox (:5173)
 ```
-*(Or run `./scripts/setup-lfm3.sh` for single-model `LFM3-Omni-2B` on `:9931` at only `2.18 GiB` RSS.)*
+
+### Option 1B: Zero-Key Local Auth (`Antigravity ACP` or `OpenAI Codex CLI`)
+If you already have **`agy`** (Google Antigravity CLI) or **`codex`** (OpenAI Codex CLI) signed in locally, LibreDive auto-discovers them with **zero API keys**:
+- **Antigravity ACP (`agy-acp`)**: Keeps a persistent `agy acp --stdio` JSON-RPC session with native multimodal screenshots and instant model switching (`gemini-4-hydrogen-low`, `gemini-helium-low`, `gemini-4-carbon-low`, `gemini-4-neon-low`, `claude-sonnet-5-5-low`).
+- **OpenAI Codex CLI (`codex-cli`)**: Reuses your existing `codex login` session without reading or storing auth tokens.
+
+Open **Settings → Providers** (or click **Auto-Discover**) and select `agy-acp` or `codex-cli` for Role B (Planner) & Role C (Grounder).
 
 **Windows (PowerShell):**
 ```powershell

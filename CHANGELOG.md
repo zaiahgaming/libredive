@@ -4,6 +4,29 @@ All notable milestones in **LibreDive** are documented in this file.
 
 ---
 
+## [1.1.0] — 2026-12-26
+
+Major upgrade bringing **32 built-in providers** (adding native **Antigravity ACP `agy-acp`** persistent JSON-RPC stdio support), **pure-GUI Skydive parity**, **live 1 FPS video streaming**, and **AMD Polaris / Vulkan GPU acceleration**.
+
+### Added
+- **Antigravity ACP Provider (`agy-acp` — 32nd Built-In Provider)**:
+  - Persistent `agy acp --stdio` JSON-RPC runner (`NodeAgyAcpRunner`) with zero per-turn CLI startup overhead, native base64 image prompt blocks, instant `session/set_model` switching (`gemini-4-hydrogen-low`, `gemini-helium-low`, `gemini-4-carbon-low`, `gemini-4-neon-low`, `claude-sonnet-5-5-low`), `session/cancel` abort on Emergency Stop, and automatic cancellation of `session/request_permission` so desktop agency stays strictly inside LibreDive's GUI driver.
+  - Auto-discovered via `GET /api/discovery` with live model enumeration and browser/Vite-safe adapter (`AgyAcpAdapter`).
+- **Skydive Launch-Video Parity & Pure-GUI Agency**:
+  - **Pure-GUI App Launcher**: Launching apps uses the desktop App Drawer (`Super -> type -> Return`) rather than spawning background shell processes.
+  - **Silent-by-Default UX**: `voiceReplies` now defaults to `'off'` (visual-first Skydive mode), with `[IGNORE]` ambient/side-talk filtering and a continuous voice prompt queue so spoken instructions chain while acting.
+  - **Closed-Loop Multi-Step Execution**: `Observe -> Act -> Re-Observe` up to 5 autonomous steps when `continuePreviousTask: true` / `done: false`.
+  - **Live In-Place Callout Restyling & Stacked Summary Cards**: Requests like *"change the background of the text to green"* mutate existing callouts, arrows, and highlights in place (~2 ms); multiple callouts auto-stack cleanly without overlapping.
+  - **One-Click Minimal Skydive Mode**: Added a dedicated mini Cloud Orb collapse toggle in the pill toolbar and automatic morphing into compact mode during active tasks.
+- **Live 1 FPS Diff-Gated Video Streaming**: Streams live X11 PNG/JPEG frames to realtime adapters (including Gemini Live) while voice mode is connected.
+
+### Fixed & Optimized
+- **Voice Barge-In Loop & Stop Button**: Eliminated infinite `pumpRealtimeEvents()` ↔ `handleBargeIn()` loops (`suppressRealtimeInterruptedUntilMs` + `safeReleaseAllHeldInputs()` coalescing), wired desktop `MicCaptureStreamer` (`audio_chunk`) + `commitAudio()`, raised ambient VAD noise floor (`rms < 0.015`), and fixed the Stop (`■`) button to cleanly exit live voice mode.
+- **Linux X11 Multi-Monitor & Vulkan GPU Speed**: Native `ffmpeg` `768px` downscaling on HiDPI dual-monitor spans, `800 ms` AT-SPI2 timeout with 60 s backoff, multi-monitor viewport clamping for callouts, Electron hardware GPU flags, and Vulkan `llama-server` offload (`--mmproj-offload -fa on -ctk q8_0 -ctv q8_0 --repeat-penalty 1.15`).
+- **Canvas Drag Compatibility**: Extended `translator.ts` `drag` action handling to accept both `{ startX, startY, endX, endY }` and `{ from: { x, y }, to: { x, y } }` (verified live on Excalidraw).
+
+---
+
 ## [1.0.0] — 2026-12-26
 
 Initial production release of **LibreDive** — the free, MIT-licensed, multi-provider, cross-platform alternative to OpenAI Skydive across **13 workspaces** (`10` library packages + `3` applications), verified by **`63` test files / `432 / 432` unit & integration tests passing** (`0` typecheck errors across `13/13` workspaces, `5/5` builds, `10/10` LibreDive-Arena).

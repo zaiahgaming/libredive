@@ -179,7 +179,8 @@ export function defaultVoiceActivityProbability(
 ): number {
   if (pcm16.length === 0) return 0;
   const rms = computePcm16Rms(pcm16);
-  if (rms < 0.008) return 0;
+  // Ignore quiet room/fan noise (< -36 dBFS) while still catching quick words like "stop".
+  if (rms < 0.015) return 0;
 
   // Voice energy concentrates in 180-3200 Hz; evaluate speech band energy + ZCR sanity
   const levels = computeFourBandLevels(pcm16, sampleRateHz);

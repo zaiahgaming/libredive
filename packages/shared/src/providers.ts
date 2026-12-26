@@ -3,7 +3,7 @@ import type { AccessibilityElement, ComputerAction, CoordinateSpace, Rect } from
 import { CoordinateSpaceSchema } from './actions.js';
 
 // ============================================================================
-// 1. Provider & Model Capability Descriptors (31 Built-In Provider Kinds)
+// 1. Provider & Model Capability Descriptors (32 Built-In Provider Kinds)
 // ============================================================================
 
 export const ProviderKindSchema = z.enum([
@@ -21,6 +21,7 @@ export const ProviderKindSchema = z.enum([
   'gemini',
   'openai',
   'codex-cli',
+  'agy-acp',
   'anthropic',
   'xai-grok',
   'openrouter',
@@ -321,6 +322,7 @@ export interface RealtimeConnectOptions {
   voice?: string;
   tools?: ToolDefinition[];
   enableVideoInput?: boolean;
+  enableAudioOutput?: boolean;
   resumeSessionId?: string;
 }
 
@@ -328,6 +330,8 @@ export interface RealtimeVoiceAdapter {
   readonly kind: ProviderKind;
   connect(opts: RealtimeConnectOptions): Promise<void>;
   sendAudioPcm(pcm16: Int16Array, sampleRateHz: number): void;
+  commitAudio?(): void;
+  sendScreenContextSummary?(axSummary: string): void;
   sendVideoFrame(jpegBytes: Uint8Array, width: number, height: number): void;
   sendText(text: string): void;
   sendToolResult(callId: string, name: string, result: unknown): void;

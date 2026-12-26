@@ -24,8 +24,9 @@ describe('@libredive/shared protocol, settings & constants', () => {
   });
 
   it('supports all 29 provider kinds from UNIFIED_ROUTER_SPEC', () => {
-    expect(ProviderKindSchema.options.length).toBe(31);
+    expect(ProviderKindSchema.options.length).toBe(32);
     expect(ProviderKindSchema.options).toContain('codex-cli');
+    expect(ProviderKindSchema.options).toContain('agy-acp');
     expect(ProviderKindSchema.options).toContain('chrome-ai');
     expect(ProviderKindSchema.options).toContain('llama-cpp');
     expect(ProviderKindSchema.options).toContain('webgpu-browser');
@@ -39,7 +40,7 @@ describe('@libredive/shared protocol, settings & constants', () => {
     expect(parsedSettings.keepFocus).toBe('automatic');
     expect(parsedSettings.controlMode).toBe('auto');
     expect(parsedSettings.showPerimeterAura).toBe(false);
-    expect(parsedSettings.voiceReplies).toBe('confirmations-only');
+    expect(parsedSettings.voiceReplies).toBe('off');
     expect(parsedSettings.blackoutZones.length).toBeGreaterThan(5);
 
     const initial = createInitialOverlayState();

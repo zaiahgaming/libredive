@@ -339,7 +339,7 @@ export class Lfm3OmniRealtimeAdapter implements RealtimeVoiceAdapter {
       type: 'session.update',
       session: {
         instructions: opts.systemPrompt,
-        output_modalities: ['audio', 'text'],
+        output_modalities: opts.enableAudioOutput === false ? ['text'] : ['audio', 'text'],
         reasoning: 'off',
         temperature: 0,
         audio: {

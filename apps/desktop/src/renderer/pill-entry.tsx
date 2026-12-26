@@ -387,7 +387,11 @@ const PillWindowApp: React.FC = () => {
             onToggleVoice={() => sendCommand({ type: 'toggle_voice' })}
             onStopAction={() => {
               audio.bargeInStop();
-              sendCommand({ type: 'stop_action', keepVoiceConnected: true });
+              // Clicking Stop while listening/idle disconnects live voice mode cleanly;
+              // clicking Stop mid-action stops the action AND disconnects live mode if requested.
+              const keepVoice =
+                state.hudState === 'compact-acting' || state.hudState === 'expanded-acting';
+              sendCommand({ type: 'stop_action', keepVoiceConnected: keepVoice });
             }}
             onOpenSettings={() => {
               if (bridge) {
