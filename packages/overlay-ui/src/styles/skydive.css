@@ -678,6 +678,7 @@ dialog.skydive-native-dialog::backdrop {
   align-items: center;
   gap: 12px;
   padding: 13px 0;
+  contain: layout style;
 }
 
 .skydive-settings-row + .skydive-settings-row {
@@ -705,7 +706,7 @@ dialog.skydive-native-dialog::backdrop {
   background: var(--skydive-settings-bg);
   color: var(--skydive-settings-text);
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 100ms ease, border-color 100ms ease;
 }
 
 .skydive-settings-control:hover {
@@ -725,7 +726,7 @@ dialog.skydive-native-dialog::backdrop {
   background: var(--skydive-settings-action);
   color: var(--skydive-settings-text);
   cursor: pointer;
-  transition: background-color 140ms ease;
+  transition: background-color 100ms ease;
 }
 
 .skydive-settings-action-btn:hover {
@@ -755,7 +756,7 @@ dialog.skydive-native-dialog::backdrop {
 .skydive-callout-wrap .skydive-dismiss-handle {
   opacity: 0;
   transform: scale(0.85);
-  transition: opacity 140ms ease, transform 140ms ease;
+  transition: opacity 90ms ease, transform 90ms ease;
 }
 
 .skydive-callout-wrap:hover .skydive-dismiss-handle,
@@ -768,16 +769,17 @@ dialog.skydive-native-dialog::backdrop {
 .skydive-pill-shell .skydive-pill-hover-action {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease, transform 150ms ease;
+  transition: opacity 80ms ease;
 }
 
 .skydive-pill-shell:hover .skydive-pill-hover-action,
-.skydive-pill-shell .skydive-pill-hover-action:focus-visible {
+.skydive-pill-shell .skydive-pill-hover-action:focus-visible,
+.skydive-pill-shell .skydive-pill-hover-action:active {
   opacity: 1;
   pointer-events: auto;
 }
 
-/* Inline hover tools inside 320px bar: collapse to 0px width when unhovered so input NEVER truncates */
+/* Inline hover tools inside 320px bar: reveal immediately on hover/focus so clicks never miss */
 .skydive-pill-shell .skydive-pill-inline-tools {
   max-width: 0;
   overflow: hidden;
@@ -785,11 +787,12 @@ dialog.skydive-native-dialog::backdrop {
   margin: 0;
   padding: 0;
   pointer-events: none;
-  transition: max-width 180ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 140ms ease;
+  transition: max-width 70ms ease-out, opacity 60ms ease-out;
 }
 
 .skydive-pill-shell:hover .skydive-pill-inline-tools,
-.skydive-pill-shell .skydive-pill-inline-tools:focus-within {
+.skydive-pill-shell .skydive-pill-inline-tools:focus-within,
+.skydive-pill-shell .skydive-pill-inline-tools:active {
   max-width: 112px;
   opacity: 1;
   pointer-events: auto;

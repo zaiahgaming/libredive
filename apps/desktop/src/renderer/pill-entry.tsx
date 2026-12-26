@@ -180,21 +180,33 @@ const PillWindowApp: React.FC = () => {
   }, [bridge, isPillOnlyMode]);
 
   // Smooth pointer drag along top edge snapping to top-left / top-center / top-right.
+  // Only engage native window dragging after moving >= 6px so normal clicks never wobble or steal focus.
   const handleDragStart = useCallback(
     (event: React.PointerEvent) => {
       if (!bridge || event.button !== 0) return;
       const target = event.target as HTMLElement | null;
-      if (target && target.closest('input, textarea, button, select')) {
+      if (target && target.closest('input, textarea, button, select, a, [role="button"]')) {
         return;
       }
 
-      void bridge.dragPill({
-        phase: 'start',
-        screenX: event.screenX,
-        screenY: event.screenY,
-      });
+      const startX = event.screenX;
+      const startY = event.screenY;
+      let dragActive = false;
 
       const onPointerMove = (moveEvent: PointerEvent) => {
+        if (!dragActive) {
+          const dx = moveEvent.screenX - startX;
+          const dy = moveEvent.screenY - startY;
+          if (Math.hypot(dx, dy) < 6) {
+            return;
+          }
+          dragActive = true;
+          void bridge.dragPill({
+            phase: 'start',
+            screenX: startX,
+            screenY: startY,
+          });
+        }
         void bridge.dragPill({
           phase: 'move',
           screenX: moveEvent.screenX,
@@ -205,6 +217,7 @@ const PillWindowApp: React.FC = () => {
       const onPointerUp = (upEvent: PointerEvent) => {
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
+        if (!dragActive) return;
         void bridge.dragPill({
           phase: 'end',
           screenX: upEvent.screenX,

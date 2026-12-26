@@ -433,8 +433,23 @@ export class ShortcutAndTrayManager {
     }
   }
 
+  private trayBuildCount = 0;
+
+  getTrayBuildCount(): number {
+    return this.trayBuildCount;
+  }
+
   async updateTrayState(patch: Partial<TrayMenuState>): Promise<void> {
-    this.trayState = { ...this.trayState, ...patch };
+    const next: TrayMenuState = { ...this.trayState, ...patch };
+    const unchanged =
+      next.hudVisible === this.trayState.hudVisible &&
+      next.controlMode === this.trayState.controlMode &&
+      next.daemonConnected === this.trayState.daemonConnected &&
+      next.openShortcut === this.trayState.openShortcut;
+    if (unchanged) return;
+
+    this.trayState = next;
+    this.trayBuildCount += 1;
     if (!this.tray) return;
 
     try {

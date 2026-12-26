@@ -580,6 +580,10 @@ export class DaemonBridge {
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = null;
     }
+    if (this.whitelistSyncTimer) {
+      clearTimeout(this.whitelistSyncTimer);
+      this.whitelistSyncTimer = null;
+    }
 
     if (this.ws) {
       try {
@@ -669,9 +673,13 @@ export class DaemonBridge {
     }
   }
 
+  private whitelistSyncTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastPostedWhitelistJson = '';
+
   /**
    * Synchronizes visible PillWindow and ConfirmWindow bounds to the daemon's takeover monitor
    * whitelist so clicking Approve/Deny or Pill buttons NEVER triggers physical takeover.
+   * Deduplicated and debounced (120ms) so dragging/resizing never floods HTTP POSTs.
    */
   async syncTakeoverWhitelistRects(rects: Rect[]): Promise<void> {
     this.latestWhitelistRects = rects;
@@ -679,16 +687,40 @@ export class DaemonBridge {
       return;
     }
 
-    try {
-      await this.fetchApi({
-        path: '/api/whitelist-rects',
-        method: 'POST',
-        body: { rects },
-        timeoutMs: 800,
-      });
-    } catch {
-      // Non-fatal if daemon is offline or route not mounted yet.
+    const serialized = JSON.stringify(rects);
+    if (serialized === this.lastPostedWhitelistJson) {
+      return;
     }
+
+    if (this.whitelistSyncTimer) {
+      clearTimeout(this.whitelistSyncTimer);
+    }
+
+    return new Promise<void>((resolve) => {
+      this.whitelistSyncTimer = setTimeout(() => {
+        this.whitelistSyncTimer = null;
+        if (this.stopped) {
+          resolve();
+          return;
+        }
+        const current = JSON.stringify(this.latestWhitelistRects);
+        if (current === this.lastPostedWhitelistJson) {
+          resolve();
+          return;
+        }
+        this.lastPostedWhitelistJson = current;
+        void this.fetchApi({
+          path: '/api/whitelist-rects',
+          method: 'POST',
+          body: { rects: this.latestWhitelistRects },
+          timeoutMs: 800,
+        })
+          .catch(() => {
+            // Non-fatal if daemon is offline or route not mounted yet.
+          })
+          .finally(resolve);
+      }, 120);
+    });
   }
 
   getLatestWhitelistRects(): Rect[] {
@@ -765,6 +797,7 @@ export class DaemonBridge {
         this.reconnectAttempt = 0;
         this.updateState({ ...this.state, daemonConnected: true });
         if (this.latestWhitelistRects.length > 0) {
+          this.lastPostedWhitelistJson = '';
           void this.syncTakeoverWhitelistRects(this.latestWhitelistRects);
         }
       });
@@ -811,12 +844,15 @@ export class DaemonBridge {
   }
 
   private handleDaemonEvent(event: DaemonToClientMessage): void {
-    const nextState = reduceOverlayState(this.state, event);
+    const prevState = this.state;
+    const nextState = reduceOverlayState(prevState, event);
     this.state = nextState;
     for (const listener of this.eventListeners) {
       listener(event);
     }
-    this.emitState();
+    if (nextState !== prevState) {
+      this.emitState();
+    }
   }
 
   private applyLocalCommand(message: ClientToDaemonMessage): void {

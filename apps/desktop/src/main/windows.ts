@@ -80,6 +80,10 @@ export class DesktopWindowManager {
   private confirmActive = false;
   private dragState: ActiveDragState | null = null;
   private reportedCustomRects: Partial<Record<DesktopWindowKind, Rect>> = {};
+  private stateFlushTimer: ReturnType<typeof setTimeout> | null = null;
+  private pendingSyncState: OverlayState | null = null;
+  private lastCriticalKey = '';
+  private lastWhitelistSignature = '';
 
   constructor(options: DesktopWindowManagerOptions) {
     this.preloadPath = options.preloadPath;
@@ -334,9 +338,63 @@ export class DesktopWindowManager {
       this.showHud(false);
     }
 
+    const overlayWasVisible = this.overlayVisualsActive;
+    const confirmWasVisible = this.confirmActive;
     this.syncOverlayWindow(shouldShowOverlayWindow(state));
     this.syncConfirmWindow(state.pendingConfirm);
-    this.broadcastToAll(DESKTOP_EXTRA_IPC_CHANNELS.STATE_UPDATED, state);
+
+    const criticalKey = [
+      state.hudState,
+      state.settingsOpen ? 1 : 0,
+      state.controlMode,
+      state.anchor,
+      state.daemonConnected ? 1 : 0,
+      state.pendingConfirm?.id ?? '',
+      state.lastReplyText ?? '',
+      state.usageNotice?.id ?? '',
+      this.overlayVisualsActive !== overlayWasVisible ? 1 : 0,
+      this.confirmActive !== confirmWasVisible ? 1 : 0,
+      state.annotations.length,
+    ].join('|');
+
+    const flush = (target: OverlayState) => {
+      // PillWindow always receives updates; hidden Overlay/Confirm windows stay quiet until revealed.
+      this.sendStateToActiveWindows(target);
+    };
+
+    if (criticalKey !== this.lastCriticalKey) {
+      this.lastCriticalKey = criticalKey;
+      if (this.stateFlushTimer) {
+        clearTimeout(this.stateFlushTimer);
+        this.stateFlushTimer = null;
+      }
+      this.pendingSyncState = null;
+      flush(state);
+      return;
+    }
+
+    this.pendingSyncState = state;
+    if (!this.stateFlushTimer) {
+      this.stateFlushTimer = setTimeout(() => {
+        this.stateFlushTimer = null;
+        const latest = this.pendingSyncState;
+        this.pendingSyncState = null;
+        if (latest) flush(latest);
+      }, 16);
+    }
+  }
+
+  private sendStateToActiveWindows(state: OverlayState): void {
+    const targets = [
+      this.pillWin,
+      this.overlayVisualsActive ? this.overlayWin : null,
+      this.confirmActive ? this.confirmWin : null,
+    ];
+    for (const win of targets) {
+      if (win && !win.isDestroyed() && !win.webContents.isDestroyed()) {
+        win.webContents.send(DESKTOP_EXTRA_IPC_CHANNELS.STATE_UPDATED, state);
+      }
+    }
   }
 
   setActivePanel(panel: DesktopActivePanel, state?: OverlayState): Rect {
@@ -592,6 +650,11 @@ export class DesktopWindowManager {
   }
 
   destroyAll(): void {
+    if (this.stateFlushTimer) {
+      clearTimeout(this.stateFlushTimer);
+      this.stateFlushTimer = null;
+    }
+    this.pendingSyncState = null;
     for (const win of [this.confirmWin, this.pillWin, this.overlayWin]) {
       if (win && !win.isDestroyed()) {
         win.destroy();
@@ -627,6 +690,12 @@ export class DesktopWindowManager {
 
   private broadcastWhitelistRects(changedWindow: DesktopWindowKind): void {
     const whitelistRects = this.getActiveWhitelistRects();
+    const signature = `${changedWindow}|${JSON.stringify(whitelistRects)}`;
+    if (signature === this.lastWhitelistSignature) {
+      return;
+    }
+    this.lastWhitelistSignature = signature;
+
     this.onWhitelistRectsChanged?.(whitelistRects);
 
     const win =

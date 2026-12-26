@@ -337,7 +337,33 @@ export function useDesktopState(options?: { enableAudio?: boolean }): DesktopRen
       });
 
       const unsubState = bridge.onState((next) => {
-        if (active) setState(next);
+        if (!active) return;
+        if (enableAudio) {
+          setState((prev) => {
+            if (
+              prev.hudState === next.hudState &&
+              prev.anchor === next.anchor &&
+              prev.inputText === next.inputText &&
+              prev.liveTaskTitle === next.liveTaskTitle &&
+              prev.lastReplyText === next.lastReplyText &&
+              prev.voiceConnected === next.voiceConnected &&
+              prev.micMuted === next.micMuted &&
+              prev.controlMode === next.controlMode &&
+              prev.settingsOpen === next.settingsOpen &&
+              prev.daemonConnected === next.daemonConnected &&
+              prev.pendingConfirm === next.pendingConfirm &&
+              prev.usageNotice === next.usageNotice &&
+              prev.settings === next.settings &&
+              prev.voiceLevels === next.voiceLevels &&
+              prev.metrics === next.metrics
+            ) {
+              return prev;
+            }
+            return next;
+          });
+        } else {
+          setState(next);
+        }
       });
       const unsubCalloutColor = bridge.onCalloutColorChanged((color) => {
         if (active) setDefaultCalloutColorState(color);

@@ -179,71 +179,88 @@ export interface DesktopSettingsAdapterProps {
   onClose: () => void;
 }
 
-export const DesktopSettingsView: React.FC<DesktopSettingsAdapterProps> = ({
-  open,
-  state,
-  providerStatuses,
-  discoveredModels,
-  discoverySummary,
-  isDiscovering,
-  mcpServers,
-  shellFastPathEnabled,
-  defaultCalloutColor,
-  advisorSummary,
-  echoGateEnabled,
-  noiseFloorDb,
-  isCalibratingNoise,
-  onUpdateSettings,
-  onResetMemory,
-  onSelectPreset,
-  onDiscoverProviders,
-  onApplyRecommendedPreset,
-  onTestProvider,
-  onAddMcpServer,
-  onRemoveMcpServer,
-  onReconnectMcpServer,
-  onToggleShellFastPath,
-  onChangeCalloutColor,
-  onToggleEchoGate,
-  onCalibrateNoiseFloor,
-  onTestAiCursor,
-  onTabChange,
-  onClose,
-}) => (
-  <SkydiveSettingsPanel
-    open={open}
-    modal={false}
-    settings={state.settings}
-    theme={state.settings.theme}
-    metrics={state.metrics}
-    advisorSummary={advisorSummary}
-    providerStatuses={providerStatuses}
-    discoveredModels={discoveredModels}
-    discoverySummary={discoverySummary}
-    isDiscovering={isDiscovering}
-    mcpServers={mcpServers}
-    shellFastPathEnabled={shellFastPathEnabled}
-    defaultCalloutColor={defaultCalloutColor}
-    echoGateEnabled={echoGateEnabled}
-    noiseFloorDb={noiseFloorDb}
-    isCalibratingNoise={isCalibratingNoise}
-    onClose={onClose}
-    onTabChange={onTabChange}
-    onUpdateSettings={onUpdateSettings}
-    onResetMemory={onResetMemory}
-    onSelectPreset={onSelectPreset}
-    onDiscoverProviders={onDiscoverProviders}
-    onApplyRecommendedPreset={onApplyRecommendedPreset}
-    onTestProvider={onTestProvider}
-    onAddMcpServer={onAddMcpServer}
-    onRemoveMcpServer={onRemoveMcpServer}
-    onReconnectMcpServer={onReconnectMcpServer}
-    onToggleShellFastPath={onToggleShellFastPath}
-    onChangeCalloutColor={onChangeCalloutColor}
-    onToggleEchoGate={onToggleEchoGate}
-    onCalibrateNoiseFloor={onCalibrateNoiseFloor}
-    onTestAiCursor={onTestAiCursor}
-  />
+export const DesktopSettingsView: React.FC<DesktopSettingsAdapterProps> = React.memo(
+  ({
+    open,
+    state,
+    providerStatuses,
+    discoveredModels,
+    discoverySummary,
+    isDiscovering,
+    mcpServers,
+    shellFastPathEnabled,
+    defaultCalloutColor,
+    advisorSummary,
+    echoGateEnabled,
+    noiseFloorDb,
+    isCalibratingNoise,
+    onUpdateSettings,
+    onResetMemory,
+    onSelectPreset,
+    onDiscoverProviders,
+    onApplyRecommendedPreset,
+    onTestProvider,
+    onAddMcpServer,
+    onRemoveMcpServer,
+    onReconnectMcpServer,
+    onToggleShellFastPath,
+    onChangeCalloutColor,
+    onToggleEchoGate,
+    onCalibrateNoiseFloor,
+    onTestAiCursor,
+    onTabChange,
+    onClose,
+  }) => (
+    <SkydiveSettingsPanel
+      open={open}
+      modal={false}
+      settings={state.settings}
+      theme={state.settings.theme}
+      metrics={state.metrics}
+      advisorSummary={advisorSummary}
+      providerStatuses={providerStatuses}
+      discoveredModels={discoveredModels}
+      discoverySummary={discoverySummary}
+      isDiscovering={isDiscovering}
+      mcpServers={mcpServers}
+      shellFastPathEnabled={shellFastPathEnabled}
+      defaultCalloutColor={defaultCalloutColor}
+      echoGateEnabled={echoGateEnabled}
+      noiseFloorDb={noiseFloorDb}
+      isCalibratingNoise={isCalibratingNoise}
+      onClose={onClose}
+      onTabChange={onTabChange}
+      onUpdateSettings={onUpdateSettings}
+      onResetMemory={onResetMemory}
+      onSelectPreset={onSelectPreset}
+      onDiscoverProviders={onDiscoverProviders}
+      onApplyRecommendedPreset={onApplyRecommendedPreset}
+      onTestProvider={onTestProvider}
+      onAddMcpServer={onAddMcpServer}
+      onRemoveMcpServer={onRemoveMcpServer}
+      onReconnectMcpServer={onReconnectMcpServer}
+      onToggleShellFastPath={onToggleShellFastPath}
+      onChangeCalloutColor={onChangeCalloutColor}
+      onToggleEchoGate={onToggleEchoGate}
+      onCalibrateNoiseFloor={onCalibrateNoiseFloor}
+      onTestAiCursor={onTestAiCursor}
+    />
+  ),
+  (prev, next) =>
+    prev.open === next.open &&
+    prev.state.settings === next.state.settings &&
+    prev.state.metrics === next.state.metrics &&
+    prev.providerStatuses === next.providerStatuses &&
+    prev.discoveredModels === next.discoveredModels &&
+    prev.discoverySummary === next.discoverySummary &&
+    prev.isDiscovering === next.isDiscovering &&
+    prev.mcpServers === next.mcpServers &&
+    prev.shellFastPathEnabled === next.shellFastPathEnabled &&
+    prev.defaultCalloutColor === next.defaultCalloutColor &&
+    prev.advisorSummary === next.advisorSummary &&
+    prev.echoGateEnabled === next.echoGateEnabled &&
+    prev.noiseFloorDb === next.noiseFloorDb &&
+    prev.isCalibratingNoise === next.isCalibratingNoise,
 );
 
 // ============================================================================
