@@ -1,0 +1,102 @@
+appId: ai.libredive.desktop
+productName: LibreDive
+copyright: Copyright © 2026 LibreDive Contributors
+directories:
+  output: release
+  buildResources: packaging
+
+asar: true
+npmRebuild: false
+buildDependenciesFromSource: false
+
+files:
+  - dist/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+extraResources:
+  - from: ../../packages/core/dist/cli.js
+    to: daemon/cli.js
+  - from: ../../packages/core/dist/demo-mcp-server.js
+    to: daemon/demo-mcp-server.js
+  - from: ../../packages/core/dist/atspi_dump.py
+    to: daemon/atspi_dump.py
+  - from: ../../node_modules/ws
+    to: daemon/node_modules/ws
+
+mac:
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: packaging/entitlements.mac.plist
+  entitlementsInherit: packaging/entitlements.mac.plist
+  target:
+    - target: dmg
+      arch:
+        - universal
+    - target: zip
+      arch:
+        - universal
+  extendInfo:
+    NSMicrophoneUsageDescription: LibreDive uses the microphone for real-time voice computer control and barge-in.
+    NSScreenCaptureUsageDescription: LibreDive captures screen frames locally so your chosen AI model can see and guide or operate your apps.
+    NSAccessibilityUsageDescription: LibreDive uses Accessibility APIs to inspect UI elements and click/type accurately without stealing focus.
+    LSUIElement: false
+
+dmg:
+  title: LibreDive ${version}
+  contents:
+    - x: 140
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+linux:
+  executableName: libredive
+  category: Utility
+  synopsis: Real-time voice & vision computer-use companion
+  desktop:
+    entry:
+      Name: LibreDive
+      Comment: Open-source voice & vision computer companion
+      Categories: Utility;Accessibility;
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - xdotool

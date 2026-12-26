@@ -1,0 +1,345 @@
+{
+  "measuredAtIso": "2026-12-26T10:22:22.616Z",
+  "environment": {
+    "nodeVersion": "v22.23.5",
+    "os": "linux 6.18.65",
+    "hostname": "devbox",
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz",
+    "cpuCores": 4,
+    "totalMemoryGb": 15.63,
+    "isolatedPort": 43193
+  },
+  "bundles": {
+    "cliBin": {
+      "path": "packages/cli/dist/bin.js",
+      "rawBytes": 508657,
+      "rawKb": 496.74,
+      "gzipBytes": 103835,
+      "gzipKb": 101.4
+    },
+    "coreDaemon": {
+      "path": "packages/core/dist/cli.js",
+      "rawBytes": 1133289,
+      "rawKb": 1106.73,
+      "gzipBytes": 241727,
+      "gzipKb": 236.06
+    },
+    "demoMcpServer": {
+      "path": "packages/core/dist/demo-mcp-server.js",
+      "rawBytes": 18085,
+      "rawKb": 17.66,
+      "gzipBytes": 5265,
+      "gzipKb": 5.14
+    },
+    "chromeExtensionDist": {
+      "label": "Chrome MV3 Extension (dist/)",
+      "dir": "apps/chrome-extension/dist",
+      "fileCount": 9,
+      "totalRawBytes": 675226,
+      "totalRawKb": 659.4,
+      "totalGzipBytes": 132418,
+      "totalGzipKb": 129.31,
+      "files": [
+        {
+          "path": "apps/chrome-extension/dist/background.js",
+          "rawBytes": 208385,
+          "rawKb": 203.5,
+          "gzipBytes": 36458,
+          "gzipKb": 35.6
+        },
+        {
+          "path": "apps/chrome-extension/dist/content.js",
+          "rawBytes": 248918,
+          "rawKb": 243.08,
+          "gzipBytes": 43954,
+          "gzipKb": 42.92
+        },
+        {
+          "path": "apps/chrome-extension/dist/icons/icon-128.png",
+          "rawBytes": 10990,
+          "rawKb": 10.73,
+          "gzipBytes": 11013,
+          "gzipKb": 10.75
+        },
+        {
+          "path": "apps/chrome-extension/dist/icons/icon-16.png",
+          "rawBytes": 833,
+          "rawKb": 0.81,
+          "gzipBytes": 856,
+          "gzipKb": 0.84
+        },
+        {
+          "path": "apps/chrome-extension/dist/icons/icon-48.png",
+          "rawBytes": 3523,
+          "rawKb": 3.44,
+          "gzipBytes": 3546,
+          "gzipKb": 3.46
+        },
+        {
+          "path": "apps/chrome-extension/dist/manifest.json",
+          "rawBytes": 1153,
+          "rawKb": 1.13,
+          "gzipBytes": 520,
+          "gzipKb": 0.51
+        },
+        {
+          "path": "apps/chrome-extension/dist/popup.css",
+          "rawBytes": 9539,
+          "rawKb": 9.32,
+          "gzipBytes": 2365,
+          "gzipKb": 2.31
+        },
+        {
+          "path": "apps/chrome-extension/dist/popup.html",
+          "rawBytes": 6862,
+          "rawKb": 6.7,
+          "gzipBytes": 2376,
+          "gzipKb": 2.32
+        },
+        {
+          "path": "apps/chrome-extension/dist/popup.js",
+          "rawBytes": 185023,
+          "rawKb": 180.69,
+          "gzipBytes": 31330,
+          "gzipKb": 30.6
+        }
+      ]
+    },
+    "chromeExtensionZip": {
+      "path": "apps/chrome-extension/release/libredive-chrome-extension-mv3.zip",
+      "rawBytes": 133177,
+      "rawKb": 130.06,
+      "gzipBytes": 132891,
+      "gzipKb": 129.78
+    },
+    "webSandboxDist": {
+      "label": "Web Sandbox (apps/web-sandbox/dist/)",
+      "dir": "apps/web-sandbox/dist",
+      "fileCount": 3,
+      "totalRawBytes": 947474,
+      "totalRawKb": 925.27,
+      "totalGzipBytes": 256447,
+      "totalGzipKb": 250.44,
+      "files": [
+        {
+          "path": "apps/web-sandbox/dist/assets/index-DCL0oQI-.css",
+          "rawBytes": 80864,
+          "rawKb": 78.97,
+          "gzipBytes": 16199,
+          "gzipKb": 15.82
+        },
+        {
+          "path": "apps/web-sandbox/dist/assets/index-oSVB8B3A.js",
+          "rawBytes": 865620,
+          "rawKb": 845.33,
+          "gzipBytes": 239709,
+          "gzipKb": 234.09
+        },
+        {
+          "path": "apps/web-sandbox/dist/index.html",
+          "rawBytes": 990,
+          "rawKb": 0.97,
+          "gzipBytes": 539,
+          "gzipKb": 0.53
+        }
+      ]
+    },
+    "desktopDist": {
+      "label": "Electron Desktop (apps/desktop/dist/)",
+      "dir": "apps/desktop/dist",
+      "fileCount": 10,
+      "totalRawBytes": 1124660,
+      "totalRawKb": 1098.3,
+      "totalGzipBytes": 261665,
+      "totalGzipKb": 255.53,
+      "files": [
+        {
+          "path": "apps/desktop/dist/main.js",
+          "rawBytes": 377313,
+          "rawKb": 368.47,
+          "gzipBytes": 71692,
+          "gzipKb": 70.01
+        },
+        {
+          "path": "apps/desktop/dist/preload.cjs",
+          "rawBytes": 163257,
+          "rawKb": 159.43,
+          "gzipBytes": 28363,
+          "gzipKb": 27.7
+        },
+        {
+          "path": "apps/desktop/dist/renderer/assets/confirm-DKHCKOM2.js",
+          "rawBytes": 944,
+          "rawKb": 0.92,
+          "gzipBytes": 551,
+          "gzipKb": 0.54
+        },
+        {
+          "path": "apps/desktop/dist/renderer/assets/overlay-DhKB1qVJ.js",
+          "rawBytes": 360,
+          "rawKb": 0.35,
+          "gzipBytes": 258,
+          "gzipKb": 0.25
+        },
+        {
+          "path": "apps/desktop/dist/renderer/assets/pill-C9WSLMcL.js",
+          "rawBytes": 5759,
+          "rawKb": 5.62,
+          "gzipBytes": 2228,
+          "gzipKb": 2.18
+        },
+        {
+          "path": "apps/desktop/dist/renderer/assets/styles-DKewzc_u.js",
+          "rawBytes": 548886,
+          "rawKb": 536.02,
+          "gzipBytes": 149783,
+          "gzipKb": 146.27
+        },
+        {
+          "path": "apps/desktop/dist/renderer/assets/styles-m5E3xE0Z.css",
+          "rawBytes": 26068,
+          "rawKb": 25.46,
+          "gzipBytes": 7567,
+          "gzipKb": 7.39
+        },
+        {
+          "path": "apps/desktop/dist/renderer/confirm.html",
+          "rawBytes": 702,
+          "rawKb": 0.69,
+          "gzipBytes": 413,
+          "gzipKb": 0.4
+        },
+        {
+          "path": "apps/desktop/dist/renderer/overlay.html",
+          "rawBytes": 690,
+          "rawKb": 0.67,
+          "gzipBytes": 406,
+          "gzipKb": 0.4
+        },
+        {
+          "path": "apps/desktop/dist/renderer/pill.html",
+          "rawBytes": 681,
+          "rawKb": 0.67,
+          "gzipBytes": 404,
+          "gzipKb": 0.39
+        }
+      ]
+    },
+    "desktopTarballBytes": 106787507
+  },
+  "coldStarts": {
+    "cliVersion": {
+      "output": "libredive 0.1.0",
+      "runs": 5,
+      "samplesMs": [
+        105.3,
+        105.24,
+        89.74,
+        105.13,
+        114.33
+      ],
+      "minMs": 89.74,
+      "medianMs": 105.24,
+      "meanMs": 103.95,
+      "p95Ms": 114.33,
+      "maxMs": 114.33
+    },
+    "cliDoctorJson": {
+      "checksCount": null,
+      "runs": 5,
+      "samplesMs": [
+        195.07,
+        200.27,
+        218.52,
+        206.35,
+        199.12
+      ],
+      "minMs": 195.07,
+      "medianMs": 200.27,
+      "meanMs": 203.87,
+      "p95Ms": 218.52,
+      "maxMs": 218.52
+    },
+    "daemonSpawnToHealth200": {
+      "runs": 5,
+      "samplesMs": [
+        128.23,
+        123.78,
+        148.66,
+        149.64,
+        148.97
+      ],
+      "minMs": 123.78,
+      "medianMs": 148.66,
+      "meanMs": 139.86,
+      "p95Ms": 149.64,
+      "maxMs": 149.64
+    },
+    "mcpStdioInitialize": {
+      "runs": 5,
+      "samplesMs": [
+        43.42,
+        39.54,
+        38.52,
+        37.4,
+        36.92
+      ],
+      "minMs": 36.92,
+      "medianMs": 38.52,
+      "meanMs": 39.16,
+      "p95Ms": 43.42,
+      "maxMs": 43.42
+    },
+    "mcpStdioInitializeAndToolsList": {
+      "toolCount": 3,
+      "runs": 5,
+      "samplesMs": [
+        43.96,
+        39.74,
+        38.95,
+        38.01,
+        37.16
+      ],
+      "minMs": 37.16,
+      "medianMs": 38.95,
+      "meanMs": 39.57,
+      "p95Ms": 43.96,
+      "maxMs": 43.96
+    }
+  },
+  "idleDaemonFootprint": {
+    "immediateBoot": {
+      "pid": 502662,
+      "vmRssKb": 60128,
+      "vmRssMb": 58.72,
+      "vmHwmKb": 60128,
+      "vmHwmMb": 58.72,
+      "vmSizeKb": 11591328,
+      "vmSizeMb": 11319.66,
+      "openFds": 23,
+      "threads": 7
+    },
+    "settledIdle1500ms": {
+      "pid": 502662,
+      "vmRssKb": 60140,
+      "vmRssMb": 58.73,
+      "vmHwmKb": 60140,
+      "vmHwmMb": 58.73,
+      "vmSizeKb": 11591328,
+      "vmSizeMb": 11319.66,
+      "openFds": 23,
+      "threads": 7
+    },
+    "after5DoctorProbes": {
+      "pid": 502662,
+      "vmRssKb": 60524,
+      "vmRssMb": 59.11,
+      "vmHwmKb": 60524,
+      "vmHwmMb": 59.11,
+      "vmSizeKb": 11591328,
+      "vmSizeMb": 11319.66,
+      "openFds": 23,
+      "threads": 7
+    }
+  }
+}

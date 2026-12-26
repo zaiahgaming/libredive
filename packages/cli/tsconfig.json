@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@libredive/shared": ["../shared/src/index.ts"],
+      "@libredive/providers": ["../providers/src/index.ts"],
+      "@libredive/driver": ["../driver/src/index.ts"],
+      "@libredive/mcp-tools": ["../mcp-tools/src/index.ts"],
+      "@libredive/audio": ["../audio/src/index.ts"],
+      "@libredive/browser-bridge": ["../browser-bridge/src/index.ts"],
+      "@libredive/core": ["../core/src/index.ts"],
+      "@libredive/core/wired-daemon": ["../core/src/wired-daemon.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

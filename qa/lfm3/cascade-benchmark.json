@@ -1,0 +1,538 @@
+{
+  "timestamp": "2026-12-26T06:38:33.336Z",
+  "runtime": {
+    "omniBuild": "b13368-7b923e60a",
+    "omniModel": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "vlBuild": "b13368-7b923e60a",
+    "vlModel": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+  },
+  "memory": {
+    "omni": {
+      "pid": 195398,
+      "rssMiB": 2804.3,
+      "peakRssMiB": 2804.3
+    },
+    "vl": {
+      "pid": 195700,
+      "rssMiB": 2742.9,
+      "peakRssMiB": 2742.9
+    }
+  },
+  "textThroughput": {
+    "omni": {
+      "text": "Common macOS keyboard shortcuts include Cmd+Shift+Command to open the Control Center, Cmd+Option+Command to open the Spotlight search field, Cmd+Command to open the",
+      "promptTokPerSec": 49.5,
+      "decodeTokPerSec": 7.4,
+      "promptMs": 80.8,
+      "predictedMs": 5270.9,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 35,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    },
+    "vl": {
+      "text": "Common macOS keyboard shortcuts include Cmd + Space to select all, Cmd + , to insert a comma, Option + I for the information panel, Ctrl + C to copy, and",
+      "promptTokPerSec": 33.14,
+      "decodeTokPerSec": 21.05,
+      "promptMs": 120.7,
+      "predictedMs": 1852.3,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 35,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      }
+    }
+  },
+  "summary": {
+    "omniPixelHits": 3,
+    "vlPixelHits": 2,
+    "omniPixelNear48Hits": 2,
+    "vlPixelNear48Hits": 2,
+    "omniAvgPixelDistPx": 33.1,
+    "vlAvgPixelDistPx": 334.3,
+    "omniAxHits": 2,
+    "vlAxHits": 3,
+    "omniOcrPasses": 2,
+    "vlOcrPasses": 3
+  },
+  "perScreen": [
+    {
+      "id": "photo_studio",
+      "name": "Photo Studio Dense Canvas (Cherry Blossoms)",
+      "dimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "targetLabel": "Reset button in the top-right of the COLOR & LIGHT panel",
+      "gtBoxPx": {
+        "x0": 875,
+        "y0": 114,
+        "x1": 926,
+        "y1": 146
+      },
+      "gtCenterPx": {
+        "x": 902,
+        "y": 129
+      },
+      "omni": {
+        "pixelGrounding": {
+          "latencyMs": 1078,
+          "hit": true,
+          "nearHit48px": true,
+          "distPx": 20,
+          "point": {
+            "x": 882,
+            "y": 130
+          },
+          "confidence": 0.99,
+          "method": "visual-grounder",
+          "gtCenterPx": {
+            "x": 902,
+            "y": 129
+          }
+        },
+        "axToolGrounding": {
+          "ttftMs": 11204,
+          "totalMs": 11204,
+          "hit": false,
+          "usage": {
+            "inputTokens": 989,
+            "outputTokens": 29,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "tHCYl6paAdteyhkfu2pSKwyrxPx26r1B",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 942,
+                "target_description": "Reset button"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 942,
+              "targetDescription": "Reset button"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": false,
+          "matchedChecks": [
+            false,
+            true
+          ],
+          "ttftMs": 7103,
+          "totalMs": 7336,
+          "estDecodeTokPerSec": 21.46,
+          "usage": {
+            "inputTokens": 682,
+            "outputTokens": 6,
+            "cachedInputTokens": 0
+          },
+          "text": "Vibrance +12"
+        }
+      },
+      "vl": {
+        "pixelGrounding": {
+          "latencyMs": 12774,
+          "hit": true,
+          "nearHit48px": true,
+          "distPx": 3,
+          "point": {
+            "x": 902,
+            "y": 132
+          },
+          "confidence": 0.82,
+          "method": "visual-grounder",
+          "gtCenterPx": {
+            "x": 902,
+            "y": 129
+          }
+        },
+        "axToolGrounding": {
+          "ttftMs": 15126,
+          "totalMs": 15126,
+          "hit": true,
+          "usage": {
+            "inputTokens": 989,
+            "outputTokens": 37,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "aMkmAa6NNZvESRejRVR5GR5BpuKVCQLv",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 2,
+                "target_description": "Reset button in the COLOR & LIGHT panel"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 2,
+              "targetDescription": "Reset button in the COLOR & LIGHT panel"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": true,
+          "matchedChecks": [
+            true,
+            true
+          ],
+          "ttftMs": 10620,
+          "totalMs": 11840,
+          "estDecodeTokPerSec": 19.67,
+          "usage": {
+            "inputTokens": 682,
+            "outputTokens": 25,
+            "cachedInputTokens": 0
+          },
+          "text": "The document title is 'Cherry Blossoms' and the numeric value next to Vibrance is +12."
+        }
+      }
+    },
+    {
+      "id": "budget_hike",
+      "name": "Budget & Hike Spreadsheet + Elevation Chart",
+      "dimensions": {
+        "width": 1024,
+        "height": 640
+      },
+      "targetLabel": "Total $720 pill in the upper right of the Oregon Coast Trail window",
+      "gtBoxPx": {
+        "x0": 842,
+        "y0": 88,
+        "x1": 916,
+        "y1": 114
+      },
+      "gtCenterPx": {
+        "x": 879,
+        "y": 101
+      },
+      "omni": {
+        "pixelGrounding": {
+          "latencyMs": 8834,
+          "hit": true,
+          "nearHit48px": true,
+          "distPx": 8.1,
+          "point": {
+            "x": 871,
+            "y": 100
+          },
+          "confidence": 0.99,
+          "method": "visual-grounder",
+          "gtCenterPx": {
+            "x": 879,
+            "y": 101
+          }
+        },
+        "axToolGrounding": {
+          "ttftMs": 10836,
+          "totalMs": 10836,
+          "hit": true,
+          "usage": {
+            "inputTokens": 980,
+            "outputTokens": 31,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "yNMdHaltNKxTW9TzS0AX8QppCJTs71Fs",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 2,
+                "target_description": "Total $720 pill"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 2,
+              "targetDescription": "Total $720 pill"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": true,
+          "matchedChecks": [
+            true,
+            true
+          ],
+          "ttftMs": 6993,
+          "totalMs": 7770,
+          "estDecodeTokPerSec": 21.88,
+          "usage": {
+            "inputTokens": 682,
+            "outputTokens": 18,
+            "cachedInputTokens": 0
+          },
+          "text": "The total is $720 and the high point elevation is 1,160 ft."
+        }
+      },
+      "vl": {
+        "pixelGrounding": {
+          "latencyMs": 20486,
+          "hit": true,
+          "nearHit48px": true,
+          "distPx": 1,
+          "point": {
+            "x": 878,
+            "y": 101
+          },
+          "confidence": 0.82,
+          "method": "visual-grounder",
+          "gtCenterPx": {
+            "x": 879,
+            "y": 101
+          }
+        },
+        "axToolGrounding": {
+          "ttftMs": 17478,
+          "totalMs": 17479,
+          "hit": true,
+          "usage": {
+            "inputTokens": 980,
+            "outputTokens": 41,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "o4orDRN82TotXMvlOjJOKyCr2qGI5VZj",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 2,
+                "target_description": "Total $720 pill in the upper right of the Oregon Coast Trail window"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 2,
+              "targetDescription": "Total $720 pill in the upper right of the Oregon Coast Trail window"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": true,
+          "matchedChecks": [
+            true,
+            true
+          ],
+          "ttftMs": 10366,
+          "totalMs": 11249,
+          "estDecodeTokPerSec": 19.25,
+          "usage": {
+            "inputTokens": 682,
+            "outputTokens": 18,
+            "cachedInputTokens": 0
+          },
+          "text": "The total is $720 and the high point elevation is 1,160 feet."
+        }
+      }
+    },
+    {
+      "id": "openai_skydive",
+      "name": "Real Extracted OpenAI Skydive macOS Frame",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "targetLabel": "Recipe Ideas folder item in the sidebar",
+      "gtBoxPx": {
+        "x0": 268,
+        "y0": 76,
+        "x1": 480,
+        "y1": 120
+      },
+      "gtCenterPx": {
+        "x": 373,
+        "y": 98
+      },
+      "omni": {
+        "pixelGrounding": {
+          "latencyMs": 8182,
+          "hit": true,
+          "nearHit48px": false,
+          "distPx": 71.1,
+          "point": {
+            "x": 302,
+            "y": 94
+          },
+          "confidence": 0.99,
+          "method": "visual-grounder",
+          "gtCenterPx": {
+            "x": 373,
+            "y": 98
+          }
+        },
+        "axToolGrounding": {
+          "ttftMs": 9770,
+          "totalMs": 9770,
+          "hit": true,
+          "usage": {
+            "inputTokens": 904,
+            "outputTokens": 29,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "IM0RGWP5P2D1jy0pTIO7sz5ohijgbl2J",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 2,
+                "target_description": "Recipe Ideas"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 2,
+              "targetDescription": "Recipe Ideas"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": true,
+          "matchedChecks": [
+            true,
+            true,
+            true
+          ],
+          "ttftMs": 6477,
+          "totalMs": 7407,
+          "estDecodeTokPerSec": 21.51,
+          "usage": {
+            "inputTokens": 617,
+            "outputTokens": 21,
+            "cachedInputTokens": 0
+          },
+          "text": "The folder names are Travel Planning and Recipe Ideas, and the button text is Open Skydive."
+        }
+      },
+      "vl": {
+        "pixelGrounding": {
+          "latencyMs": 11379,
+          "hit": false,
+          "distPx": null,
+          "point": null,
+          "error": "Visual grounder (LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0) returned unparseable coordinates: {\"x\": [315, 163], \"y\": [165], \"confidence\": 0.9}"
+        },
+        "axToolGrounding": {
+          "ttftMs": 13485,
+          "totalMs": 13485,
+          "hit": true,
+          "usage": {
+            "inputTokens": 904,
+            "outputTokens": 35,
+            "cachedInputTokens": 0
+          },
+          "toolCalls": [
+            {
+              "id": "eMmRINdoHCArmDeKH3v6IRX3Uponc22e",
+              "name": "desktop_click",
+              "arguments": {
+                "element_id": 2,
+                "target_description": "Recipe Ideas folder item in the sidebar"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "elementId": 2,
+              "targetDescription": "Recipe Ideas folder item in the sidebar"
+            }
+          ],
+          "text": ""
+        },
+        "visualOcr": {
+          "passed": true,
+          "matchedChecks": [
+            true,
+            true,
+            true
+          ],
+          "ttftMs": 9505,
+          "totalMs": 10873,
+          "estDecodeTokPerSec": 21.2,
+          "usage": {
+            "inputTokens": 617,
+            "outputTokens": 30,
+            "cachedInputTokens": 0
+          },
+          "text": "The folder names are \"Travel Planning\" and \"Recipe Ideas,\" and the text inside the black pill button is \"Open Skydive.\""
+        }
+      }
+    }
+  ],
+  "liveTwoModelCascade": {
+    "stage1OmniVoiceIntent": {
+      "latencyMs": 1714,
+      "rawText": "{\"intent\":\"click\",\"target\":\"Reset the color and light settings in Photo Studio.\"}",
+      "routedTarget": "Reset the color and light settings in Photo Studio. (in the top-right of the COLOR & LIGHT panel)",
+      "usage": {
+        "inputTokens": 88,
+        "outputTokens": 19,
+        "cachedInputTokens": 0
+      }
+    },
+    "stage2VlPixelGrounding": {
+      "latencyMs": 12511,
+      "point": {
+        "x": 902,
+        "y": 132
+      },
+      "confidence": 0.82,
+      "gtCenterPx": {
+        "x": 902,
+        "y": 129
+      },
+      "distPx": 3,
+      "hit": true,
+      "nearHit48px": true
+    },
+    "stage3OmniRealtimeSpeech": {
+      "ttftMs": 901,
+      "ttfaMs": 1229,
+      "totalMs": 8027,
+      "transcript": "I clicked Reset in Color and Light at coordinates (902, 132).",
+      "speechSec": 7.36,
+      "speechRms": 0.0282,
+      "audioChunks": 93
+    },
+    "totalCascadeMs": 22252
+  }
+}

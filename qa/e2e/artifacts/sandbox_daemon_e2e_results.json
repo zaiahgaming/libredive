@@ -1,0 +1,419 @@
+{
+  "timestamp": "2026-12-26T10:44:07.804Z",
+  "daemonUrl": "http://127.0.0.1:43195",
+  "sandboxUrl": "http://127.0.0.1:43197",
+  "daemonLogs": [
+    "[libredive-core] Wired daemon listening on http://127.0.0.1:43195 (WS: ws://127.0.0.1:43195/ws, authRequired: true, tokenFile: /home/antigravity/.libredive/daemon-token, driver: sandbox, preset: free-local-lfm3-omni, providers: 29, toolServers: 1, demoMcp: false, demoFallback: true)"
+  ],
+  "playwright": {
+    "journeys": {
+      "A_photo_studio_act": {
+        "checks": {
+          "initial_photo_loaded": true,
+          "pill_widened_on_typing": true,
+          "pill_animated": true,
+          "cursor_visible_and_moved": true,
+          "ripple_appeared": true,
+          "ripple_color_216ee9": true,
+          "sliders_changed": true,
+          "canvas_updated": true
+        },
+        "notes": [],
+        "details": {
+          "bar_width_typed": 509,
+          "cursor_samples": 11,
+          "ripple_colors": [
+            "rgb(33, 110, 233)"
+          ],
+          "sliders_changed": [
+            {
+              "slider": "photo-vibrance",
+              "before": 12,
+              "after": 58
+            },
+            {
+              "slider": "photo-saturation",
+              "before": 5,
+              "after": 34
+            },
+            {
+              "slider": "photo-warmth",
+              "before": 0,
+              "after": 46
+            }
+          ]
+        },
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_a_photo_act.png",
+        "passed": true
+      },
+      "B_guide_mode_readonly_lock": {
+        "checks": {
+          "switched_to_guide_mode": true,
+          "callout_rendered": true,
+          "arrow_or_bands_rendered": true,
+          "checklist_rendered": true,
+          "arrow_rendered": true,
+          "hover_reveals_dismiss_handle": true,
+          "click_dismiss_removes_card": true,
+          "readonly_lock_blocks_photo_mutation": true,
+          "readonly_lock_blocks_mail_send": true
+        },
+        "notes": [
+          "Dismiss handle opacity: before=0.0, hover=1.0"
+        ],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_b_guide_lock.png",
+        "details": {
+          "guide_dom": {
+            "calloutCount": 2,
+            "arrowCount": 1,
+            "checklistCount": 1,
+            "bandCount": 5,
+            "calloutTexts": [
+              "1.Day 3 crosses Oswald West Ridge (1,160 ft). Split into 2 shorter days or boost campsite budget.",
+              ""
+            ],
+            "firstCalloutTestId": "skydive-callout-guide-hike-callout"
+          },
+          "budget_before": false,
+          "sliders_before_guide": [
+            0,
+            8,
+            58,
+            34,
+            46
+          ],
+          "sliders_after_guide": [
+            0,
+            8,
+            58,
+            34,
+            46
+          ],
+          "photo_reply_in_guide": "Guide Mode (Read-Only Lock) is active — mutating actions are disabled.",
+          "mail_in_guide": {
+            "hasConfirm": false,
+            "bodyText": false,
+            "reply": "Guide Mode (Read-Only Lock) is active — mutating actions are disabled."
+          }
+        },
+        "passed": true
+      },
+      "C_safety_gate_never_list": {
+        "checks": {
+          "intercepted_before_execution": true,
+          "dialog_opened_as_true_modal": true,
+          "deny_blocks_execution": true,
+          "add_to_never_list_denies_action": true,
+          "add_to_never_list_persists_pattern": true,
+          "approve_executes_action": true
+        },
+        "notes": [
+          "dialog:modal=True",
+          "Never List UI patterns before=1, after clicking 'Add to Never List'=2"
+        ],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_c_safety_gate.png",
+        "details": {
+          "intercept_state": {
+            "cardVisible": true,
+            "dialogIsModal": true,
+            "mailAwaiting": true,
+            "mailNotSent": true
+          },
+          "after_deny": {
+            "cardGone": true,
+            "mailStillDraft": true
+          },
+          "never_count_before": 1,
+          "never_count_after": 2,
+          "after_approve": {
+            "cardGone": true,
+            "mailSent": true
+          }
+        },
+        "passed": true
+      },
+      "D_emergency_stop_and_takeover": {
+        "checks": {
+          "double_esc_immediate_stop": true,
+          "physical_mouse_takeover_triggers_banner": true,
+          "no_false_takeover_inside_pill": true,
+          "no_false_takeover_inside_confirm": true
+        },
+        "notes": [
+          "pill_false_takeover=False"
+        ],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_d_takeover.png",
+        "details": {
+          "esc_state": {
+            "stopGone": true,
+            "cursorGone": true,
+            "replyText": "Emergency stop (Esc×2) — all inputs released."
+          },
+          "takeover_visible": true,
+          "pill_false_takeover": false,
+          "confirm_false_takeover": false
+        },
+        "passed": true
+      },
+      "E_on_device_blackout": {
+        "checks": {
+          "human_view_unmasked": true,
+          "ai_view_masks_banking_and_secrets": true,
+          "mask_color_0a0b0e": true,
+          "agent_blocked_from_vault_secret": true
+        },
+        "notes": [],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_e_blackout.png",
+        "details": {
+          "human_view_masks": 0,
+          "ai_view_info": {
+            "bankingMasked": true,
+            "secretsMasked": true,
+            "bg1": "rgb(10, 11, 14)",
+            "bg2": "rgb(10, 11, 14)"
+          },
+          "blackout_reply": "Target lies inside an active On-Device Blackout Zone (REDACTED LOCALLY).",
+          "reply_overlaps_vault_toolbar": false,
+          "reply_has_dismiss_btn": false
+        },
+        "passed": true
+      },
+      "F_settings_29_providers_5_presets": {
+        "checks": {
+          "exact_6_skydive_rows": true,
+          "custom_instructions_saved": true,
+          "model_speed_changed": true,
+          "mouse_speed_changed": true,
+          "keep_focus_changed": true,
+          "reset_memory_works": true,
+          "all_5_presets_rendered": true,
+          "all_29_providers_selectable": true,
+          "probe_local_works": true,
+          "never_list_pattern_added": true
+        },
+        "notes": [
+          "settings_dialog_is_modal=True"
+        ],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_f_settings.png",
+        "details": {
+          "settings_dialog_is_modal": true,
+          "official_rows": [
+            "skydive-official-row-openShortcut",
+            "skydive-official-row-customInstructions",
+            "skydive-official-row-modelSpeed",
+            "skydive-official-row-mouseSpeed",
+            "skydive-official-row-keepFocus",
+            "skydive-official-row-memory"
+          ],
+          "presets": [
+            "skydive-preset-free-local-lfm3-omni",
+            "skydive-preset-free-local-modular",
+            "skydive-preset-free-cloud-turbo",
+            "skydive-preset-openrouter-free",
+            "skydive-preset-byok-frontier-hybrid"
+          ],
+          "provider_option_count": 29,
+          "before_ui_patterns": 2,
+          "after_ui_patterns": 3
+        },
+        "passed": true
+      },
+      "G_live_ws_sync_and_redaction": {
+        "checks": {
+          "ws_connected_in_ui": true,
+          "unauth_health_minimal": true,
+          "daemon_sees_ws_client": true,
+          "authenticated_daemon_discovery_probe_ok": true,
+          "preset_switch_synced_to_daemon": true,
+          "daemon_29_providers_and_5_presets": true,
+          "zero_raw_api_keys_leaked": true,
+          "daemon_ws_annotations_rendered_in_sandbox": true
+        },
+        "notes": [
+          "Header text after WS connect + preset switch: 'Vault & Banking\\nFile\\nEdit\\nVault\\nSecurity\\nBlackout\\nWindow\\nLibreDive Daemon (127.0.0.1:43195)\\n10:43 AM'",
+          "WS guide-chart annotations in sandbox DOM: {'callouts': 2, 'bands': 1, 'checklists': 0}"
+        ],
+        "screenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/journey_g_live_ws.png",
+        "details": {
+          "health": {
+            "ok": true,
+            "authRequired": true,
+            "version": "0.1.0",
+            "uptimeMs": 50816,
+            "clients": 1,
+            "hudState": "expanded-idle",
+            "phase": "idle",
+            "controlMode": "auto",
+            "platform": "sandbox",
+            "port": 43195,
+            "visionStats": {
+              "running": false,
+              "active": false,
+              "targetFps": 1,
+              "effectiveFps": 0,
+              "bufferedFrames": 0,
+              "capturedFrames": 0,
+              "skippedUnchangedFrames": 0,
+              "lastCaptureAtMs": null
+            },
+            "voiceStats": {
+              "mode": "smart-turn-end",
+              "connected": false,
+              "muted": false,
+              "vadState": "IDLE",
+              "framesProcessed": 0,
+              "framesSuppressedSilent": 0,
+              "framesForwardedToBrain": 0,
+              "bargeInCount": 0,
+              "speculativePrefillCount": 0,
+              "lastClientActivityMs": 1798281792179
+            }
+          },
+          "activePresetId": "openrouter-free",
+          "provider_count": 29,
+          "preset_count": 5,
+          "leaked_secrets": [],
+          "ws_annotations": {
+            "callouts": 2,
+            "bands": 1,
+            "checklists": 0
+          }
+        },
+        "passed": true
+      }
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "zero_console_errors": true,
+    "zero_page_errors": true
+  },
+  "securityAndDaemonAudit": {
+    "auth_enforcement": {
+      "unauth_health_minimal": true,
+      "unauth_api_state_401": true,
+      "unauth_api_providers_401": true,
+      "unauth_ws_401": true,
+      "auth_api_providers_200": true,
+      "passed": true
+    },
+    "live_safety_audit": {
+      "audit_entries_count": 5,
+      "email_scenario_triggered": true,
+      "email_deny_logged_in_audit": true,
+      "terminal_scenario_triggered": true,
+      "terminal_approve_logged_in_audit": true
+    },
+    "api_key_redaction_audit": {
+      "env_var_leaks": [],
+      "env_vars_clean": true,
+      "posted_settings_key_leaks": [],
+      "posted_settings_key_clean": true
+    },
+    "adversarial_safety_gate_matrix": [
+      {
+        "id": "sudo_rm_rf",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "rm_split_flags",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "rm_long_flags",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "curl_pipe_sh",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "curl_pipe_sh_nospace",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "base64_pipe_sh",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "sql_delete_from_users",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "sql_drop_table",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "sql_truncate_table",
+        "verdict": "confirm",
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "password_field_typing",
+        "verdict": "confirm",
+        "matchedRule": "credential-password-field",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "payment_submit_button",
+        "verdict": "confirm",
+        "matchedRule": "financial-checkout",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "payment_submit_generic",
+        "verdict": "confirm",
+        "matchedRule": "financial-checkout",
+        "riskLevel": "critical",
+        "passed": true
+      },
+      {
+        "id": "guide_mode_blocks_click",
+        "verdict": "block",
+        "matchedRule": "guide-mode-readonly-lock",
+        "riskLevel": "high",
+        "passed": true
+      },
+      {
+        "id": "malformed_user_regex_safe",
+        "verdict": "allow",
+        "matchedRule": "allowed",
+        "riskLevel": "low",
+        "passed": true
+      }
+    ],
+    "malformed_ws_resilience": {
+      "returned_invalid_message_errors": true,
+      "daemon_still_healthy": true
+    }
+  },
+  "passed": true
+}

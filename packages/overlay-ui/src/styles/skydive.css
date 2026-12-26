@@ -1,0 +1,859 @@
+/**
+ * Pixel-Exact OpenAI Skydive Liquid Glass Stylesheet
+ *
+ * Implements:
+ * - Authentic macOS 26 / Skydive Liquid Glass surfaces (light & dark, idle & voice)
+ * - Exact 96-point 4-stage liquid-glass path morph (long -> narrow -> bud -> flower)
+ * - Incandescent cyan/cobalt Cloud Orb fluid pool drift (#C9F3FF & #527CCA)
+ * - Metaball cloud-bud submit dissolve + 200ms horizontal motion-blur text clear
+ * - #216EE9 / #83C7FF 350ms click ripples (scale 0.33 -> 3.15)
+ * - 4-bar voice waveform equalizer (scaleY 1.0 -> 2.25)
+ * - 16px seed dot -> streaming callout card expand + arrow stroke-dashoffset draw-in
+ * - Authentic .skydive-settings panel tokens from learn_skydive_official.css
+ * - Modern Web Guidance compliant color-scheme, dialog scroll containment, and prefers-reduced-motion
+ */
+
+:root {
+  color-scheme: light dark;
+  --skydive-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'OpenAI Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --skydive-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Exact 96-Point 4-Stage Liquid-Glass Morph Paths (600x252 viewBox) */
+  --skydive-shape-long: path("M343.59,48.00 354.34,48.00 365.06,48.00 375.77,48.00 386.51,48.00 397.33,48.00 408.26,48.00 419.39,48.00 430.77,48.00 442.16,48.00 453.28,48.00 464.22,48.00 475.03,48.00 485.78,48.00 496.49,48.00 507.20,48.07 517.68,50.31 527.03,55.53 534.42,63.25 539.21,72.78 540.99,83.33 539.58,94.01 535.00,103.90 527.53,112.08 517.68,117.69 506.57,119.97 495.45,120.00 484.51,120.00 473.70,120.00 462.95,120.00 452.24,120.00 441.53,120.00 430.77,120.00 420.02,120.00 409.31,120.00 398.59,120.00 387.85,120.00 377.04,120.00 366.10,120.00 354.98,120.00 343.59,120.00 332.20,120.00 321.08,120.00 310.15,120.00 299.33,120.00 288.59,120.00 277.88,120.00 267.16,120.00 256.41,120.00 245.66,120.00 234.94,120.00 224.23,120.00 213.49,120.00 202.67,120.00 191.74,120.00 180.61,120.00 169.23,120.00 157.84,120.00 146.72,120.00 135.78,120.00 124.97,120.00 114.22,120.00 103.51,120.00 92.80,119.93 82.32,117.69 72.97,112.47 65.59,104.76 60.79,95.22 59.01,84.67 60.42,73.99 65.00,64.10 72.47,55.92 82.32,50.31 93.43,48.03 104.55,48.00 115.49,48.00 126.30,48.00 137.04,48.00 147.76,48.00 158.47,48.00 169.23,48.00 179.98,48.00 190.69,48.00 201.40,48.00 212.15,48.00 222.96,48.00 233.90,48.00 245.02,48.00 256.41,48.00 267.80,48.00 278.92,48.00 289.85,48.00 300.67,48.00 311.41,48.00 322.12,48.00 332.84,48.00Z");
+  --skydive-shape-narrow: path("M326.26,48.00 332.74,48.00 339.19,48.00 345.64,48.00 352.11,48.00 358.63,48.00 365.21,48.00 371.91,48.00 378.77,48.00 385.63,48.00 392.33,48.00 398.92,48.00 405.42,48.27 411.74,49.64 417.69,52.10 423.11,55.59 427.84,60.01 431.70,65.20 434.56,70.98 436.35,77.17 437.00,83.60 436.48,90.08 434.78,96.44 431.90,102.47 427.84,107.99 422.81,112.64 417.13,116.18 411.01,118.58 404.62,119.82 398.16,120.00 391.71,120.00 385.25,120.00 378.77,120.00 372.30,120.00 365.84,120.00 359.39,120.00 352.92,120.00 346.41,120.00 339.82,120.00 333.12,120.00 326.26,120.00 319.40,120.00 312.70,120.00 306.11,120.00 299.60,120.00 293.13,120.00 286.67,120.00 280.22,120.00 273.74,120.00 267.26,120.00 260.81,120.00 254.36,120.00 247.89,120.00 241.37,120.00 234.79,120.00 228.09,120.00 221.23,120.00 214.37,120.00 207.67,120.00 201.08,120.00 194.58,119.73 188.26,118.36 182.31,115.90 176.89,112.41 172.16,107.99 168.30,102.80 165.44,97.02 163.65,90.83 163.00,84.40 163.52,77.92 165.22,71.56 168.10,65.53 172.16,60.01 177.19,55.36 182.86,51.82 188.99,49.42 195.38,48.18 201.84,48.00 208.29,48.00 214.75,48.00 221.23,48.00 227.70,48.00 234.16,48.00 240.61,48.00 247.08,48.00 253.59,48.00 260.18,48.00 266.88,48.00 273.74,48.00 280.60,48.00 287.30,48.00 293.89,48.00 300.40,48.00 306.87,48.00 313.33,48.00 319.78,48.00Z");
+  --skydive-shape-bud: path("M315.03,47.51 318.73,47.73 322.39,48.23 326.00,49.01 329.55,50.06 333.03,51.39 336.44,53.00 339.77,54.91 343.01,57.13 346.05,59.60 348.83,62.25 351.35,65.06 353.61,68.01 355.63,71.12 357.40,74.36 358.92,77.72 360.19,81.21 361.18,84.78 361.90,88.40 362.34,92.07 362.50,95.77 362.37,99.50 361.96,103.24 361.23,107.01 360.19,110.79 358.84,114.48 357.24,117.96 355.41,121.26 353.34,124.36 351.07,127.28 348.58,130.01 345.89,132.54 343.01,134.87 339.95,136.97 336.76,138.83 333.43,140.44 329.99,141.79 326.42,142.88 322.74,143.71 318.95,144.25 315.03,144.49 311.10,144.50 307.27,144.50 303.50,144.50 299.77,144.50 296.07,144.50 292.37,144.50 288.68,144.50 284.97,144.49 281.27,144.27 277.61,143.77 274.00,142.99 270.45,141.94 266.97,140.61 263.56,139.00 260.23,137.09 256.99,134.87 253.95,132.40 251.17,129.75 248.65,126.94 246.39,123.99 244.37,120.88 242.60,117.64 241.08,114.28 239.81,110.79 238.82,107.22 238.10,103.60 237.66,99.93 237.50,96.23 237.63,92.51 238.04,88.76 238.77,84.99 239.81,81.21 241.16,77.52 242.76,74.04 244.59,70.75 246.66,67.64 248.93,64.72 251.42,61.99 254.11,59.46 256.99,57.13 260.05,55.03 263.24,53.17 266.57,51.56 270.01,50.21 273.58,49.12 277.26,48.29 281.05,47.75 284.97,47.51 288.90,47.50 292.73,47.50 296.50,47.50 300.23,47.50 303.93,47.50 307.63,47.50 311.32,47.50Z");
+  --skydive-shape-flower: path("M312.46,51.51 315.97,50.81 319.54,50.57 323.10,50.78 326.62,51.46 330.05,52.58 333.34,54.17 336.43,56.21 339.29,58.71 341.79,61.57 343.83,64.66 345.42,67.95 346.54,71.38 347.21,74.90 347.43,78.46 347.19,82.03 346.49,85.54 348.85,88.24 350.84,91.21 352.44,94.40 353.62,97.78 354.36,101.32 354.63,104.95 354.41,108.66 353.67,112.38 352.45,115.98 350.79,119.29 348.73,122.31 346.33,125.00 343.62,127.34 340.63,129.31 337.43,130.88 334.03,132.03 332.88,135.43 331.31,138.63 329.34,141.62 327.00,144.33 324.31,146.73 321.29,148.79 317.98,150.45 314.38,151.67 310.66,152.41 306.95,152.63 303.32,152.36 299.79,151.62 296.40,150.44 293.21,148.84 290.24,146.85 287.54,144.49 284.03,145.19 280.46,145.43 276.90,145.22 273.38,144.54 269.95,143.42 266.66,141.83 263.57,139.79 260.71,137.29 258.21,134.43 256.17,131.34 254.58,128.05 253.46,124.62 252.79,121.10 252.57,117.54 252.81,113.97 253.51,110.46 251.15,107.76 249.16,104.80 247.56,101.60 246.38,98.22 245.64,94.68 245.37,91.05 245.59,87.34 246.33,83.62 247.55,80.02 249.21,76.71 251.27,73.69 253.67,71.00 256.38,68.66 259.37,66.69 262.57,65.12 265.97,63.97 267.12,60.57 268.69,57.37 270.66,54.38 273.00,51.67 275.69,49.27 278.71,47.22 282.02,45.55 285.62,44.33 289.34,43.59 293.05,43.37 296.68,43.64 300.22,44.38 303.60,45.56 306.79,47.16 309.76,49.15Z");
+
+  /* Light Mode Tokens (Default — calibrated to OpenAI ps_01 & ms_01) */
+  --skydive-idle-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(224, 245, 255, 0.38) 100%);
+  --skydive-idle-rim: rgba(210, 252, 255, 0.92);
+  --skydive-idle-outer-ring: rgba(12, 96, 212, 0.52);
+  --skydive-idle-inner-glow: inset 0 1.5px 1px rgba(255, 255, 255, 0.82), inset 0 -1px 2px rgba(180, 236, 255, 0.45);
+  --skydive-idle-shadow: 0 1px 2px rgba(32, 68, 120, 0.12), 0 10px 28px rgba(28, 52, 88, 0.16);
+  --skydive-idle-text: #0C2538;
+  --skydive-idle-placeholder: rgba(8, 42, 66, 0.82);
+  --skydive-idle-caret: #007AFF;
+  --skydive-idle-mic: #0E1822;
+  --skydive-idle-stop-bg: #000000;
+  --skydive-idle-stop-fg: #FFFFFF;
+
+  --skydive-voice-bg: radial-gradient(59% 59% at 68% 94%, rgba(172, 167, 223, 0.43) 0%, rgba(157, 166, 219, 0) 100%), linear-gradient(180deg, rgba(164, 194, 213, 0.78) 0%, rgba(151, 185, 205, 0.82) 33%, rgba(150, 175, 203, 0.84) 78%, rgba(167, 180, 207, 0.86) 100%);
+  --skydive-voice-rim: rgba(202, 224, 247, 0.95);
+  --skydive-voice-outer-ring: rgba(74, 168, 255, 0.45);
+  --skydive-voice-inner-glow: inset 0 1px 0 rgba(235, 246, 255, 0.82), inset 0 0 8px rgba(220, 231, 255, 0.52);
+  --skydive-voice-shadow: 0 1px 2px rgba(73, 82, 90, 0.08), 0 10px 28px rgba(49, 51, 57, 0.18);
+  --skydive-voice-text: #FFFFFF;
+  --skydive-voice-placeholder: rgba(255, 255, 255, 0.86);
+  --skydive-voice-caret: #5AC8FA;
+  --skydive-voice-stop-bg: #FFFFFF;
+  --skydive-voice-stop-fg: #99B6CD;
+
+  --skydive-compact-bg: rgba(246, 247, 250, 0.56);
+  --skydive-compact-rim: rgba(255, 255, 255, 0.46);
+  --skydive-compact-outer-ring: transparent;
+  --skydive-compact-text: rgba(24, 26, 32, 0.88);
+  --skydive-compact-stop-bg: #2A2C38;
+  --skydive-compact-stop-fg: #FFFFFF;
+
+  --skydive-subpill-bg: rgba(240, 243, 247, 0.84);
+  --skydive-subpill-rim: rgba(255, 255, 255, 0.75);
+  --skydive-subpill-text: #1D1D1F;
+
+  --skydive-callout-bg: rgba(244, 245, 249, 0.95);
+  --skydive-callout-text: #0A0A0C;
+  --skydive-callout-border: rgba(255, 255, 255, 0.7);
+  --skydive-callout-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+
+  --skydive-ripple-color: #216EE9;
+
+  /* Settings panel official tokens from learn_skydive_official.css */
+  --skydive-settings-bg: #FFFFFF;
+  --skydive-settings-sheet-bg: #FFFFFF;
+  --skydive-settings-rule: #EEEEEE;
+  --skydive-settings-text: #111111;
+  --skydive-settings-muted: #666666;
+  --skydive-settings-field: #DEDEDE;
+  --skydive-settings-action: #F4F4F4;
+  --skydive-settings-action-hover: #EAEAEA;
+  --skydive-settings-danger: #B42330;
+  --skydive-settings-accent: #007AFF;
+}
+
+[data-skydive-theme='dark'] {
+  color-scheme: dark;
+  --skydive-idle-bg: linear-gradient(180deg, rgba(44, 48, 55, 0.82) 0%, rgba(32, 34, 39, 0.9) 100%);
+  --skydive-idle-rim: rgba(255, 255, 255, 0.24);
+  --skydive-idle-outer-ring: rgba(0, 0, 0, 0.45);
+  --skydive-idle-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 6px rgba(255, 255, 255, 0.08);
+  --skydive-idle-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+  --skydive-idle-text: #F4F4F4;
+  --skydive-idle-placeholder: rgba(244, 244, 244, 0.62);
+  --skydive-idle-caret: #3B9EFF;
+  --skydive-idle-mic: #F4F4F4;
+  --skydive-idle-stop-bg: #FFFFFF;
+  --skydive-idle-stop-fg: #181A1F;
+
+  /* Verified from pr_01_dark_bar_reply.png: vivid #4AA8FF luminous rim over dark glass */
+  --skydive-voice-bg: radial-gradient(59% 59% at 68% 94%, rgba(172, 167, 223, 0.24) 0%, rgba(157, 166, 219, 0) 100%), linear-gradient(180deg, rgba(38, 60, 84, 0.86) 0%, rgba(30, 48, 70, 0.9) 55%, rgba(38, 46, 74, 0.9) 100%);
+  --skydive-voice-rim: #4AA8FF;
+  --skydive-voice-outer-ring: rgba(74, 168, 255, 0.65);
+  --skydive-voice-inner-glow: inset 0 0 10px rgba(130, 200, 255, 0.35), inset 0 1px 0 rgba(165, 216, 255, 0.55);
+  --skydive-voice-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 18px rgba(74, 168, 255, 0.28), 0 12px 32px rgba(14, 38, 72, 0.52);
+  --skydive-voice-text: #FFFFFF;
+  --skydive-voice-placeholder: rgba(255, 255, 255, 0.84);
+  --skydive-voice-caret: #5AC8FA;
+  --skydive-voice-stop-bg: #FFFFFF;
+  --skydive-voice-stop-fg: #445D80;
+
+  --skydive-compact-bg: rgba(36, 38, 44, 0.86);
+  --skydive-compact-rim: rgba(255, 255, 255, 0.2);
+  --skydive-compact-outer-ring: rgba(0, 0, 0, 0.36);
+  --skydive-compact-text: #FAFAFA;
+  --skydive-compact-stop-bg: #FFFFFF;
+  --skydive-compact-stop-fg: #4E5055;
+
+  --skydive-subpill-bg: rgba(36, 38, 44, 0.86);
+  --skydive-subpill-rim: rgba(255, 255, 255, 0.2);
+  --skydive-subpill-text: #F4F4F4;
+
+  --skydive-callout-bg: rgba(30, 32, 36, 0.9);
+  --skydive-callout-text: #FFFFFF;
+  --skydive-callout-border: rgba(255, 255, 255, 0.14);
+  --skydive-callout-shadow: 0 10px 32px rgba(0, 0, 0, 0.44);
+
+  --skydive-ripple-color: #83C7FF;
+
+  --skydive-settings-bg: #0E0F12;
+  --skydive-settings-sheet-bg: #141416;
+  --skydive-settings-rule: #232327;
+  --skydive-settings-text: #EEEEEE;
+  --skydive-settings-muted: #A1A1A1;
+  --skydive-settings-field: #2E2E34;
+  --skydive-settings-action: #1E1F24;
+  --skydive-settings-action-hover: #292A30;
+  --skydive-settings-danger: #EF9DA3;
+  --skydive-settings-accent: #4AA8FF;
+}
+
+/* ==========================================================================
+   Accessibility Utilities & Native Dialog Containment (Modern Web Guidance)
+   ========================================================================== */
+
+.skydive-sr-only:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+dialog.skydive-native-dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: auto;
+  max-width: min(94vw, 760px);
+  max-height: 92vh;
+  overflow: visible;
+}
+
+dialog.skydive-native-dialog::backdrop {
+  background: rgba(10, 14, 22, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.skydive-root :where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--skydive-settings-accent);
+  outline-offset: 2px;
+}
+
+.skydive-root .skydive-bar-input:focus-visible {
+  outline: none;
+}
+
+/* ==========================================================================
+   Liquid Glass Surface Classes
+   ========================================================================== */
+
+.skydive-glass-bar {
+  font-family: var(--skydive-font-sans);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 24px;
+  box-sizing: border-box;
+  background: var(--skydive-idle-bg);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1.5px solid var(--skydive-idle-rim);
+  box-shadow:
+    0 0 0 1.25px var(--skydive-idle-outer-ring),
+    var(--skydive-idle-inner-glow),
+    var(--skydive-idle-shadow);
+  color: var(--skydive-idle-text);
+  transition:
+    width 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.skydive-glass-bar--voice {
+  background: var(--skydive-voice-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1.5px solid var(--skydive-voice-rim);
+  box-shadow:
+    0 0 0 1.25px var(--skydive-voice-outer-ring),
+    var(--skydive-voice-inner-glow),
+    var(--skydive-voice-shadow);
+  color: var(--skydive-voice-text);
+}
+
+/* Subtle bottom-center concave pinch during cloud-bud submit (no flat oval smudge) */
+.skydive-glass-bar--budding {
+  border-bottom-color: var(--skydive-idle-rim);
+}
+
+.skydive-bar-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--skydive-font-sans);
+  font-size: 15.5px;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  caret-color: var(--skydive-idle-caret);
+  outline: none;
+  padding: 0 6px 0 0;
+}
+
+.skydive-bar-input::placeholder {
+  color: var(--skydive-idle-placeholder);
+  opacity: 1;
+}
+
+.skydive-glass-bar--voice .skydive-bar-input {
+  caret-color: var(--skydive-voice-caret);
+}
+
+.skydive-glass-bar--voice .skydive-bar-input::placeholder {
+  color: var(--skydive-voice-placeholder);
+}
+
+.skydive-compact-pill {
+  font-family: var(--skydive-font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  min-width: 112px;
+  max-width: 280px;
+  padding: 0 6px 0 13px;
+  border-radius: 999px;
+  background: var(--skydive-compact-bg);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--skydive-compact-rim);
+  box-shadow:
+    0 0 0 0.75px var(--skydive-compact-outer-ring),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px rgba(24, 33, 54, 0.14);
+  color: var(--skydive-compact-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.skydive-hanging-subpill {
+  font-family: var(--skydive-font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--skydive-subpill-bg);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--skydive-subpill-rim);
+  box-shadow: 0 4px 14px rgba(15, 22, 36, 0.18);
+  color: var(--skydive-subpill-text);
+  font-size: 12px;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Exact Keyframes (Motion-Preference Safe)
+   ========================================================================== */
+
+@keyframes skydive-bar-show {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes skydive-submit-text-clear {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0) scaleX(1);
+  }
+  55% {
+    opacity: 0.55;
+    filter: blur(6px);
+    transform: translateX(8px) scaleX(1.06);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateX(14px) scaleX(1.1);
+  }
+}
+
+@keyframes skydive-cloud-bud {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.72);
+  }
+  24% {
+    opacity: 0.98;
+    transform: translate(-50%, 2px) scale(1);
+  }
+  60% {
+    opacity: 0.94;
+    transform: translate(-50%, 9px) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.92);
+  }
+}
+
+@keyframes skydive-morph-to-orb {
+  0% {
+    d: var(--skydive-shape-long);
+  }
+  34% {
+    d: var(--skydive-shape-narrow);
+  }
+  68% {
+    d: var(--skydive-shape-bud);
+  }
+  100% {
+    d: var(--skydive-shape-flower);
+  }
+}
+
+@keyframes skydive-morph-to-bar {
+  0% {
+    d: var(--skydive-shape-flower);
+  }
+  32% {
+    d: var(--skydive-shape-bud);
+  }
+  66% {
+    d: var(--skydive-shape-narrow);
+  }
+  100% {
+    d: var(--skydive-shape-long);
+  }
+}
+
+/* Internal Cloud Orb Fluid Pools (#C9F3FF & #527CCA) */
+@keyframes skydive-orb-pool-0 {
+  0% {
+    opacity: 0.18;
+    transform: translate(0px, 0px) scale(1);
+  }
+  25% {
+    opacity: 0.68;
+    transform: translate(62px, 48px) scale(1.08);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translate(12px, 112px) scale(1.02);
+  }
+  75% {
+    opacity: 0.56;
+    transform: translate(-58px, 64px) scale(0.96);
+  }
+  100% {
+    opacity: 0.18;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes skydive-orb-pool-1 {
+  0% {
+    opacity: 0.16;
+    transform: translate(0px, 0px) scale(1);
+  }
+  25% {
+    opacity: 0.58;
+    transform: translate(-48px, 52px) scale(1.05);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(92px, 68px) scale(1.1);
+  }
+  75% {
+    opacity: 0.48;
+    transform: translate(64px, -18px) scale(0.97);
+  }
+  100% {
+    opacity: 0.16;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes skydive-orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: saturate(1);
+  }
+  50% {
+    transform: scale(1.045);
+    filter: saturate(1.22);
+  }
+}
+
+/* Official 4-bar equalizer breathe-dot from learn_skydive_official.css */
+@keyframes skydive-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  34% {
+    transform: scaleY(2.09);
+  }
+  64% {
+    transform: scaleY(1.2);
+  }
+  80% {
+    transform: scaleY(1.64);
+  }
+}
+
+/* Official click ripple from learn_skydive_official.css (@keyframes skydive-ink-ring-a) */
+@keyframes skydive-click-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.33);
+  }
+  24% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  62% {
+    opacity: 0.52;
+    transform: translate(-50%, -50%) scale(2.37);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.15);
+  }
+}
+
+/* Callout Card Spring Expand (never interpolates border-radius from 999px so cards never oval-clip) */
+@keyframes skydive-callout-seed-expand {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.88);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes skydive-trailing-dot-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(2px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes skydive-stream-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.72;
+  }
+}
+
+@keyframes skydive-arrow-draw {
+  0% {
+    stroke-dashoffset: var(--skydive-arrow-len, 320);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes skydive-highlight-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--skydive-hl-color, #216EE9), 0 0 18px color-mix(in srgb, var(--skydive-hl-color, #216EE9) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--skydive-hl-color, #216EE9), 0 0 28px color-mix(in srgb, var(--skydive-hl-color, #216EE9) 55%, transparent);
+  }
+}
+
+@keyframes skydive-sketch-draw {
+  0% {
+    stroke-dashoffset: var(--skydive-sketch-len, 420);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes skydive-sketch-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--skydive-hl-color, #216EE9) 45%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--skydive-hl-color, #216EE9) 75%, transparent));
+  }
+}
+
+@keyframes skydive-spotlight-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes skydive-toast-progress {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Opt in to spatial/persistent motion only when prefers-reduced-motion: no-preference */
+@media (prefers-reduced-motion: no-preference) {
+  .skydive-animate-enter {
+    animation: skydive-bar-show 220ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  .skydive-animate-submit-clear {
+    animation: skydive-submit-text-clear 200ms ease-out forwards;
+  }
+
+  .skydive-animate-cloud-bud {
+    animation: skydive-cloud-bud 600ms cubic-bezier(0.3, 0, 0.2, 1) forwards;
+  }
+
+  .skydive-morph-path--to-orb {
+    animation: skydive-morph-to-orb 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .skydive-morph-path--to-bar {
+    animation: skydive-morph-to-bar 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .skydive-orb-pool-0 {
+    animation: skydive-orb-pool-0 4500ms linear infinite;
+  }
+
+  .skydive-orb-pool-1 {
+    animation: skydive-orb-pool-1 5100ms linear infinite;
+  }
+
+  .skydive-orb-breathe {
+    animation: skydive-orb-breathe 2600ms ease-in-out infinite;
+  }
+
+  .skydive-wave-bar-auto {
+    animation: skydive-wave-bar 640ms ease-in-out infinite alternate;
+  }
+
+  .skydive-click-ripple {
+    animation: skydive-click-ripple 350ms ease-out forwards;
+  }
+
+  .skydive-callout-expand {
+    animation: skydive-callout-seed-expand 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  .skydive-trailing-dot {
+    animation: skydive-trailing-dot-pop 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  .skydive-stream-dot {
+    animation: skydive-stream-dot-pulse 900ms ease-in-out infinite;
+  }
+
+  .skydive-arrow-stroke {
+    stroke-dasharray: var(--skydive-arrow-len, 320);
+    animation: skydive-arrow-draw 380ms ease-out forwards;
+  }
+
+  .skydive-highlight-pulse {
+    animation: skydive-highlight-pulse 1800ms ease-in-out infinite;
+  }
+
+  .skydive-sketch-stroke {
+    stroke-dasharray: var(--skydive-sketch-len, 420);
+    animation: skydive-sketch-draw 420ms cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+  }
+
+  .skydive-sketch-pulse {
+    animation: skydive-sketch-pulse 1900ms ease-in-out infinite;
+  }
+
+  .skydive-spotlight-mask {
+    animation: skydive-spotlight-fade 240ms ease-out both;
+  }
+}
+
+/* ==========================================================================
+   Authentic Skydive Settings Panel (learn_skydive_official.css)
+   ========================================================================== */
+
+.skydive-settings-panel {
+  font-family: var(--skydive-font-sans);
+  background: var(--skydive-settings-sheet-bg);
+  color: var(--skydive-settings-text);
+  border: 1px solid var(--skydive-settings-rule);
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.08);
+  container-type: inline-size;
+}
+
+.skydive-settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.skydive-settings-row + .skydive-settings-row {
+  border-top: 1px solid var(--skydive-settings-rule);
+}
+
+.skydive-settings-subtext {
+  display: block;
+  margin-top: 2px;
+  color: var(--skydive-settings-muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.skydive-settings-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid var(--skydive-settings-field);
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: var(--skydive-settings-bg);
+  color: var(--skydive-settings-text);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.skydive-settings-control:hover {
+  background: var(--skydive-settings-action);
+}
+
+.skydive-settings-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: var(--skydive-settings-action);
+  color: var(--skydive-settings-text);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.skydive-settings-action-btn:hover {
+  background: var(--skydive-settings-action-hover);
+}
+
+.skydive-settings-danger-btn {
+  color: var(--skydive-settings-text);
+}
+
+.skydive-settings-danger-btn svg {
+  color: var(--skydive-settings-danger);
+}
+
+@container (width <= 420px) {
+  .skydive-settings-row {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .skydive-settings-control,
+  .skydive-settings-action-btn {
+    margin-left: auto;
+  }
+}
+
+/* Callout hover dismiss X reveal */
+.skydive-callout-wrap .skydive-dismiss-handle {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.skydive-callout-wrap:hover .skydive-dismiss-handle,
+.skydive-callout-wrap:focus-within .skydive-dismiss-handle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Exterior hover controls on SkydivePill (dismiss X, collapse dot) */
+.skydive-pill-shell .skydive-pill-hover-action {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.skydive-pill-shell:hover .skydive-pill-hover-action,
+.skydive-pill-shell .skydive-pill-hover-action:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Inline hover tools inside 320px bar: collapse to 0px width when unhovered so input NEVER truncates */
+.skydive-pill-shell .skydive-pill-inline-tools {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transition: max-width 180ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 140ms ease;
+}
+
+.skydive-pill-shell:hover .skydive-pill-inline-tools,
+.skydive-pill-shell .skydive-pill-inline-tools:focus-within {
+  max-width: 112px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Opt-in High Contrast Mode (WCAG 2.2 AA / AAA — Zero Impact Unless Applied)
+   ========================================================================== */
+
+.skydive-high-contrast {
+  --skydive-idle-bg: rgba(255, 255, 255, 0.96);
+  --skydive-idle-rim: #000000;
+  --skydive-idle-outer-ring: #000000;
+  --skydive-idle-text: #000000;
+  --skydive-idle-placeholder: #1A1A1A;
+  --skydive-idle-mic: #000000;
+  --skydive-compact-bg: rgba(255, 255, 255, 0.96);
+  --skydive-compact-rim: #000000;
+  --skydive-compact-text: #000000;
+  --skydive-settings-rule: #767676;
+  --skydive-settings-muted: #2B2B2B;
+  --skydive-settings-field: #111111;
+}
+
+.skydive-high-contrast[data-skydive-theme='dark'] {
+  --skydive-idle-bg: rgba(0, 0, 0, 0.96);
+  --skydive-idle-rim: #FFFFFF;
+  --skydive-idle-outer-ring: #FFFFFF;
+  --skydive-idle-text: #FFFFFF;
+  --skydive-idle-placeholder: #E5E5E5;
+  --skydive-idle-mic: #FFFFFF;
+  --skydive-compact-bg: rgba(0, 0, 0, 0.96);
+  --skydive-compact-rim: #FFFFFF;
+  --skydive-compact-text: #FFFFFF;
+  --skydive-settings-bg: #000000;
+  --skydive-settings-sheet-bg: #000000;
+  --skydive-settings-rule: #A3A3A3;
+  --skydive-settings-text: #FFFFFF;
+  --skydive-settings-muted: #E5E5E5;
+  --skydive-settings-field: #FFFFFF;
+}
+
+.skydive-high-contrast :where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #007AFF;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   OS High-Contrast Preference (P2-A11Y-5 — Zero Impact Under Normal Contrast)
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .skydive-root {
+    --skydive-voice-bg: linear-gradient(180deg, rgba(16, 46, 92, 0.92) 0%, rgba(12, 34, 72, 0.96) 100%);
+    --skydive-voice-rim: #FFFFFF;
+    --skydive-voice-text: #FFFFFF;
+    --skydive-voice-placeholder: #FFFFFF;
+  }
+
+  .skydive-chart-band-label {
+    color: #0A0A0C !important;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(10, 10, 12, 0.25);
+  }
+}

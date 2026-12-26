@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@libredive/shared": ["packages/shared/src/index.ts"],
+      "@libredive/providers": ["packages/providers/src/index.ts"],
+      "@libredive/driver": ["packages/driver/src/index.ts"],
+      "@libredive/mcp-tools": ["packages/mcp-tools/src/index.ts"],
+      "@libredive/audio": ["packages/audio/src/index.ts"],
+      "@libredive/browser-bridge": ["packages/browser-bridge/src/index.ts"],
+      "@libredive/benchmark": ["packages/benchmark/src/index.ts"],
+      "@libredive/cli": ["packages/cli/src/index.ts"],
+      "@libredive/core": ["packages/core/src/index.ts"],
+      "@libredive/overlay-ui": ["packages/overlay-ui/src/index.ts"]
+    }
+  },
+  "include": ["vitest.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

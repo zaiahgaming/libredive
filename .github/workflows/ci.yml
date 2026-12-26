@@ -1,0 +1,86 @@
+name: LibreDive CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: libredive-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Test, Build, Arena (13 Workspaces) & Scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Linux X11 / AT-SPI2 / media test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb xdotool ffmpeg python3-gi gir1.2-atspi-2.0 at-spi2-core
+
+      - name: Syntax-check shell installers, Node CLI wrapper & Docker entrypoint
+        run: |
+          bash -n scripts/install.sh
+          bash -n scripts/setup-lfm3.sh
+          bash -n docker/entrypoint.sh
+          node --check scripts/libredive.mjs
+          ./scripts/install.sh --dry-run
+          ./scripts/install.sh --with-lfm3 --dry-run
+
+      - name: Validate Docker Compose configuration
+        run: |
+          docker compose -f docker/docker-compose.yml --profile lfm3 config --quiet
+
+      - name: Install npm workspace dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck all 13 workspaces
+        run: npm run typecheck
+
+      - name: Build all 5 production targets + reproducible Chrome MV3 zip
+        run: |
+          npm run build
+          npm run build:extension
+          node apps/chrome-extension/scripts/pack-zip.mjs
+
+      - name: Run full Vitest suite (with virtual Xvfb :100)
+        run: |
+          Xvfb :100 -screen 0 1280x800x24 +extension COMPOSITE +extension RANDR -ac -noreset &
+          XVFB_PID=$!
+          trap "kill ${XVFB_PID} 2>/dev/null || true" EXIT
+          sleep 1
+          DISPLAY=:100 npm test
+
+      - name: Run 10-task LibreDive-Arena evaluation suite
+        run: npm run arena
+
+      - name: Verify built artifacts (Core CLI, MCP Server, Developer CLI, Desktop, Web Sandbox, Chrome MV3 Zip)
+        run: |
+          test -f packages/core/dist/cli.js
+          test -f packages/core/dist/demo-mcp-server.js
+          test -f packages/core/dist/atspi_dump.py
+          test -f packages/cli/dist/bin.js
+          test -f apps/desktop/dist/main.js
+          test -f apps/desktop/dist/preload.cjs
+          test -f apps/web-sandbox/dist/index.html
+          test -f apps/chrome-extension/dist/manifest.json
+          test -f apps/chrome-extension/dist/background.js
+          test -f apps/chrome-extension/dist/content.js
+          test -f apps/chrome-extension/dist/popup.js
+          test -f apps/chrome-extension/release/libredive-chrome-extension-mv3.zip
+          node scripts/libredive.mjs doctor

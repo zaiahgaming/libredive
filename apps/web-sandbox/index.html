@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var scene = params.get('scene') || '';
+        var forced =
+          scene === 'pr_dark_voice' || scene === 'pr_dark_subpill'
+            ? 'dark'
+            : scene
+              ? 'light'
+              : localStorage.getItem('libredive-color-scheme');
+        document.querySelector('meta[name="color-scheme"]').content = forced || 'light dark';
+      } catch (e) {}
+    </script>
+    <title>LibreDive — Interactive Desktop Simulator & Frame Fidelity Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

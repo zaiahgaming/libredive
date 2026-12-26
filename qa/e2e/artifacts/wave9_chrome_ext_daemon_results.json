@@ -1,0 +1,482 @@
+{
+  "timestamp": "2026-12-26T10:44:45.991Z",
+  "daemonUrl": "http://127.0.0.1:43194",
+  "extensionDir": "/home/antigravity/skydive-alt/libredive/apps/chrome-extension/dist",
+  "daemonLogs": [
+    "[libredive-core] Wired daemon listening on http://127.0.0.1:43194 (WS: ws://127.0.0.1:43194/ws, authRequired: true, tokenFile: /home/antigravity/.libredive/daemon-token, driver: sandbox, preset: free-local-lfm3-omni, providers: 29, toolServers: 2, demoMcp: true, demoFallback: true)",
+    "[libredive-core] Received SIGTERM, shutting down..."
+  ],
+  "chromeExtensionE2E": {
+    "checks": {
+      "unauth_api_browser_401": true,
+      "mv3_service_worker_loaded": true,
+      "extension_connected_to_live_ws_browser": true,
+      "daemon_received_dom_snapshot": true,
+      "interactive_elements_extracted": true,
+      "all_4_sensitive_fields_flagged": true,
+      "zero_sensitive_values_leaked_to_daemon": true,
+      "browser_ext_blackout_zones_in_daemon": true,
+      "shadow_dom_blackout_curtain_rendered": true,
+      "daemon_bidirectional_browser_action_200": true,
+      "extension_dom_type_and_click_executed": true,
+      "daemon_browser_action_guide_mode_403": true,
+      "popup_shows_connected_status": true,
+      "stale_browser_ext_zones_cleared_on_clean_page": true,
+      "banking_domain_blackout_banner_rendered": true,
+      "banking_domain_passive_push_to_daemon": true,
+      "banking_domain_browser_action_blocked_403": true
+    },
+    "details": {
+      "extensionId": "gllcplpnjienamolofdnppmhjodmiigf",
+      "popupReconnect": {
+        "ok": true,
+        "state": {
+          "daemonState": "connecting",
+          "daemonPort": 43194,
+          "daemonUrl": "ws://127.0.0.1:43194/ws/browser",
+          "usingFallback": false,
+          "hasAuthToken": true,
+          "privacyShieldEnabled": true,
+          "privacyConfig": {
+            "categories": {
+              "banking": true,
+              "passwordManagers": true,
+              "authOAuth": true
+            },
+            "customDomains": []
+          },
+          "tabStats": {
+            "blackoutZoneCount": 1,
+            "elementCount": 0,
+            "extractionMs": 0,
+            "pageBlackedOut": true,
+            "pageBlackoutReason": "Privileged browser scheme blocked (chrome-extension:)",
+            "sensitiveCount": 0,
+            "tabId": 1998351774,
+            "title": "LibreDive Browser Bridge",
+            "updatedAtMs": 1798281887913,
+            "url": "chrome-extension://gllcplpnjienamolofdnppmhjodmiigf/popup.html"
+          }
+        }
+      },
+      "scanResp": {
+        "ok": true,
+        "stats": {
+          "tabId": 1998351775,
+          "url": "http://127.0.0.1:43188/",
+          "title": "LibreDive Chrome Extension E2E Test App",
+          "elementCount": 8,
+          "sensitiveCount": 4,
+          "blackoutZoneCount": 4,
+          "pageBlackedOut": false,
+          "extractionMs": 0.6,
+          "updatedAtMs": 1798281889787
+        },
+        "pushResult": {
+          "ok": true,
+          "pushedToDaemon": true,
+          "stats": {
+            "tabId": 1998351775,
+            "url": "http://127.0.0.1:43188/",
+            "title": "LibreDive Chrome Extension E2E Test App",
+            "elementCount": 8,
+            "sensitiveCount": 4,
+            "blackoutZoneCount": 4,
+            "pageBlackedOut": false,
+            "extractionMs": 0.6,
+            "updatedAtMs": 1798281889787
+          },
+          "pushedAtMs": 1798281889791
+        },
+        "state": {
+          "daemonState": "connected",
+          "daemonPort": 43194,
+          "daemonUrl": "ws://127.0.0.1:43194/ws/browser",
+          "usingFallback": false,
+          "hasAuthToken": true,
+          "privacyShieldEnabled": true,
+          "privacyConfig": {
+            "categories": {
+              "banking": true,
+              "passwordManagers": true,
+              "authOAuth": true
+            },
+            "customDomains": []
+          },
+          "tabStats": {
+            "blackoutZoneCount": 4,
+            "elementCount": 8,
+            "extractionMs": 0.6,
+            "pageBlackedOut": false,
+            "sensitiveCount": 4,
+            "tabId": 1998351775,
+            "title": "LibreDive Chrome Extension E2E Test App",
+            "updatedAtMs": 1798281889787,
+            "url": "http://127.0.0.1:43188/"
+          }
+        }
+      },
+      "leakedSecrets": [],
+      "sensitiveElements": [
+        {
+          "id": 5,
+          "name": "Account Password",
+          "role": "password",
+          "value": "[REDACTED]",
+          "isSensitive": true
+        },
+        {
+          "id": 6,
+          "name": "Credit Card Number",
+          "role": "password",
+          "value": "[REDACTED]",
+          "isSensitive": true
+        },
+        {
+          "id": 7,
+          "name": "Security Code (CVV)",
+          "role": "password",
+          "value": "[REDACTED]",
+          "isSensitive": true
+        },
+        {
+          "id": 8,
+          "name": "Social Security Number (SSN)",
+          "role": "password",
+          "value": "[REDACTED]",
+          "isSensitive": true
+        }
+      ],
+      "browserExtZonesCount": 4,
+      "curtainInfo": {
+        "hasHost": true,
+        "boxCount": 4,
+        "chips": [
+          "Redacted",
+          "Redacted",
+          "Redacted",
+          "Redacted"
+        ]
+      },
+      "domExecRes": {
+        "type": {
+          "status": 200,
+          "body": {
+            "ok": true,
+            "requestId": "bact-69048386",
+            "result": {
+              "type": "dom_action_result",
+              "requestId": "bact-69048386",
+              "tabId": 1998351775,
+              "ok": true,
+              "actionKind": "type",
+              "latencyMs": 1.2,
+              "cursorPosition": {
+                "x": 304,
+                "y": 248
+              }
+            },
+            "safetyVerdict": "allow",
+            "matchedRule": "allowed"
+          }
+        },
+        "select": {
+          "status": 200,
+          "body": {
+            "ok": true,
+            "requestId": "bact-218d0acc",
+            "result": {
+              "type": "dom_action_result",
+              "requestId": "bact-218d0acc",
+              "tabId": 1998351775,
+              "ok": true,
+              "actionKind": "select_option",
+              "latencyMs": 0.7,
+              "cursorPosition": {
+                "x": 304,
+                "y": 318
+              }
+            },
+            "safetyVerdict": "allow",
+            "matchedRule": "allowed"
+          }
+        },
+        "click": {
+          "status": 200,
+          "body": {
+            "ok": true,
+            "requestId": "bact-97a14055",
+            "result": {
+              "type": "dom_action_result",
+              "requestId": "bact-97a14055",
+              "tabId": 1998351775,
+              "ok": true,
+              "actionKind": "click",
+              "latencyMs": 1.6,
+              "cursorPosition": {
+                "x": 118,
+                "y": 369
+              }
+            },
+            "safetyVerdict": "allow",
+            "matchedRule": "allowed"
+          }
+        },
+        "guideBlock": {
+          "status": 403,
+          "body": {
+            "ok": false,
+            "blockedBySafety": true,
+            "safetyVerdict": "block",
+            "matchedRule": "guide-mode-readonly-lock",
+            "error": "OS mutation action \"click\" is hard-blocked while Guide Mode is active."
+          }
+        }
+      },
+      "domAfter": {
+        "noteVal": "Hello from LibreDive Bridge!",
+        "priorityVal": "high",
+        "clickCount": 1,
+        "lastSubmitted": "Hello from LibreDive Bridge! [high]"
+      },
+      "popupText": "LibreDive\n\nBrowser DOM Bridge\n\nConnected :43194\nACTIVE TAB GROUNDING\nScan Page\n8\nElements\n4\nRedacted\n0.5 ms\nGround Time\n\nGrounded 127.0.0.1 · 4 blackout zone(s)\n\nPush Page Snapshot to LibreDive\n\nReady to push sanitized DOM & blackout rects to LibreDive\n\nPrivacy Auto-Blackout\n42 rules\nAuto-masks pass",
+      "browserExtZonesAfterClean": 0,
+      "bankCurtain": {
+        "hasHost": true,
+        "hasBanner": true,
+        "bannerText": "Privacy Shield Active · Sensitive Page Redacted"
+      },
+      "passiveBankSnap": {
+        "type": "dom_snapshot",
+        "tabId": 1998351776,
+        "url": "https://online.chase.com/accounts",
+        "title": "Chase Online Banking",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "scrollX": 0,
+          "scrollY": 0,
+          "devicePixelRatio": 1
+        },
+        "elements": [],
+        "selectors": {},
+        "blackoutZones": [
+          {
+            "id": "domain-blackout-online.chase.com",
+            "kind": "domain",
+            "label": "Sensitive financial/vault domain automatically blacked out (*.chase.com)",
+            "pattern": "*.chase.com",
+            "enabled": true
+          }
+        ],
+        "pageBlackedOut": true,
+        "pageBlackoutReason": "Sensitive financial/vault domain automatically blacked out (*.chase.com)",
+        "extractionMs": 0,
+        "timestampMs": 1798281891986
+      },
+      "bankActionBlock": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "blockedBySafety": true,
+          "safetyVerdict": "block",
+          "matchedRule": "blackout-zone:browser-page",
+          "error": "Sensitive financial/vault domain automatically blacked out (*.chase.com)"
+        }
+      }
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "zero_console_errors": true,
+    "zero_page_errors": true,
+    "passed": true
+  },
+  "wave8DaemonApis": {
+    "checks": {
+      "unauth_health_minimal": true,
+      "unauth_api_state_401": true,
+      "unauth_displays_401": true,
+      "unauth_browser_action_401": true,
+      "unauth_ws_browser_401": true,
+      "displays_200_valid": true,
+      "profiles_builtin_listed": true,
+      "profiles_upsert_201": true,
+      "routine_compile_200": true,
+      "compiled_routine_saved_201": true,
+      "compiled_routine_executed_200": true,
+      "session_export_200_valid_bundle": true,
+      "session_export_zero_pii_leaks": true,
+      "session_replay_200": true
+    },
+    "details": {
+      "displays": {
+        "platform": "sandbox",
+        "displays": [
+          {
+            "id": "sim-primary",
+            "name": "Simulated Primary Display",
+            "primary": true,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "workArea": {
+              "x": 0,
+              "y": 28,
+              "width": 1280,
+              "height": 772
+            },
+            "physicalBounds": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 800
+            },
+            "dpiScale": 1,
+            "refreshRateHz": 60,
+            "rotation": 0,
+            "connected": true
+          }
+        ]
+      },
+      "profilesCount": 9,
+      "compiledRoutine": {
+        "ok": true,
+        "routine": {
+          "id": "qa-compiled-export-flow",
+          "name": "QA Compiled Export Flow",
+          "description": "Wait 50ms, click Export, type {{filename}}",
+          "voiceTrigger": "run qa compiled export flow",
+          "mode": "act",
+          "builtIn": false,
+          "tags": [
+            "compiled",
+            "parameterized"
+          ],
+          "defaultParams": {
+            "filename": "qa-output.png"
+          },
+          "actions": [
+            {
+              "kind": "wait",
+              "seconds": 0.05,
+              "intent": "Wait 50ms"
+            },
+            {
+              "kind": "click",
+              "button": "left",
+              "clicks": 1,
+              "targetDescription": "Export",
+              "intent": "click Export"
+            },
+            {
+              "kind": "type",
+              "text": "{{filename}}",
+              "pressEnter": false,
+              "intent": "type {{filename}}"
+            }
+          ],
+          "speak": "Running QA Compiled Export Flow.",
+          "createdAtMs": 1798281893404,
+          "updatedAtMs": 1798281893404
+        },
+        "extractedVariables": [
+          "filename"
+        ],
+        "safetyPreview": {
+          "overallVerdict": "safe",
+          "safeCount": 3,
+          "confirmCount": 0,
+          "blockedCount": 0,
+          "stepChecks": [
+            {
+              "stepIndex": 0,
+              "action": {
+                "kind": "wait",
+                "seconds": 0.05,
+                "intent": "Wait 50ms"
+              },
+              "verdict": "allow",
+              "riskLevel": "low",
+              "matchedRule": "readonly-action",
+              "title": "Read-only action",
+              "description": "Non-mutating action allowed."
+            },
+            {
+              "stepIndex": 1,
+              "action": {
+                "kind": "click",
+                "button": "left",
+                "clicks": 1,
+                "targetDescription": "Export",
+                "intent": "click Export"
+              },
+              "verdict": "allow",
+              "riskLevel": "low",
+              "matchedRule": "allowed",
+              "title": "Action allowed",
+              "description": "Passed deterministic safety policy."
+            },
+            {
+              "stepIndex": 2,
+              "action": {
+                "kind": "type",
+                "text": "{{filename}}",
+                "pressEnter": false,
+                "intent": "type {{filename}}"
+              },
+              "verdict": "allow",
+              "riskLevel": "low",
+              "matchedRule": "allowed",
+              "title": "Action allowed",
+              "description": "Passed deterministic safety policy."
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "compiledRoutineRun": {
+        "ok": true,
+        "routineId": "qa-compiled-export",
+        "routineName": "QA Compiled Export Flow",
+        "mode": "act",
+        "actionsExecuted": 3,
+        "actionsBlocked": 0,
+        "aborted": false,
+        "summary": "Waited 0.05s; Clicked [2] \"Export PNG\"; Typed \"shot-final.png\""
+      },
+      "sessionExport": {
+        "contentDisposition": "attachment; filename=\"sess-908d67b1-5.libredive-session.json\"",
+        "sessionId": "sess-908d67b1-5",
+        "eventCount": 23,
+        "piiLeaks": [],
+        "redactionCount": null
+      },
+      "sessionReplay": {
+        "ok": true,
+        "sessionId": "sess-908d67b1-5",
+        "mode": "dry-run",
+        "replayedSteps": 6,
+        "skippedRedactedSteps": 1,
+        "blockedSteps": 0,
+        "summary": "Previewed type; Previewed click; Previewed click; Waited 0.05s; Previewed click; Previewed type"
+      },
+      "daemonBrowserActionEndpointProbe": {
+        "status": 403,
+        "exists": true
+      }
+    },
+    "passed": true
+  },
+  "daemonExit": {
+    "clean": true,
+    "exitCode": 0,
+    "signal": null,
+    "forced": false
+  },
+  "zeroZombieProcesses": true,
+  "leftoverProcesses": [],
+  "passed": true
+}

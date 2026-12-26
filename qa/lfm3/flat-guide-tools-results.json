@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-12-26T10:06:33.399Z",
+  "allPassed": true,
+  "display": ":103",
+  "daemonPort": 43196,
+  "modelsBootMs": 8205,
+  "memory": {
+    "omni": {
+      "pid": 478601,
+      "rssMiB": 2628.3,
+      "peakRssMiB": 2628.3
+    },
+    "vl": {
+      "pid": 478833,
+      "rssMiB": 2185.7,
+      "peakRssMiB": 2233.3
+    },
+    "combinedPeakRssMiB": 4861.6
+  },
+  "security": {
+    "cmdlineClean": true,
+    "tokenMode": "0600",
+    "logsClean": true,
+    "unauthTemplatesStatus": 401
+  },
+  "autoApply": {
+    "passed": true,
+    "durationMs": 68,
+    "appliedPresetId": "free-local-lfm3-omni",
+    "isDualLocalCascade": true,
+    "grounderProviderId": "llama-cpp-vl",
+    "grounderModel": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+  },
+  "flatGuideMode": {
+    "passed": true,
+    "latencyMs": 35612,
+    "wsEventTypes": [
+      "state_snapshot",
+      "transcript_delta",
+      "hud_state_changed",
+      "task_title_updated",
+      "annotation_upsert",
+      "action_executed",
+      "callout_stream_start",
+      "callout_stream_delta",
+      "callout_stream_end"
+    ],
+    "wsErrors": [],
+    "upsertedAnnotationCount": 7,
+    "hasHighlight": true,
+    "hasCallout": true,
+    "highlightShape": "spotlight",
+    "highlightBounds": {
+      "x": 852,
+      "y": 152,
+      "width": 110,
+      "height": 30
+    },
+    "highlightDistPx": 336.9,
+    "upsertedAnnotations": [
+      {
+        "kind": "highlight",
+        "id": "hl-2b6953f8",
+        "bounds": {
+          "x": 852,
+          "y": 152,
+          "width": 110,
+          "height": 30
+        },
+        "label": "Export button in top right of Timeline Studio",
+        "shape": "spotlight",
+        "pulse": true,
+        "completed": false,
+        "dismissible": true
+      },
+      {
+        "kind": "highlight",
+        "id": "hl-afa2bc1b",
+        "bounds": {
+          "x": 400,
+          "y": 300,
+          "width": 120,
+          "height": 48
+        },
+        "label": "Export button in top right of Timeline Studio",
+        "pulse": true,
+        "completed": false,
+        "dismissible": true
+      },
+      {
+        "kind": "callout",
+        "id": "callout-9eebe81e",
+        "text": "Click Export to render your video timeline.",
+        "isStreaming": false,
+        "x": 852,
+        "y": 152,
+        "showSeedDot": true,
+        "showTrailingDot": true,
+        "dismissible": true,
+        "completed": false
+      }
+    ],
+    "executedActions": [
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_highlight",
+          "bounds": {
+            "x": 852,
+            "y": 152,
+            "width": 110,
+            "height": 30
+          },
+          "label": "Export button in top right of Timeline Studio",
+          "shape": "spotlight",
+          "intent": "Highlight Export button in top right of Timeline Studio"
+        },
+        "ok": true,
+        "latencyMs": 1
+      },
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_highlight",
+          "label": "Export button in top right of Timeline Studio"
+        },
+        "ok": true,
+        "latencyMs": 1
+      },
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_callout",
+          "text": "Click Export to render your video timeline.",
+          "x": 852,
+          "y": 152
+        },
+        "ok": true,
+        "latencyMs": 89
+      },
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_highlight",
+          "bounds": {
+            "x": 1020,
+            "y": 260,
+            "width": 220,
+            "height": 120
+          },
+          "label": "Warmth & Exposure Sliders",
+          "stepNumber": 1,
+          "color": "#FF9F0A",
+          "shape": "circle",
+          "intent": "Circle exposure and warmth sliders"
+        },
+        "ok": true,
+        "latencyMs": 0
+      },
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_highlight",
+          "bounds": {
+            "x": 1030,
+            "y": 210,
+            "width": 190,
+            "height": 28
+          },
+          "label": "White Balance Readout",
+          "stepNumber": 2,
+          "color": "#33C557",
+          "shape": "underline",
+          "intent": "Underline white balance indicator"
+        },
+        "ok": true,
+        "latencyMs": 0
+      },
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "guide_callout",
+          "text": "Nudge Exposure +0.3 EV first, then warm highlights +8 for balanced contrast.",
+          "x": 720,
+          "y": 260,
+          "bgColor": "#FF9F0A",
+          "textColor": "#111827",
+          "arrowTo": {
+            "x": 1020,
+            "y": 310
+          },
+          "stepNumber": 1
+        },
+        "ok": true,
+        "latencyMs": 149
+      }
+    ]
+  },
+  "starterRoutines": {
+    "passed": true,
+    "templatesCount": 6,
+    "templateIds": [
+      "morning-inbox-triage",
+      "photo-color-balance",
+      "budget-outlier-audit",
+      "screenshot-to-markdown",
+      "safe-tab-declutter",
+      "local-lfm3-health"
+    ],
+    "listMs": 3,
+    "installedTemplateId": "photo-color-balance",
+    "installedRoutineId": "photo-color-balance",
+    "firstInstallStatus": 201,
+    "firstInstallMs": 4,
+    "secondInstallStatus": 200,
+    "secondAlreadyInstalled": true,
+    "runStatus": 200,
+    "runMs": 313,
+    "runResult": {
+      "ok": true,
+      "routineId": "photo-color-balance",
+      "routineName": "Photo Exposure & Color Balance Guide",
+      "mode": "guide",
+      "actionsExecuted": 3,
+      "actionsBlocked": 0,
+      "aborted": false,
+      "summary": "Highlighted \"Warmth & Exposure Sliders\"; Highlighted \"White Balance Readout\"; Callout \"Nudge Exposure +0.3 EV first, th\""
+    },
+    "annotationsAddedByRoutine": 4
+  }
+}

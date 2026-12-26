@@ -1,0 +1,86 @@
+# ==============================================================================
+# LibreDive — Docker Compose Stack (Sandboxed Desktop + Optional LFM3-Omni Sidecar)
+# ==============================================================================
+# Default (sandboxed desktop + daemon + web-sandbox + noVNC):
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# With 100% offline local Liquid AI LFM3-Omni-2B sidecar (`llama-server b13368`):
+#   docker compose -f docker/docker-compose.yml --profile lfm3 up --build
+# ==============================================================================
+
+services:
+  libredive-desktop:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: libredive-desktop
+    shm_size: "1gb"
+    ports:
+      - "43120:43120"   # LibreDive wired HTTP/WS daemon
+      - "4173:4173"     # @libredive/web-sandbox UI
+      - "6080:6080"     # noVNC isolated X11 desktop viewer
+      - "5900:5900"     # Raw VNC (optional)
+    environment:
+      DISPLAY: ":100"
+      SCREEN_GEOMETRY: "1280x800x24"
+      LIBREDIVE_HOST: "0.0.0.0"
+      LIBREDIVE_PORT: "43120"
+      LIBREDIVE_DRIVER: "linux"
+      LIBREDIVE_PRESET: "${LIBREDIVE_PRESET:-free-local-lfm3-omni}"
+      LIBREDIVE_MEMORY_FILE: "/data/memory.json"
+      # Optional VNC password (leave empty for localhost-only dev)
+      VNC_PASSWORD: "${VNC_PASSWORD:-}"
+      # Optional cloud/BYOK API keys (held strictly in daemon memory, never exposed)
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      XAI_API_KEY: "${XAI_API_KEY:-}"
+      MISTRAL_API_KEY: "${MISTRAL_API_KEY:-}"
+      NVIDIA_API_KEY: "${NVIDIA_API_KEY:-}"
+      HF_TOKEN: "${HF_TOKEN:-}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      LIQUID_API_KEY: "${LIQUID_API_KEY:-}"
+    volumes:
+      - libredive_data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Optional 100% local Liquid AI LFM3-Omni-2B sidecar (`--profile lfm3`)
+  # Downloads & caches llama.cpp b13368 + LFM3-Omni-2B-Q4_K_M (~1.33 GiB) once
+  # in the `lfm3_cache` volume, then boots in ~4s on subsequent runs.
+  lfm3-omni:
+    image: ubuntu:24.04
+    container_name: libredive-lfm3-omni
+    profiles: ["lfm3"]
+    ports:
+      - "9931:9931"     # llama.cpp OpenAI HTTP + /v1/realtime WS + /tts
+    environment:
+      LIBREDIVE_LFM3_CACHE: "/cache/libredive-lfm3"
+      QUANT: "${LFM3_QUANT:-Q4_K_M}"
+      HOST: "0.0.0.0"
+      PORT: "9931"
+      CTX_SIZE: "${LFM3_CTX_SIZE:-8192}"
+      LLAMA_CPP_TAG: "${LLAMA_CPP_TAG:-b13368}"
+    volumes:
+      - ../scripts/setup-lfm3.sh:/usr/local/bin/setup-lfm3.sh:ro
+      - lfm3_cache:/cache/libredive-lfm3
+    command:
+      - /bin/bash
+      - -lc
+      - |
+        apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq tar && rm -rf /var/lib/apt/lists/*
+        exec /usr/local/bin/setup-lfm3.sh --foreground
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9931/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  libredive_data:
+  lfm3_cache:

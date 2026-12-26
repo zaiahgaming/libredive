@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-12-26T10:44:56.478Z",
+  "daemonUrl": "http://127.0.0.1:43194",
+  "sandboxUrl": "http://127.0.0.1:43192",
+  "playwright": {
+    "checks": {
+      "guide_spotlight_mask_rendered": true,
+      "guide_spotlight_circle_rendered": true,
+      "guide_spotlight_underline_rendered": true,
+      "guide_spotlight_callout_and_arrow_rendered": true,
+      "sandbox_connected_to_live_daemon": true,
+      "settings_autodiscover_http_200": true,
+      "settings_discovery_summary_card_populated": true,
+      "settings_apply_recommended_http_200": true,
+      "zero_canary_leaks_in_dom_or_http": true
+    },
+    "details": {
+      "guideSpotlight": {
+        "hasSpotlightMask": true,
+        "hasSpotlightWrap": true,
+        "hasCircle": true,
+        "hasUnderline": true,
+        "callouts": 2,
+        "arrows": 1
+      },
+      "autoDiscover": {
+        "summaryText": "Recommended: 100% Free Local LFM3-Omni-2B\n$0/mo · Free\n0 local runtimes online · 4 cloud env vars detected (zero secrets displayed)\nApply Recommended",
+        "discoverStatuses": [
+          200
+        ],
+        "autoApplyStatuses": [
+          200
+        ]
+      }
+    },
+    "leaks": [],
+    "console_errors": [],
+    "page_errors": [],
+    "zero_console_errors": true,
+    "zero_page_errors": true,
+    "passed": true
+  },
+  "cliAndDaemon": {
+    "checks": {
+      "daemon_cmdline_zero_token": true,
+      "unauth_health_minimal": true,
+      "unauth_api_state_401": true,
+      "unauth_api_status_401": true,
+      "unauth_api_discover_401": true,
+      "unauth_api_auto_apply_401": true,
+      "auth_api_status_200": true,
+      "cli_providers_discover_json": true,
+      "cli_providers_test_all_local_10": true,
+      "cli_init_auto_0600": true,
+      "cli_arena_10_of_10": true,
+      "zero_secret_leaks_cli_and_http": true
+    },
+    "details": {
+      "cliDiscover": {
+        "code": 0,
+        "durationMs": 121,
+        "cloudDetectedCount": 4,
+        "recommendedPreset": "free-cloud-turbo"
+      },
+      "cliTestAllLocal": {
+        "code": 0,
+        "durationMs": 138,
+        "probedCount": 10,
+        "probedIds": [
+          "llama-cpp-local",
+          "llama-cpp-vl",
+          "ollama-local",
+          "lm-studio-local",
+          "mlx-local",
+          "vllm-local",
+          "sglang-local",
+          "localai-local",
+          "jan-local",
+          "webgpu-browser"
+        ]
+      },
+      "cliInitAuto": {
+        "code": 0,
+        "durationMs": 130,
+        "configExists": true,
+        "configModeOctal": "0600"
+      },
+      "cliArena": {
+        "code": 0,
+        "durationMs": 3170,
+        "passedTasks": 10,
+        "totalTasks": 10
+      }
+    },
+    "leaks": [],
+    "passed": true
+  },
+  "chromeMv3Verify": {
+    "checks": {
+      "verify_chromium_exit_0": true,
+      "one_click_push_snapshot_verified": true,
+      "dynamic_custom_blackout_domain_verified": true,
+      "all_mv3_verifications_passed": true
+    },
+    "durationMs": 4638,
+    "stdoutTail": [
+      "[PASS] MV3 Service Worker active: extension_id=gllcplpnjienamolofdnppmhjodmiigf",
+      "[PASS] Shadow DOM Privacy Blackout Curtain active over 4 sensitive fields",
+      "[PASS] DOM extraction: 8 elements, 4 blackout zones, 0.4 ms (<8ms), zero leaked secrets",
+      "[PASS] Guide Mode highlight ring & step pill rendered in Shadow DOM",
+      "[PASS] Deterministic DOM actions + P1-BRIDGE-2 password-action block verified in Chromium",
+      "[PASS] One-Click Push Page Snapshot verified: {'elements': '8', 'redacted': '4', 'feedback': 'Captured locally — daemon offline (8 elements · 4 redacted · 0.8 ms)'}",
+      "[PASS] Dynamic custom blackout domain add/remove verified live in Chromium",
+      "[PASS] Skydive Liquid Glass popup verified cleanly: {'title': 'LibreDive', 'statusText': 'Connecting :43120…', 'openBtn': 'Open Skydive', 'pushBtn': 'Push Page Snapshot to LibreDive', 'privacyChecked': True, 'catBanking': 'true', 'catPasswords': 'true', 'catAuth': 'true', 'hasCustomDomainInput': True, 'hasAuthTokenInput': True, 'authBadge': 'Not set'}",
+      "",
+      "ALL CHROMIUM MV3 EXTENSION VERIFICATIONS PASSED!"
+    ],
+    "stderrTail": [
+      ""
+    ],
+    "passed": true
+  },
+  "daemonLogLeaks": [],
+  "daemonLogs": [
+    "[libredive-core] Wired daemon listening on http://127.0.0.1:43194 (WS: ws://127.0.0.1:43194/ws, authRequired: true, tokenFile: /tmp/libredive-w1518-e2e-ZxswAV/.libredive/daemon-token, driver: sandbox, preset: free-local-lfm3-omni, providers: 29, toolServers: 2, demoMcp: true, demoFallback: true)",
+    "[libredive-core] Received SIGTERM, shutting down..."
+  ],
+  "daemonExit": {
+    "clean": true,
+    "exitCode": 0,
+    "signal": null,
+    "forced": false
+  },
+  "zeroZombieProcesses": true,
+  "leftoverProcesses": [],
+  "tempDirRemoved": true,
+  "passed": true
+}

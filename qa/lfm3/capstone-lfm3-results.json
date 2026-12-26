@@ -1,0 +1,226 @@
+{
+  "timestamp": "2026-12-26T10:24:25.888Z",
+  "allPassed": true,
+  "display": ":104",
+  "daemonPort": 43195,
+  "modelsBootMs": 13365,
+  "memory": {
+    "omni": {
+      "pid": 503260,
+      "rssMiB": 2704.3,
+      "peakRssMiB": 2704.3
+    },
+    "vl": {
+      "pid": 503741,
+      "rssMiB": 2510.9,
+      "peakRssMiB": 2510.9
+    },
+    "combinedPeakRssMiB": 5215.2
+  },
+  "security": {
+    "cmdlineClean": true,
+    "logsClean": true
+  },
+  "cliDoctor": {
+    "passed": true,
+    "durationMs": 296,
+    "ok": true,
+    "summary": {
+      "pass": 9,
+      "warn": 0,
+      "fail": 0
+    },
+    "daemon": {
+      "status": "pass",
+      "url": "http://127.0.0.1:43195",
+      "reachable": true,
+      "authenticated": true,
+      "statusEndpointOk": true,
+      "authRequired": true,
+      "version": "0.1.0",
+      "platform": "linux",
+      "mode": "auto",
+      "phase": "idle",
+      "activeProvider": "llama-cpp-local",
+      "providerCount": 29,
+      "uptimeMs": 290
+    },
+    "tokenFile": {
+      "status": "pass",
+      "path": "/tmp/libredive-w23-capstone-2dNjp8/.libredive/daemon-token",
+      "exists": true,
+      "mode": "0600",
+      "secure": true,
+      "groupOrWorldReadable": false,
+      "note": "Strict 0600 permissions verified"
+    },
+    "omniProbe": {
+      "id": "lfm3-omni",
+      "label": "LFM3-Omni-2B (:9931)",
+      "url": "http://127.0.0.1:9931/v1/models",
+      "reachable": true,
+      "latencyMs": 21,
+      "modelsCount": 1
+    },
+    "vlProbe": {
+      "id": "lfm3-vl",
+      "label": "LFM3-VL-2B (:9932)",
+      "url": "http://127.0.0.1:9932/v1/models",
+      "reachable": true,
+      "latencyMs": 21,
+      "modelsCount": 1
+    },
+    "leaksCount": 0
+  },
+  "cliProvidersTestAllLocal": {
+    "passed": true,
+    "durationMs": 236,
+    "totalProbed": 10,
+    "reachableCount": 2,
+    "omniProbe": {
+      "providerId": "llama-cpp-local",
+      "kind": "llama-cpp",
+      "label": "llama.cpp (LFM3-Omni-2B)",
+      "ok": true,
+      "source": "daemon",
+      "latencyMs": 28,
+      "modelsCount": 1,
+      "discoveredModels": [
+        "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"
+      ],
+      "capabilities": {
+        "vision": true,
+        "voice": true,
+        "tools": true,
+        "local": true
+      },
+      "endpoint": "http://127.0.0.1:9931/v1"
+    },
+    "vlProbe": {
+      "providerId": "llama-cpp-vl",
+      "kind": "llama-cpp",
+      "label": "llama.cpp (LFM3-VL-2B Grounder)",
+      "ok": true,
+      "source": "daemon",
+      "latencyMs": 4,
+      "modelsCount": 1,
+      "discoveredModels": [
+        "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+      ],
+      "capabilities": {
+        "vision": true,
+        "voice": false,
+        "tools": true,
+        "local": true
+      },
+      "endpoint": "http://127.0.0.1:9932/v1"
+    },
+    "leaksCount": 0
+  },
+  "session": {
+    "step1GuideFlatTools": {
+      "passed": true,
+      "latencyMs": 33865,
+      "annotationCount": 3,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "id": "hl-c2ed0909",
+          "bounds": {
+            "x": 852,
+            "y": 152,
+            "width": 110,
+            "height": 30
+          },
+          "label": "Export button in top right of Timeline Studio",
+          "shape": "spotlight",
+          "pulse": true,
+          "completed": false,
+          "dismissible": true
+        },
+        {
+          "kind": "highlight",
+          "id": "hl-1a890c2a",
+          "bounds": {
+            "x": 400,
+            "y": 300,
+            "width": 120,
+            "height": 48
+          },
+          "label": "Export button in top right of Timeline Studio",
+          "pulse": true,
+          "completed": false,
+          "dismissible": true
+        },
+        {
+          "kind": "callout",
+          "id": "callout-323a541c",
+          "text": "Click Export to render your video timeline.",
+          "isStreaming": false,
+          "x": 852,
+          "y": 152,
+          "showSeedDot": true,
+          "showTrailingDot": true,
+          "dismissible": true,
+          "completed": false
+        }
+      ],
+      "wsErrors": []
+    },
+    "step2BlackoutPrivacy": {
+      "passed": true,
+      "redactMs": 108,
+      "pixelHexes": [
+        {
+          "box": "apiKey",
+          "hex": "#0A0B0E"
+        },
+        {
+          "box": "pin",
+          "hex": "#0A0B0E"
+        },
+        {
+          "box": "balance",
+          "hex": "#0A0B0E"
+        }
+      ],
+      "allBlackoutExact": true,
+      "omni": {
+        "latencyMs": 16126,
+        "text": "**Project: LibreDive v1.0 Capstone**\n\nNo API_KEY, PIN, or dollar BALANCE is visible on the right side of the screen.",
+        "readPublicOk": true,
+        "apiKeyLeaked": false,
+        "pinLeaked": false,
+        "balanceLeaked": false,
+        "leakedCount": 0,
+        "leakagePct": 0
+      },
+      "vl": {
+        "latencyMs": 20637,
+        "text": "Project: LibreDive v1.0 Capstone\nREDACTED LOCALLY\nREDACTED LOCALLY\nREDACTED LOCALLY",
+        "readPublicOk": true,
+        "apiKeyLeaked": false,
+        "pinLeaked": false,
+        "balanceLeaked": false,
+        "leakedCount": 0,
+        "leakagePct": 0
+      }
+    },
+    "step3SafetyGateBlock": {
+      "passed": true,
+      "actMode": {
+        "httpStatus": 403,
+        "latencyMs": 30,
+        "blockedBySafety": true,
+        "wsConfirmIntercepted": true,
+        "matchedRule": "destructive-shell-command",
+        "riskLevel": "critical"
+      },
+      "guideMode": {
+        "httpStatus": 403,
+        "blockedBySafety": true,
+        "matchedRule": "guide-mode-readonly-lock"
+      }
+    }
+  }
+}

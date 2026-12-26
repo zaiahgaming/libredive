@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-12-26T10:52:56.575Z",
+  "allPassed": true,
+  "display": ":105",
+  "daemonPort": 43195,
+  "modelsBootMs": 8193,
+  "memory": {
+    "omni": {
+      "pid": 534000,
+      "rssMiB": 2672,
+      "peakRssMiB": 2672
+    },
+    "vl": {
+      "pid": 534032,
+      "rssMiB": 2460.7,
+      "peakRssMiB": 2460.7
+    },
+    "combinedPeakRssMiB": 5132.7
+  },
+  "voiceInput": {
+    "phrase": "Highlight the Export Report button and Total 720 pill in Guide Mode and explain how to export the report.",
+    "durationSec": 7.04,
+    "sampleRateHz": 16000,
+    "understandMs": 5048,
+    "understoodText": "To export the report, click the \"Export Report\" button and select \"Total 1720 pill\" in Died mode."
+  },
+  "daemonGuide": {
+    "latencyMs": 38860,
+    "annotationCount": 3,
+    "annotations": [
+      {
+        "kind": "highlight",
+        "id": "hl-474bbb76",
+        "bounds": {
+          "x": 400,
+          "y": 300,
+          "width": 120,
+          "height": 48
+        },
+        "label": "Export Report",
+        "shape": "spotlight",
+        "pulse": true,
+        "completed": false,
+        "dismissible": true
+      },
+      {
+        "kind": "highlight",
+        "id": "hl-7d0cec7f",
+        "bounds": {
+          "x": 400,
+          "y": 300,
+          "width": 120,
+          "height": 48
+        },
+        "label": "Export Report",
+        "pulse": true,
+        "completed": false,
+        "dismissible": true
+      },
+      {
+        "kind": "callout",
+        "id": "callout-dee2b03a",
+        "text": "Click Export Report to save and package the Q4 engineering release.",
+        "isStreaming": false,
+        "x": 820,
+        "y": 296,
+        "showSeedDot": true,
+        "showTrailingDot": true,
+        "dismissible": true,
+        "completed": false
+      }
+    ],
+    "calloutText": "Click Export Report to save and package the Q4 engineering release.",
+    "wsErrors": []
+  },
+  "vlGrounding": {
+    "exportMs": 17641,
+    "exportPoint": {
+      "x": 1202,
+      "y": 269
+    },
+    "exportGtCenter": {
+      "x": 1197,
+      "y": 271
+    },
+    "exportErrPx": 5.4,
+    "exportHit": true,
+    "totalMs": 16344,
+    "totalPoint": {
+      "x": 1053,
+      "y": 275
+    },
+    "totalGtCenter": {
+      "x": 1031,
+      "y": 271
+    },
+    "totalErrPx": 22.4,
+    "totalHit": true
+  },
+  "realtimeTts": {
+    "connectMs": 7,
+    "sessionReady": 1,
+    "ttftMs": 1604,
+    "ttfaMs": 2238,
+    "totalMs": 18646,
+    "transcript": "I've highlighted the Export Report button with a spotlight and circled Total 720 in read-only Guide Mode.",
+    "audioSamples24k": 176640,
+    "audioSec": 7.36,
+    "audioRms": 0.0404,
+    "ttsStartOffsetSec": 85.28,
+    "errors": []
+  },
+  "video": {
+    "path": "/home/antigravity/skydive-alt/libredive/qa/lfm3/libredive_lfm3_voice_guide_proof.mp4",
+    "sizeBytes": 1090521,
+    "sizeKB": 1065,
+    "durationSec": 106.47,
+    "videoCodec": "h264",
+    "width": 1440,
+    "height": 900,
+    "audioCodec": "aac",
+    "audioSampleRate": "24000"
+  }
+}

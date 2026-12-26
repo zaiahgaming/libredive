@@ -1,0 +1,42 @@
+{
+  "name": "libredive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, open-source, multi-provider real-time voice & vision computer-use agent with pixel-exact Skydive Liquid Glass UI and Liquid AI LFM3-Omni-2B support.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:workspaces": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "build:extension": "npm run build --workspace=@libredive/chrome-extension",
+    "build:cli": "npm run build --workspace=@libredive/cli",
+    "cli": "node packages/cli/dist/bin.js",
+    "arena": "tsx scripts/run-arena.mjs",
+    "check": "node scripts/libredive.mjs check",
+    "doctor": "node scripts/libredive.mjs doctor",
+    "dev": "node scripts/libredive.mjs dev",
+    "dev:daemon": "npm run dev --workspace=@libredive/core",
+    "start:daemon": "node packages/core/dist/cli.js",
+    "dev:sandbox": "npm run dev --workspace=@libredive/web-sandbox",
+    "dev:desktop": "npm run dev --workspace=@libredive/desktop",
+    "clean": "rm -rf packages/*/dist apps/*/dist coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

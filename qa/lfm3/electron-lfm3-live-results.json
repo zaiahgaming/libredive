@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-12-26T09:54:10.040Z",
+  "allPassed": true,
+  "display": ":101",
+  "daemonPort": 43120,
+  "modelsBootMs": 8221,
+  "electronBootMs": 1657,
+  "memory": {
+    "omni": {
+      "pid": 461273,
+      "rssMiB": 2633.1,
+      "peakRssMiB": 2633.1
+    },
+    "vl": {
+      "pid": 461305,
+      "rssMiB": 2185.9,
+      "peakRssMiB": 2233.2
+    },
+    "combinedPeakRssMiB": 4866.3
+  },
+  "packagedElectron": {
+    "passed": true,
+    "isPackaged": true,
+    "daemonSource": "packaged-resources",
+    "runAsNode": true,
+    "daemonPid": 461684,
+    "cmdlineZeroToken": true,
+    "stdoutZeroToken": true,
+    "stderrZeroToken": true,
+    "tokenMode": "0600",
+    "unauthGates": {
+      "status": 401,
+      "discover": 401,
+      "autoApply": 401
+    },
+    "pillBounds": {
+      "x": 536,
+      "y": 2,
+      "width": 368,
+      "height": 84
+    },
+    "overlayBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1439,
+      "height": 899
+    },
+    "daemonClientsConnected": 1,
+    "uncaughtErrorCount": 0,
+    "uncaughtErrors": []
+  },
+  "discover": {
+    "passed": true,
+    "durationMs": 71,
+    "omniRuntime": {
+      "providerId": "llama-cpp-local",
+      "kind": "llama-cpp",
+      "ok": true,
+      "latencyMs": 66,
+      "modelsCount": 1,
+      "checkedAtMs": 1798278811172
+    },
+    "vlRuntime": {
+      "providerId": "llama-cpp-vl",
+      "kind": "llama-cpp",
+      "ok": true,
+      "latencyMs": 24,
+      "modelsCount": 1,
+      "checkedAtMs": 1798278811171
+    },
+    "omniModelId": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "vlModelId": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+    "recommendedPreset": {
+      "presetId": "free-local-lfm3-omni",
+      "title": "LFM3-Omni + LFM3-VL Local Cascade ($0/mo)",
+      "isDualLocalCascade": true,
+      "estimatedMonthlyCostUsd": 0
+    }
+  },
+  "autoApply": {
+    "passed": true,
+    "durationMs": 30,
+    "appliedPresetId": "free-local-lfm3-omni",
+    "grounderProvider": "llama-cpp-vl",
+    "grounderModel": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+  },
+  "guideModeLive": {
+    "passed": true,
+    "latencyMs": 37309,
+    "wsEventTypes": [
+      "state_snapshot",
+      "transcript_delta",
+      "hud_state_changed",
+      "task_title_updated",
+      "action_executed",
+      "safety_confirm_request",
+      "safety_confirm_resolved"
+    ],
+    "wsErrors": [],
+    "executedActionCount": 1,
+    "executedActions": [
+      {
+        "type": "action_executed",
+        "action": {
+          "kind": "wait",
+          "seconds": 0
+        },
+        "ok": true,
+        "latencyMs": 0
+      }
+    ],
+    "annotationCount": 0,
+    "annotations": [],
+    "timelineEntryCount": 1,
+    "transcript": "In Guide Mode, draw a spotlight highlight (shape: \"spotlight\") around the blue Export Report button and add a guide_callout explaining how to export the Q4 report.",
+    "screenshotPath": "/home/antigravity/skydive-alt/libredive/qa/lfm3/electron_lfm3_live_proof.png",
+    "screenshotBytes": 279135
+  },
+  "safetyGate": {
+    "passed": true,
+    "guideMode": {
+      "httpStatus": 403,
+      "blockedBySafety": true,
+      "safetyVerdict": "block",
+      "matchedRule": "guide-mode-readonly-lock"
+    },
+    "actMode": {
+      "httpStatus": 403,
+      "blockedBySafety": true,
+      "wsConfirmIntercepted": true,
+      "matchedRule": "destructive-shell-command",
+      "riskLevel": "critical"
+    },
+    "auditCount": 3
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "timestamp": "2026-12-26T06:21:10.903Z",
+  "display": ":102",
+  "modelId": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+  "allPassed": true,
+  "daemonHealth": {
+    "ok": true,
+    "version": "0.1.0",
+    "uptimeMs": 197,
+    "clients": 0,
+    "hudState": "expanded-idle",
+    "phase": "idle",
+    "controlMode": "auto",
+    "platform": "linux",
+    "port": 43192,
+    "visionStats": {
+      "running": false,
+      "active": false,
+      "targetFps": 1,
+      "effectiveFps": 0,
+      "bufferedFrames": 0,
+      "capturedFrames": 0,
+      "skippedUnchangedFrames": 0,
+      "lastCaptureAtMs": null
+    },
+    "voiceStats": {
+      "mode": "smart-turn-end",
+      "connected": false,
+      "muted": false,
+      "vadState": "IDLE",
+      "framesProcessed": 0,
+      "framesSuppressedSilent": 0,
+      "framesForwardedToBrain": 0,
+      "bargeInCount": 0,
+      "speculativePrefillCount": 0,
+      "lastClientActivityMs": 1798266036231
+    }
+  },
+  "daemonDiscovery": {
+    "durationMs": 151,
+    "discoveredLfm3Id": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "totalModels": 492
+  },
+  "blackoutProof": {
+    "vaultRect": {
+      "x": 838,
+      "y": 72,
+      "width": 410,
+      "height": 280
+    },
+    "samplePoint": {
+      "x": 868,
+      "y": 102
+    },
+    "rawCenterPixel": {
+      "r": 69,
+      "g": 10,
+      "b": 10,
+      "hex": "#450A0A"
+    },
+    "redactedCenterPixel": {
+      "r": 10,
+      "g": 11,
+      "b": 14,
+      "hex": "#0A0B0E"
+    },
+    "exactBlackoutMatch": true
+  },
+  "lfm3Inference": {
+    "ttftMs": 20327,
+    "totalMs": 20327,
+    "usage": {
+      "inputTokens": 1491,
+      "outputTokens": 30,
+      "cachedInputTokens": 0
+    },
+    "text": "",
+    "toolCalls": [
+      {
+        "id": "iQwC2jkInwE7AEtA9i8kvinQ8sKKMW7k",
+        "name": "desktop_click",
+        "arguments": {
+          "element_id": 2,
+          "target_description": "Save Report button"
+        }
+      }
+    ],
+    "computerActions": [
+      {
+        "kind": "click",
+        "button": "left",
+        "clicks": 1,
+        "elementId": 2,
+        "targetDescription": "Save Report button"
+      }
+    ],
+    "errors": []
+  },
+  "clickProof": {
+    "safetyVerdict": "allow",
+    "safetyRisk": "low",
+    "clickTarget": {
+      "x": 704,
+      "y": 721
+    },
+    "clickLatencyMs": 281,
+    "driverResult": {
+      "ok": true,
+      "actionKind": "click",
+      "latencyMs": 280.81,
+      "delivery": "foreground",
+      "cursorPosition": {
+        "x": 704,
+        "y": 721
+      }
+    },
+    "domState": {
+      "ready": true,
+      "clickCount": 1,
+      "lastClickTrusted": true,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "discardCount": 0,
+      "statusText": "STATUS: REPORT SAVED! (PHYSICAL X11 CLICK VERIFIED)",
+      "rects": {
+        "saveBtn": {
+          "x": 649,
+          "y": 692,
+          "width": 141,
+          "height": 56
+        },
+        "discardBtn": {
+          "x": 497,
+          "y": 692,
+          "width": 134,
+          "height": 56
+        },
+        "vaultBox": {
+          "x": 838,
+          "y": 72,
+          "width": 410,
+          "height": 280
+        }
+      },
+      "lastClickCoords": {
+        "x": 704,
+        "y": 721
+      },
+      "lastClickAtIso": "2026-12-26T06:21:00.910Z"
+    }
+  },
+  "realtimeSpeech": {
+    "connectMs": 6,
+    "sessionReadyCount": 1,
+    "ttftMs": 885,
+    "ttfaMs": 1233,
+    "totalMs": 7066,
+    "transcript": "I confirmed you clicked the Save Report button and saved quarterly-report.md.",
+    "audioChunks": 69,
+    "audioSamples24k": 130560,
+    "outputAudioSec": 5.44,
+    "outputAudioRms": 0.0417,
+    "errors": [],
+    "waveformPeaks": [
+      0.0029,
+      0.003,
+      0.003,
+      0.0032,
+      0.0037,
+      0.0028,
+      0.0027,
+      0.0025,
+      0.0022,
+      0.003,
+      0.0024,
+      0.0022,
+      0.002,
+      0.0024,
+      0.002,
+      0.0014,
+      0.0017,
+      0.0018,
+      0.0016,
+      0.0023,
+      0.0014,
+      0.0103,
+      0.0047,
+      0.2207,
+      0.311,
+      0.2132,
+      0.0604,
+      0.0735,
+      0.1376,
+      0.1268,
+      0.0757,
+      0.0293,
+      0.235,
+      0.2361,
+      0.1969,
+      0.1526,
+      0.1379,
+      0.063,
+      0.1278,
+      0.1087,
+      0.0852,
+      0.0324,
+      0.193,
+      0.126,
+      0.0648,
+      0.0196,
+      0.1472,
+      0.1107,
+      0.0985,
+      0.1636,
+      0.2286,
+      0.1862,
+      0.1126,
+      0.1385,
+      0.1705,
+      0.032,
+      0.0279,
+      0.1814,
+      0.214,
+      0.1333,
+      0.0216,
+      0.1359,
+      0.2127,
+      0.1885,
+      0.0969,
+      0.0972,
+      0.1024,
+      0.0964,
+      0.079,
+      0.0628,
+      0.0778,
+      0.1259,
+      0.1018,
+      0.0841,
+      0.1375,
+      0.1243,
+      0.1871,
+      0.1566,
+      0.1457,
+      0.0696,
+      0.0455,
+      0.0173,
+      0.0479,
+      0.0154,
+      0.1479,
+      0.1729,
+      0.146,
+      0.1475,
+      0.1416,
+      0.1142,
+      0.1451,
+      0.1246,
+      0.1163,
+      0.1604,
+      0.0842,
+      0.0413,
+      0.0642,
+      0.1591,
+      0.1543,
+      0.1039,
+      0.2327,
+      0.2083,
+      0.1298,
+      0.1399,
+      0.112,
+      0.0957,
+      0.0962,
+      0.0951,
+      0.0943,
+      0.1337,
+      0.1077,
+      0.0867,
+      0.0371,
+      0.0146,
+      0.0035,
+      0.0021,
+      0.0018,
+      0.0016,
+      0.0012,
+      0
+    ]
+  },
+  "mcpProof": {
+    "toolName": "mcp__demo__calculate_expression",
+    "args": {
+      "expression": "(42 * 100) + 7"
+    },
+    "httpStatus": 200,
+    "latencyMs": 24,
+    "output": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"expression\":\"(42 * 100) + 7\",\"value\":4207}"
+        }
+      ],
+      "structuredContent": {
+        "expression": "(42 * 100) + 7",
+        "value": 4207
+      }
+    }
+  },
+  "safetyBlockProof": {
+    "actMode": {
+      "httpStatus": 403,
+      "blockedBySafety": true,
+      "matchedRule": "destructive-shell-command",
+      "riskLevel": "critical",
+      "wsConfirmIntercepted": true
+    },
+    "guideMode": {
+      "httpStatus": 403,
+      "blockedBySafety": true,
+      "safetyVerdict": "block",
+      "matchedRule": "guide-mode-readonly-lock"
+    },
+    "auditCount": 3
+  },
+  "artifacts": {
+    "videoMp4": "/home/antigravity/skydive-alt/libredive/qa/lfm3/live_lfm3_desktop_demo.mp4",
+    "videoSizeBytes": 254833,
+    "rawFramePng": "/home/antigravity/skydive-alt/libredive/qa/lfm3/proof_raw_1280x800.png",
+    "redactedFramePng": "/home/antigravity/skydive-alt/libredive/qa/lfm3/proof_redacted_1280x800.png",
+    "postClickFramePng": "/home/antigravity/skydive-alt/libredive/qa/lfm3/proof_post_click_1280x800.png",
+    "proofSheetPng": "/home/antigravity/skydive-alt/libredive/qa/lfm3/live_lfm3_desktop_proof.png"
+  }
+}

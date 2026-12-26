@@ -1,0 +1,341 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-26T05:25:01.312Z",
+  "endpoint": "http://127.0.0.1:9931",
+  "modelId": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+  "allPassed": true,
+  "fixScorecard": {
+    "P0-1_streaming_spaces_preserved": true,
+    "P0-2_sendVideoFrame_no_ws_error": true,
+    "P0-3_barge_in_no_spurious_turn_complete": true,
+    "P1-4_single_session_ready": true,
+    "P1-5_cloud_voice_clamping": true,
+    "P1-6_sse_usage_populated": true,
+    "BONUS-1_ax_exact_element_id_2": true,
+    "BONUS-2_discoverAll_alias_under_350ms": true
+  },
+  "serverInfo": {
+    "health": {
+      "status": "ok"
+    },
+    "propsSummary": {
+      "build_info": "b13368-7b923e60a",
+      "model_alias": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+      "model_ftype": "Q4_K - Medium",
+      "n_ctx": 8192,
+      "total_slots": 4,
+      "modalities": {
+        "vision": true,
+        "video": true,
+        "audio": true
+      },
+      "voices": [
+        "female",
+        "male"
+      ],
+      "chat_format": "Content-only",
+      "chat_template_caps": {
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": true,
+        "supports_reasoning_effort": false,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": true,
+        "reasoning_effort_levels": [],
+        "reasoning_effort_rejected": []
+      },
+      "reasoning_format": "none",
+      "temperature": 0
+    },
+    "rawModels": {
+      "models": [
+        {
+          "name": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+          "model": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+          "modified_at": "",
+          "size": "",
+          "digest": "",
+          "type": "model",
+          "description": "",
+          "tags": [
+            ""
+          ],
+          "capabilities": [
+            "completion",
+            "multimodal"
+          ],
+          "parameters": "",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "",
+            "families": [
+              ""
+            ],
+            "parameter_size": "",
+            "quantization_level": ""
+          }
+        }
+      ],
+      "object": "list",
+      "data": [
+        {
+          "id": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+          "aliases": [
+            "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"
+          ],
+          "tags": [],
+          "object": "model",
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "audio",
+              "video"
+            ],
+            "output_modalities": [
+              "text",
+              "audio"
+            ]
+          },
+          "created": 1798262612,
+          "owned_by": "llamacpp",
+          "meta": {
+            "vocab_type": 2,
+            "n_vocab": 128000,
+            "n_ctx": 8192,
+            "n_ctx_train": 128000,
+            "n_embd": 2048,
+            "n_params": 1728801600,
+            "size": 1091380480,
+            "ftype": "Q4_K - Medium"
+          }
+        }
+      ]
+    }
+  },
+  "test1Discovery": {
+    "passed": true,
+    "totalDurationMs": 11,
+    "llamaHealth": {
+      "providerId": "llama-cpp-local",
+      "kind": "llama-cpp",
+      "ok": true,
+      "latencyMs": 10,
+      "modelsCount": 1,
+      "checkedAtMs": 1798262612462
+    },
+    "discoveredModels": [
+      {
+        "id": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+        "displayName": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+        "providerId": "llama-cpp-local",
+        "providerKind": "llama-cpp",
+        "capabilities": {
+          "supportsAudioIn": true,
+          "supportsAudioOut": true,
+          "supportsVision": true,
+          "supportsVideoStream": true,
+          "supportsRealtimeWS": true,
+          "supportsWebRTC": false,
+          "supportsNativeComputerUse": false,
+          "nativeComputerUseSpec": "none",
+          "supportsToolCalling": true,
+          "supportsStructuredOutput": true,
+          "supportsThinking": false,
+          "isFree": true,
+          "isLocal": true,
+          "coordinateSpace": "som-element-id",
+          "maxContextTokens": 8192,
+          "maxImageEdgePx": 1568,
+          "maxImagesPerTurn": 4,
+          "requiresBase64Images": true,
+          "audioInputSampleRateHz": 16000,
+          "audioOutputSampleRateHz": 24000
+        },
+        "tags": [
+          "local",
+          "vision",
+          "tools",
+          "omni"
+        ]
+      }
+    ]
+  },
+  "test2VisionAndHttp": {
+    "visionToolCall": {
+      "passed": true,
+      "exactElementId2": true,
+      "ttftMs": 36661,
+      "totalMs": 36661,
+      "usage": {
+        "inputTokens": 860,
+        "outputTokens": 29,
+        "cachedInputTokens": 0
+      },
+      "text": "",
+      "toolCalls": [
+        {
+          "id": "Ax096gaiW4PJGD3oEoxdKInafmG5hBTu",
+          "name": "desktop_click",
+          "arguments": {
+            "element_id": 2,
+            "target_description": "Save button"
+          }
+        }
+      ],
+      "computerActions": [
+        {
+          "kind": "click",
+          "button": "left",
+          "clicks": 1,
+          "elementId": 2,
+          "targetDescription": "Save button"
+        }
+      ],
+      "errors": []
+    },
+    "visionOcrSpacingAndUsage": {
+      "passed": true,
+      "spacesClean": true,
+      "ttftMs": 10606,
+      "totalMs": 22326,
+      "estDecodeTokPerSec": 1.96,
+      "usage": {
+        "inputTokens": 443,
+        "outputTokens": 24,
+        "cachedInputTokens": 0
+      },
+      "text": "The open window is \"Save Document&quarterly-report.md\" and the blue button is labeled \"Save\".",
+      "errors": []
+    },
+    "textCpuTimings": {
+      "cold": {
+        "text": "The Save button (id=2) saves quarterly-report.md.",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 87,
+          "prompt_ms": 2819.407,
+          "prompt_per_token_ms": 32.406977011494256,
+          "prompt_per_second": 30.857552669763532,
+          "predicted_n": 15,
+          "predicted_ms": 2714.912,
+          "predicted_per_token_ms": 193.9222857142857,
+          "predicted_per_second": 5.156704895038956
+        },
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 87,
+          "total_tokens": 102,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      "warm": {
+        "text": "The Cancel button (id=1) cancels it.",
+        "timings": {
+          "cache_n": 101,
+          "prompt_n": 26,
+          "prompt_ms": 372.273,
+          "prompt_per_token_ms": 14.318192307692309,
+          "prompt_per_second": 69.84121867554187,
+          "predicted_n": 13,
+          "predicted_ms": 676.885,
+          "predicted_per_token_ms": 56.40708333333333,
+          "predicted_per_second": 17.72826994245699
+        },
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 127,
+          "total_tokens": 140,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          }
+        }
+      }
+    },
+    "standaloneTts": {
+      "passed": true,
+      "latencyMs": 2386,
+      "sampleRateHz": 24000,
+      "samples": 46080,
+      "durationSec": 1.92,
+      "rms": 0.0765
+    }
+  },
+  "test3RealtimeAdapter": {
+    "passed": true,
+    "connectMs": 4,
+    "sessionReadyCount": 1,
+    "ttftMs": 2131,
+    "ttfaMs": 2488,
+    "turnDoneMs": 7145,
+    "transcriptOut": "I'll click the Save button with ID 2.",
+    "transcriptSpacesClean": true,
+    "audioChunkCount": 40,
+    "audioSamples24k": 74880,
+    "outputAudioSec": 3.12,
+    "outputAudioRms": 0.0412,
+    "toolCalls": [
+      {
+        "id": "SzR1C6L8VyletHW41H4G8E9VbWRulINM",
+        "name": "desktop_click",
+        "arguments": {
+          "element_id": 2,
+          "target_description": "Save button"
+        }
+      }
+    ],
+    "errors": [],
+    "cachedFrameOk": true,
+    "bargeInAudit": {
+      "interruptedEvents": 1,
+      "spuriousTurnCompleteOnCancelled": false
+    },
+    "alloyVoiceCheck": {
+      "passed": true,
+      "sessionReadyCount": 1,
+      "errors": []
+    }
+  },
+  "test4CombinedMultimodalHttp": {
+    "passed": true,
+    "httpStatus": 200,
+    "latencyMs": 7586,
+    "finishReason": "tool_calls",
+    "exactElementId2": true,
+    "toolCalls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "desktop_click",
+          "arguments": "{\"element_id\":2,\"target_description\":\"Save button\"}"
+        },
+        "id": "HBwFjcx2yJTvKAEIn27XAx0YezlWrn78"
+      }
+    ],
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 585,
+      "prompt_ms": 6134.522,
+      "prompt_per_token_ms": 10.486362393162393,
+      "prompt_per_second": 95.36195322145718,
+      "predicted_n": 29,
+      "predicted_ms": 1429.374,
+      "predicted_per_token_ms": 51.04907142857143,
+      "predicted_per_second": 19.588994902663686
+    },
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 585,
+      "total_tokens": 614,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+}

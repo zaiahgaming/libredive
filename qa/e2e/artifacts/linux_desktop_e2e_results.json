@@ -1,0 +1,234 @@
+{
+  "timestamp": "2026-12-26T11:39:40.031Z",
+  "display": ":101",
+  "daemonUrl": "http://127.0.0.1:43196",
+  "checks": {
+    "xvfb_101_ready": true,
+    "unauth_health_minimal": true,
+    "linux_daemon_healthy": true,
+    "unauth_api_state_401": true,
+    "unauth_whitelist_rects_401": true,
+    "chromium_window_loaded": true,
+    "ffmpeg_x11grab_1280x800": true,
+    "raw_secret_box_visible": true,
+    "pixel_blackout_0a0b0e": true,
+    "outside_pixels_preserved": true,
+    "xdotool_clicked_real_dom_button": true,
+    "electron_3window_ready": true,
+    "electron_connected_to_daemon_ws": true,
+    "whitelist_rects_api_sync": true,
+    "electron_clean_exit": true,
+    "zero_zombie_processes": true
+  },
+  "details": {
+    "daemonHealthInit": {
+      "ok": true,
+      "authRequired": true,
+      "version": "0.1.0",
+      "uptimeMs": 41,
+      "clients": 0,
+      "hudState": "expanded-idle",
+      "phase": "idle",
+      "controlMode": "auto",
+      "platform": "linux",
+      "port": 43196,
+      "visionStats": {
+        "running": false,
+        "active": false,
+        "targetFps": 1,
+        "effectiveFps": 0,
+        "bufferedFrames": 0,
+        "capturedFrames": 0,
+        "skippedUnchangedFrames": 0,
+        "lastCaptureAtMs": null
+      },
+      "voiceStats": {
+        "mode": "smart-turn-end",
+        "connected": false,
+        "muted": false,
+        "vadState": "IDLE",
+        "framesProcessed": 0,
+        "framesSuppressedSilent": 0,
+        "framesForwardedToBrain": 0,
+        "bargeInCount": 0,
+        "speculativePrefillCount": 0,
+        "lastClientActivityMs": 1798285180339
+      }
+    },
+    "linuxDriverProbe": {
+      "perms": {
+        "screen": true,
+        "accessibility": true,
+        "microphone": false,
+        "notes": [
+          "Linux X11 driver ready on DISPLAY=:101."
+        ]
+      },
+      "rawDimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "redactedDimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "redactedZones": [
+        {
+          "x": 40,
+          "y": 170,
+          "width": 400,
+          "height": 420
+        }
+      ],
+      "rawInsideSecret": [
+        255,
+        17,
+        68,
+        255
+      ],
+      "redInsideSecret": [
+        10,
+        11,
+        14,
+        255
+      ],
+      "rawOutside": [
+        30,
+        64,
+        175,
+        255
+      ],
+      "redOutside": [
+        30,
+        64,
+        175,
+        255
+      ],
+      "clickRes": {
+        "ok": true,
+        "actionKind": "click",
+        "latencyMs": 113.18,
+        "delivery": "foreground",
+        "cursorPosition": {
+          "x": 900,
+          "y": 380
+        }
+      },
+      "btnPixelAfter": [
+        250,
+        204,
+        21,
+        255
+      ]
+    },
+    "domClickEvents": [
+      {
+        "count": 1,
+        "clientX": 900,
+        "clientY": 324,
+        "isTrusted": true
+      }
+    ],
+    "electronReady": {
+      "event": "LIBREDIVE_DESKTOP_READY",
+      "platform": "linux",
+      "isPackaged": false,
+      "daemonLaunchSpec": {
+        "command": "/home/antigravity/skydive-alt/libredive/node_modules/electron/dist/electron",
+        "args": [
+          "/home/antigravity/skydive-alt/libredive/packages/core/dist/cli.js"
+        ],
+        "cwd": "/home/antigravity/skydive-alt/libredive",
+        "runAsNode": true,
+        "source": "workspace-dist",
+        "env": {
+          "LIBREDIVE_AUTH_TOKEN": "[REDACTED]"
+        }
+      },
+      "hasAuthToken": true,
+      "demo": false,
+      "xvfbTest": true,
+      "pillBounds": {
+        "x": 456,
+        "y": 2,
+        "width": 368,
+        "height": 84
+      },
+      "overlayBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1279,
+        "height": 799
+      },
+      "whitelistRects": [
+        {
+          "x": 448,
+          "y": 0,
+          "width": 384,
+          "height": 94
+        }
+      ]
+    },
+    "daemonHealthWithElectron": {
+      "ok": true,
+      "authRequired": true,
+      "version": "0.1.0",
+      "uptimeMs": 3357,
+      "clients": 1,
+      "hudState": "expanded-idle",
+      "phase": "idle",
+      "controlMode": "auto",
+      "platform": "linux",
+      "port": 43196,
+      "visionStats": {
+        "running": false,
+        "active": false,
+        "targetFps": 1,
+        "effectiveFps": 0,
+        "bufferedFrames": 0,
+        "capturedFrames": 0,
+        "skippedUnchangedFrames": 0,
+        "lastCaptureAtMs": null
+      },
+      "voiceStats": {
+        "mode": "smart-turn-end",
+        "connected": false,
+        "muted": false,
+        "vadState": "IDLE",
+        "framesProcessed": 0,
+        "framesSuppressedSilent": 0,
+        "framesForwardedToBrain": 0,
+        "bargeInCount": 0,
+        "speculativePrefillCount": 0,
+        "lastClientActivityMs": 1798285180339
+      }
+    },
+    "whitelistSyncRes": {
+      "ok": true,
+      "count": 1
+    },
+    "liveElectronScreenshot": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/linux_x11_electron_live.png",
+    "electronExit": {
+      "clean": true,
+      "exitCode": 0,
+      "signal": null,
+      "forced": false
+    },
+    "electronStdout": [
+      "{\"event\":\"LIBREDIVE_DESKTOP_READY\",\"platform\":\"linux\",\"isPackaged\":false,\"daemonLaunchSpec\":{\"command\":\"/home/antigravity/skydive-alt/libredive/node_modules/electron/dist/electron\",\"args\":[\"/home/antigravity/skydive-alt/libredive/packages/core/dist/cli.js\"],\"cwd\":\"/home/antigravity/skydive-alt/libredive\",\"runAsNode\":true,\"source\":\"workspace-dist\",\"env\":{\"LIBREDIVE_AUTH_TOKEN\":\"[REDACTED]\"}},\"hasAuthToken\":true,\"demo\":false,\"xvfbTest\":true,\"pillBounds\":{\"x\":456,\"y\":2,\"width\":368,\"height\":84},\"overlayBounds\":{\"x\":0,\"y\":0,\"width\":1279,\"height\":799},\"whitelistRects\":[{\"x\":448,\"y\":0,\"width\":384,\"height\":94}]}"
+    ],
+    "electronStderr": [
+      "[559338:1226/113943.276136:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[559338:1226/113943.276209:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[559338:1226/113943.276215:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[559338:1226/113943.276219:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[559338:1226/113943.276227:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type:",
+      "[559338:1226/113943.288197:ERROR:atom_cache.cc(229)] Add _NET_WM_WINDOW_TYPE_DOCK to kAtomsToCache",
+      "[559338:1226/113943.303720:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")",
+      "[559338:1226/113943.317986:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")",
+      "[559338:1226/113943.321058:ERROR:bus.cc(407)] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")"
+    ],
+    "daemonLogs": [
+      "[libredive-core] Wired daemon listening on http://127.0.0.1:43196 (WS: ws://127.0.0.1:43196/ws, authRequired: true, tokenFile: /home/antigravity/.libredive/daemon-token, driver: linux, preset: free-local-lfm3-omni, providers: 29, toolServers: 1, demoMcp: false, demoFallback: true)",
+      "[libredive-core] Received SIGTERM, shutting down..."
+    ],
+    "leftoverProcesses": []
+  },
+  "passed": true
+}

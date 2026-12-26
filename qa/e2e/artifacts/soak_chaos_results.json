@@ -1,0 +1,286 @@
+{
+  "commit": "4f77758",
+  "timestamp": "2026-12-26T08:43:57.124Z",
+  "port": 43195,
+  "targetDurationSec": 92,
+  "durationMs": 93935,
+  "totals": {
+    "totalOperations": 4835,
+    "httpOps": 3162,
+    "httpSucceeded": 3162,
+    "httpUnexpectedErrors": 0,
+    "safetyBlocksVerified": 659,
+    "mcpCallsVerified": 314,
+    "routineCompilesVerified": 314,
+    "advisorCallsVerified": 313,
+    "wsMessagesSent": 753,
+    "wsMessagesReceived": 4348,
+    "browserWsSent": 350,
+    "browserWsReceived": 214,
+    "abruptDrops": 78,
+    "reconnects": 78,
+    "chaosOps": 570,
+    "chaosMatched": 570,
+    "chaosMismatched": 0,
+    "chaosAccuracyPct": 100
+  },
+  "chaosMatrix": {
+    "missing_bearer_api_state": {
+      "expectedStatus": 401,
+      "attempts": 64,
+      "matched": 64,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "bad_bearer_api_providers": {
+      "expectedStatus": 401,
+      "attempts": 64,
+      "matched": 64,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "unauth_ws_upgrade": {
+      "expectedStatus": 401,
+      "attempts": 64,
+      "matched": 64,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "unauth_ws_browser_upgrade": {
+      "expectedStatus": 401,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "evil_origin_cors_block": {
+      "expectedStatus": 403,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "bad_host_dns_rebinding_block": {
+      "expectedStatus": 403,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "text_plain_csrf_block": {
+      "expectedStatus": 415,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "malformed_json_body": {
+      "expectedStatus": 400,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "oversized_payload_gt_2mb": {
+      "expectedStatus": 413,
+      "attempts": 63,
+      "matched": 63,
+      "mismatched": 0,
+      "badStatuses": []
+    }
+  },
+  "timeseries": [
+    {
+      "elapsedSec": 0,
+      "rssMb": 60.77,
+      "openFds": 26,
+      "wsClients": 0,
+      "browserClients": 0,
+      "opsTotal": 0,
+      "windowHttpP50Ms": 0,
+      "windowHttpP95Ms": 0,
+      "windowHttpP99Ms": 0,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 10,
+      "rssMb": 78.49,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 531,
+      "windowHttpP50Ms": 1.89,
+      "windowHttpP95Ms": 4.31,
+      "windowHttpP99Ms": 11.35,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 20,
+      "rssMb": 78.74,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 1056,
+      "windowHttpP50Ms": 1.81,
+      "windowHttpP95Ms": 4.27,
+      "windowHttpP99Ms": 6.08,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 30,
+      "rssMb": 81.95,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 1579,
+      "windowHttpP50Ms": 1.72,
+      "windowHttpP95Ms": 4.58,
+      "windowHttpP99Ms": 9.55,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 40,
+      "rssMb": 82.47,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 2108,
+      "windowHttpP50Ms": 1.47,
+      "windowHttpP95Ms": 3.58,
+      "windowHttpP99Ms": 10.68,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 50,
+      "rssMb": 97.67,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 2632,
+      "windowHttpP50Ms": 1.44,
+      "windowHttpP95Ms": 3.68,
+      "windowHttpP99Ms": 13.2,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 60,
+      "rssMb": 99.77,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 3155,
+      "windowHttpP50Ms": 1.38,
+      "windowHttpP95Ms": 3.49,
+      "windowHttpP99Ms": 13.57,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 70,
+      "rssMb": 100.3,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 3685,
+      "windowHttpP50Ms": 1.44,
+      "windowHttpP95Ms": 4.02,
+      "windowHttpP99Ms": 13.09,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 80,
+      "rssMb": 100.85,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 4208,
+      "windowHttpP50Ms": 1.44,
+      "windowHttpP95Ms": 3.84,
+      "windowHttpP99Ms": 13.86,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 90,
+      "rssMb": 101.62,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 4733,
+      "windowHttpP50Ms": 1.41,
+      "windowHttpP95Ms": 4.96,
+      "windowHttpP99Ms": 13.09,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 94,
+      "rssMb": 100.77,
+      "openFds": 27,
+      "wsClients": 0,
+      "browserClients": 0,
+      "opsTotal": 4835,
+      "windowHttpP50Ms": 1.28,
+      "windowHttpP95Ms": 3.02,
+      "windowHttpP99Ms": 20.4,
+      "leaksSoFar": 0
+    }
+  ],
+  "latency": {
+    "httpSamples": 3162,
+    "httpP50Ms": 1.55,
+    "httpP95Ms": 4.27,
+    "httpP99Ms": 13,
+    "httpMaxMs": 46.94,
+    "wsPingSamples": 151,
+    "wsPingP50Ms": 1,
+    "wsPingP95Ms": 1,
+    "wsPingP99Ms": 6
+  },
+  "memory": {
+    "rssStartMb": 60.77,
+    "rssWarmupMb": 78.74,
+    "rssPeakMb": 101.72,
+    "rssEndMb": 101.72,
+    "rssPostWarmupDeltaMb": 22.98
+  },
+  "fds": {
+    "fdBaseline": 26,
+    "fdPeak": 33,
+    "fdEndSettled": 27,
+    "fdLeakDelta": 1
+  },
+  "stability": {
+    "unexpectedDaemonExit": false,
+    "daemonExitCodeEarly": null,
+    "unhandledRejections": 0,
+    "finalHealthOk": true,
+    "tokenFileMode0600": true,
+    "httpErrorSamples": [],
+    "daemonStderrLines": 0
+  },
+  "leaks": [],
+  "cleanup": {
+    "daemonExit": {
+      "clean": true,
+      "exitCode": 0,
+      "signal": null,
+      "forced": false
+    },
+    "leftoverProcesses": [],
+    "tempDirRemoved": true
+  },
+  "checks": {
+    "isolated_token_file_0600": true,
+    "ops_over_1000": true,
+    "zero_unexpected_http_errors": true,
+    "safety_blocks_and_mcp_verified": true,
+    "abrupt_drop_reconnect_recovery": true,
+    "zero_crashes_and_unhandled": true,
+    "zero_secret_or_token_leaks": true,
+    "bounded_rss_no_leak": true,
+    "zero_fd_leak": true,
+    "http_p95_under_150ms": true,
+    "hostile_rejection_100pct": true,
+    "clean_sigterm_shutdown": true,
+    "zero_leftover_processes": true
+  },
+  "passed": true
+}

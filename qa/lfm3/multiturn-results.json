@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-12-26T08:15:04.257Z",
+  "allPassed": true,
+  "display": ":102",
+  "models": {
+    "omni": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "vl": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+  },
+  "memory": {
+    "omni": {
+      "pid": 313634,
+      "rssMiB": 2746.9,
+      "peakRssMiB": 2746.9
+    },
+    "vl": {
+      "pid": 313664,
+      "rssMiB": 2512.7,
+      "peakRssMiB": 2512.7
+    }
+  },
+  "turn1": {
+    "passed": true,
+    "coldTtftMs": 14943,
+    "coldTotalMs": 15237,
+    "coldUsage": {
+      "inputTokens": 1092,
+      "outputTokens": 6,
+      "cachedInputTokens": 0
+    },
+    "coldText": "quarterly-report.md",
+    "readTitleOk": true,
+    "warmTtftMs": 555,
+    "warmTotalMs": 1406,
+    "warmUsage": {
+      "inputTokens": 1124,
+      "outputTokens": 16,
+      "cachedInputTokens": 1097
+    },
+    "warmText": "STATUS: UNSAVED CHANGES PENDING SAVE",
+    "kvCacheSpeedupX": 26.9
+  },
+  "turn2": {
+    "passed": true,
+    "omniVoiceIntentOk": true,
+    "omniVoiceIntentMs": 3550,
+    "omniVoiceIntentUsage": {
+      "inputTokens": 273,
+      "outputTokens": 21,
+      "cachedInputTokens": 0
+    },
+    "omniVoiceToolCall": {
+      "id": "8LQu9oDSj1eFLSYKOpHefsMDu7HsuclN",
+      "name": "desktop_click",
+      "arguments": {
+        "target_description": "Save Report"
+      }
+    },
+    "omniVoiceIntentRaw": "",
+    "routedTarget": "blue Save Report button",
+    "vlGrounderMs": 20884,
+    "vlPredictedPoint": {
+      "x": 1072,
+      "y": 704
+    },
+    "gtButtonRect": {
+      "x": 929,
+      "y": 653,
+      "width": 193,
+      "height": 59
+    },
+    "gtButtonCenter": {
+      "x": 1026,
+      "y": 683
+    },
+    "vlDistPx": 50.6,
+    "vlInsideBtn": true,
+    "xdotoolClickMs": 287,
+    "driverOk": true,
+    "domState": {
+      "ready": true,
+      "clickCount": 1,
+      "lastClickTrusted": true,
+      "statusText": "STATUS: REPORT SAVED!",
+      "rects": {
+        "saveBtn": {
+          "x": 965,
+          "y": 652,
+          "width": 157,
+          "height": 60
+        },
+        "discardBtn": {
+          "x": 795,
+          "y": 652,
+          "width": 149,
+          "height": 60
+        }
+      },
+      "lastClickCoords": {
+        "x": 1072,
+        "y": 704
+      },
+      "lastClickAtIso": "2026-12-26T08:14:27.929Z"
+    },
+    "domClickVerified": true
+  },
+  "turn3": {
+    "passed": true,
+    "screenshotFolding": {
+      "rawImagesBeforeFold": 3,
+      "activeImagesAfterFold": 2,
+      "turn1FoldedPlaceholder": "[Earlier screenshot 1280x800 folded to preserve context window]"
+    },
+    "omniPostClickVerify": {
+      "ttftMs": 28979,
+      "totalMs": 29453,
+      "usage": {
+        "inputTokens": 2205,
+        "outputTokens": 9,
+        "cachedInputTokens": 0
+      },
+      "text": "Saved! isTrusted: true",
+      "sawSaved": true
+    },
+    "realtimeBargeIn": {
+      "connectMs": 6,
+      "sessionReadyCount": 1,
+      "ttftMs": 1097,
+      "ttfaMs": 1457,
+      "audioChunksBeforeCancel": 17,
+      "voicedChunksBeforeCancel": 3,
+      "audioChunksAfterCancel": 2,
+      "interruptedEventLatencyMs": 0,
+      "audioQuiescenceMs": 155,
+      "cancelLatencyMs": 155,
+      "interruptedCount": 1,
+      "spuriousTurnComplete": false,
+      "partialTranscript": "I confirmed that quarterly-report.md is saved by checking the",
+      "sawSavedInRealtime": true,
+      "audioSamples24k": 36480,
+      "audioSecBeforeStop": 1.52,
+      "audioRms": 0.0168,
+      "errors": []
+    }
+  }
+}

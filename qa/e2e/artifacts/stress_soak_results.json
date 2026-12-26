@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-26T10:44:54.253Z",
+  "daemonUrl": "http://127.0.0.1:43199",
+  "checks": {
+    "unauth_health_minimal": true,
+    "unauth_api_state_401": true,
+    "unauth_http_401": true,
+    "unauth_ws_401": true,
+    "sent_over_200_ws_messages": true,
+    "all_secret_posts_200": true,
+    "all_concurrent_reads_200": true,
+    "malformed_and_fuzz_handled_safely": true,
+    "zero_api_key_and_token_leaks_under_concurrency": true,
+    "daemon_healthy_post_soak": true,
+    "ws_p95_under_200ms": true,
+    "http_p95_under_350ms": true,
+    "bounded_rss_under_250mb": true,
+    "clean_shutdown_exit_0": true,
+    "zero_zombie_processes": true
+  },
+  "metrics": {
+    "wsClients": 8,
+    "wsMessagesSent": 256,
+    "wsMessagesReceived": 3070,
+    "wsInvalidErrorsReturned": 66,
+    "wsPingSamples": 52,
+    "wsPingP50Ms": 19,
+    "wsPingP95Ms": 123,
+    "wsPingMaxMs": 143,
+    "httpRequestsCount": 65,
+    "httpP50Ms": 81.71,
+    "httpP95Ms": 133.33,
+    "httpMaxMs": 133.58,
+    "rssStartMb": 59.55,
+    "rssPeakMb": 73.87,
+    "rssEndMb": 73.87,
+    "rssDeltaMb": 14.32,
+    "daemonExit": {
+      "clean": true,
+      "exitCode": 0,
+      "signal": null,
+      "forced": false
+    },
+    "leftoverProcesses": [],
+    "daemonStderrCount": 0
+  },
+  "leaks": [],
+  "passed": true
+}

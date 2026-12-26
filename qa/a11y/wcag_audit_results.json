@@ -1,0 +1,591 @@
+{
+  "commit": "b262799",
+  "surfaces": {
+    "pill_idle_light": {
+      "rootCount": 1,
+      "totalControls": 4,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 1,
+      "contrastFailures": [],
+      "minContrastRatio": 7.92
+    },
+    "pill_voice_light": {
+      "rootCount": 1,
+      "totalControls": 5,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 1,
+      "contrastFailures": [
+        {
+          "text": "Auto",
+          "ratio": 1.98,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 11,
+          "fontWeight": 560,
+          "fg": "rgb(255,255,255)",
+          "bg": "rgb(143,189,232)",
+          "tag": "BUTTON"
+        }
+      ],
+      "minContrastRatio": 1.98
+    },
+    "pill_orb_listening": {
+      "rootCount": 1,
+      "totalControls": 3,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 1,
+      "contrastFailures": [],
+      "minContrastRatio": 8.75
+    },
+    "pill_dark_voice": {
+      "rootCount": 1,
+      "totalControls": 5,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 2,
+      "contrastFailures": [],
+      "minContrastRatio": 6.77
+    },
+    "pill_dark_subpill": {
+      "rootCount": 1,
+      "totalControls": 5,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 2,
+      "contrastFailures": [],
+      "minContrastRatio": 10.82
+    },
+    "safety_confirm": {
+      "rootCount": 1,
+      "totalControls": 5,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 11,
+      "contrastFailures": [],
+      "minContrastRatio": 5.11
+    },
+    "onboarding_step1": {
+      "rootCount": 1,
+      "totalControls": 8,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 19,
+      "contrastFailures": [
+        {
+          "text": "$0.00 FREE TIER",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10.5,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "$0.00 :FREE",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10.5,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        }
+      ],
+      "minContrastRatio": 4.49
+    },
+    "settings_general_light": {
+      "rootCount": 1,
+      "totalControls": 25,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 36,
+      "contrastFailures": [],
+      "minContrastRatio": 4.9
+    },
+    "settings_providers_light": {
+      "rootCount": 1,
+      "totalControls": 26,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 50,
+      "contrastFailures": [
+        {
+          "text": "$0.00 FREE",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "$0.00 FREE",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "$0.00 FREE",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "LOCAL \u00b7 OMNI WS",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10.5,
+          "fontWeight": 650,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        }
+      ],
+      "minContrastRatio": 4.49
+    },
+    "settings_privacy_dark": {
+      "rootCount": 1,
+      "totalControls": 47,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 53,
+      "contrastFailures": [],
+      "minContrastRatio": 7.12
+    },
+    "settings_tools_light": {
+      "rootCount": 1,
+      "totalControls": 12,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 18,
+      "contrastFailures": [],
+      "minContrastRatio": 4.9
+    },
+    "timeline_drawer_routines": {
+      "rootCount": 0,
+      "totalControls": 0,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 0,
+      "contrastFailures": [],
+      "minContrastRatio": null
+    },
+    "guide_callouts": {
+      "rootCount": 1,
+      "totalControls": 3,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 19,
+      "contrastFailures": [
+        {
+          "text": "Day 1",
+          "ratio": 1.59,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(59,130,246)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "7\u20139h",
+          "ratio": 1.59,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(59,130,246)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "Day 2",
+          "ratio": 1.83,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(139,92,246)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "1\u00bd\u20132\u00bdh",
+          "ratio": 1.83,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(139,92,246)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "Day 3",
+          "ratio": 1.21,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(249,115,22)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "6\u20138h",
+          "ratio": 1.21,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(249,115,22)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "Day 4",
+          "ratio": 1.09,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(16,185,129)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "3\u20134h",
+          "ratio": 1.09,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(16,185,129)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "Day 5",
+          "ratio": 1.52,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(236,72,153)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "8\u201310h",
+          "ratio": 1.52,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 14.5,
+          "fontWeight": 560,
+          "fg": "rgb(236,72,153)",
+          "bg": "rgb(68,178,255)",
+          "tag": "SPAN"
+        }
+      ],
+      "minContrastRatio": 1.09
+    },
+    "guide_spotlight": {
+      "rootCount": 1,
+      "totalControls": 1,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 3,
+      "contrastFailures": [],
+      "minContrastRatio": 4.7
+    },
+    "settings_telemetry_light": {
+      "rootCount": 1,
+      "totalControls": 9,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 42,
+      "contrastFailures": [],
+      "minContrastRatio": 4.9
+    },
+    "timeline_drawer_timeline": {
+      "rootCount": 1,
+      "totalControls": 6,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 16,
+      "contrastFailures": [
+        {
+          "text": "ALLOWED",
+          "ratio": 4.49,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(217,237,230)",
+          "tag": "SPAN"
+        }
+      ],
+      "minContrastRatio": 4.49
+    },
+    "timeline_drawer_tools": {
+      "rootCount": 1,
+      "totalControls": 8,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 36,
+      "contrastFailures": [
+        {
+          "text": "LOW",
+          "ratio": 4.45,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(207,237,239)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "LOW",
+          "ratio": 4.45,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(207,237,239)",
+          "tag": "SPAN"
+        },
+        {
+          "text": "LOW",
+          "ratio": 4.45,
+          "minReq": 4.5,
+          "pass": false,
+          "fontSize": 10,
+          "fontWeight": 700,
+          "fg": "rgb(4,120,87)",
+          "bg": "rgb(207,237,239)",
+          "tag": "SPAN"
+        }
+      ],
+      "minContrastRatio": 4.45
+    },
+    "shortcut_cheatsheet": {
+      "rootCount": 1,
+      "totalControls": 1,
+      "unlabeledControls": [],
+      "placeholderOnlyInputs": [],
+      "danglingAriaRefs": [],
+      "totalTextChecks": 20,
+      "contrastFailures": [],
+      "minContrastRatio": 5.74
+    }
+  },
+  "keyboardFlows": {
+    "settingsRovingTabs": {
+      "allFocusMatchedSelected": true,
+      "trace": [
+        {
+          "key": "ArrowRight",
+          "activeText": "Models & Providers",
+          "selectedText": "Models & Providers",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowRight",
+          "activeText": "Safety & Privacy",
+          "selectedText": "Safety & Privacy",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowRight",
+          "activeText": "Usage & Telemetry",
+          "selectedText": "Usage & Telemetry",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowRight",
+          "activeText": "Tools & MCP",
+          "selectedText": "Tools & MCP",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowRight",
+          "activeText": "Skydive",
+          "selectedText": "Skydive",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowLeft",
+          "activeText": "Tools & MCP",
+          "selectedText": "Tools & MCP",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "Home",
+          "activeText": "Skydive",
+          "selectedText": "Skydive",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "End",
+          "activeText": "Tools & MCP",
+          "selectedText": "Tools & MCP",
+          "focusMatchesSelected": true
+        }
+      ],
+      "focusRing": {
+        "matchesFocusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(0, 122, 255)"
+      },
+      "closedOnEscape": true
+    },
+    "settingsOpenEscapeRestore": {
+      "openedViaCtrlComma": true,
+      "closed": true,
+      "activeTag": "INPUT",
+      "activeClass": "skydive-bar-input",
+      "restoredToTrigger": true
+    },
+    "cheatsheetOpenEscapeRestore": {
+      "openedViaCtrlSlash": true,
+      "closed": true,
+      "activeTag": "INPUT",
+      "activeClass": "skydive-bar-input",
+      "restoredToTrigger": true
+    },
+    "timelineDrawerKeyboard": {
+      "rovingTabsSupported": true,
+      "trace": [
+        {
+          "key": "ArrowRight",
+          "activeText": "Timeline",
+          "selectedText": "Timeline",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowRight",
+          "activeText": "Tools & MCP",
+          "selectedText": "Tools & MCP",
+          "focusMatchesSelected": true
+        },
+        {
+          "key": "ArrowLeft",
+          "activeText": "Timeline",
+          "selectedText": "Timeline",
+          "focusMatchesSelected": true
+        }
+      ],
+      "closedOnEscape": true
+    },
+    "safetyConfirmKeyboard": {
+      "isModal": true,
+      "initialFocusText": "Deny",
+      "initialFocusIsDeny": true,
+      "afterTabText": "Approve",
+      "closedOnEscape": true
+    },
+    "onboardingKeyboard": {
+      "isModal": true,
+      "step2ViaEnter": true,
+      "step3ViaEnter": true,
+      "closedOnEscape": true
+    }
+  },
+  "reducedMotion": {
+    "orb_listening": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    },
+    "orb_acting": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    },
+    "ps_voice_light": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    },
+    "ps_bud_submit": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    },
+    "guide_callouts": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    },
+    "guide_spotlight": {
+      "prefersReducedMotionMatches": true,
+      "runningAnimationCount": 0,
+      "runningAnims": [],
+      "hiddenSketches": []
+    }
+  },
+  "ariaLive": {
+    "polite": [
+      {
+        "role": "status",
+        "atomic": "true",
+        "text": "Safety confirmation required before Skydive proceeds. Current task: Awaiting approval. Action: Drag Vibrance slider \u2192 +58."
+      }
+    ],
+    "assertive": [
+      {
+        "role": "alert",
+        "atomic": "true",
+        "text": "Safety confirmation required (high risk): Confirm: Send Email. Send email \"Re: Oregon Coast Trail \u2014 June hike\" with attachment elevation_profile.png (378 KB) to leah@oregoncoast.org"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

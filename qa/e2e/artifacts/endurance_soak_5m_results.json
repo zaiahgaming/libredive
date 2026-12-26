@@ -1,0 +1,303 @@
+{
+  "commit": "f145ab6",
+  "timestamp": "2026-12-26T10:59:35.973Z",
+  "port": 43191,
+  "targetDurationSec": 300,
+  "durationMs": 302581,
+  "totals": {
+    "totalOperations": 26755,
+    "httpOps": 20880,
+    "httpSucceeded": 20880,
+    "httpUnexpectedErrors": 0,
+    "statusCallsVerified": 1732,
+    "discoverCallsVerified": 290,
+    "templateOpsVerified": 3469,
+    "safetyBlocksVerified": 3546,
+    "mcpCallsVerified": 1735,
+    "routineCompilesVerified": 1735,
+    "advisorCallsVerified": 1733,
+    "wsMessagesSent": 3096,
+    "wsMessagesReceived": 20242,
+    "browserWsSent": 1126,
+    "browserWsReceived": 668,
+    "abruptDrops": 203,
+    "reconnects": 200,
+    "chaosOps": 1653,
+    "chaosMatched": 1653,
+    "chaosMismatched": 0,
+    "chaosAccuracyPct": 100
+  },
+  "chaosMatrix": {
+    "missing_bearer_api_status": {
+      "expectedStatus": 401,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "bad_bearer_api_discover": {
+      "expectedStatus": 401,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "unauth_ws_upgrade": {
+      "expectedStatus": 401,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "unauth_ws_browser_upgrade": {
+      "expectedStatus": 401,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "evil_origin_cors_block": {
+      "expectedStatus": 403,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "bad_host_dns_rebinding_block": {
+      "expectedStatus": 403,
+      "attempts": 184,
+      "matched": 184,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "text_plain_csrf_block": {
+      "expectedStatus": 415,
+      "attempts": 183,
+      "matched": 183,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "malformed_json_body": {
+      "expectedStatus": 400,
+      "attempts": 183,
+      "matched": 183,
+      "mismatched": 0,
+      "badStatuses": []
+    },
+    "oversized_payload_gt_2mb": {
+      "expectedStatus": 413,
+      "attempts": 183,
+      "matched": 183,
+      "mismatched": 0,
+      "badStatuses": []
+    }
+  },
+  "timeseries": [
+    {
+      "elapsedSec": 0,
+      "rssMb": 61.47,
+      "openFds": 27,
+      "wsClients": 0,
+      "browserClients": 0,
+      "opsTotal": 0,
+      "windowHttpP50Ms": 0,
+      "windowHttpP95Ms": 0,
+      "windowHttpP99Ms": 0,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 30,
+      "rssMb": 102.17,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 2682,
+      "windowHttpP50Ms": 1.39,
+      "windowHttpP95Ms": 4.5,
+      "windowHttpP99Ms": 11.7,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 60,
+      "rssMb": 108.14,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 5356,
+      "windowHttpP50Ms": 1.26,
+      "windowHttpP95Ms": 5.92,
+      "windowHttpP99Ms": 13.39,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 90,
+      "rssMb": 114.95,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 8029,
+      "windowHttpP50Ms": 1.14,
+      "windowHttpP95Ms": 8.83,
+      "windowHttpP99Ms": 15.16,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 120,
+      "rssMb": 108.4,
+      "openFds": 30,
+      "wsClients": 3,
+      "browserClients": 0,
+      "opsTotal": 10697,
+      "windowHttpP50Ms": 1.11,
+      "windowHttpP95Ms": 5.57,
+      "windowHttpP99Ms": 15.79,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 150,
+      "rssMb": 117.68,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 13378,
+      "windowHttpP50Ms": 1.08,
+      "windowHttpP95Ms": 7.3,
+      "windowHttpP99Ms": 14.69,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 180,
+      "rssMb": 115.47,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 16051,
+      "windowHttpP50Ms": 1.14,
+      "windowHttpP95Ms": 8.41,
+      "windowHttpP99Ms": 15.31,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 210,
+      "rssMb": 117.09,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 18725,
+      "windowHttpP50Ms": 1.06,
+      "windowHttpP95Ms": 5,
+      "windowHttpP99Ms": 13.89,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 240,
+      "rssMb": 116.68,
+      "openFds": 32,
+      "wsClients": 3,
+      "browserClients": 1,
+      "opsTotal": 21402,
+      "windowHttpP50Ms": 1.07,
+      "windowHttpP95Ms": 6.72,
+      "windowHttpP99Ms": 14.37,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 270,
+      "rssMb": 116.7,
+      "openFds": 33,
+      "wsClients": 3,
+      "browserClients": 2,
+      "opsTotal": 24083,
+      "windowHttpP50Ms": 1.02,
+      "windowHttpP95Ms": 6.43,
+      "windowHttpP99Ms": 15.4,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 300,
+      "rssMb": 116.4,
+      "openFds": 30,
+      "wsClients": 0,
+      "browserClients": 2,
+      "opsTotal": 26755,
+      "windowHttpP50Ms": 1.13,
+      "windowHttpP95Ms": 6.86,
+      "windowHttpP99Ms": 14.31,
+      "leaksSoFar": 0
+    },
+    {
+      "elapsedSec": 303,
+      "rssMb": 116.4,
+      "openFds": 27,
+      "wsClients": 0,
+      "browserClients": 0,
+      "opsTotal": 26755,
+      "windowHttpP50Ms": 0,
+      "windowHttpP95Ms": 0,
+      "windowHttpP99Ms": 0,
+      "leaksSoFar": 0
+    }
+  ],
+  "latency": {
+    "httpSamples": 20880,
+    "httpP50Ms": 1.14,
+    "httpP95Ms": 5.98,
+    "httpP99Ms": 14.44,
+    "httpMaxMs": 73.4,
+    "wsPingSamples": 645,
+    "wsPingP50Ms": 0,
+    "wsPingP95Ms": 2,
+    "wsPingP99Ms": 14
+  },
+  "memory": {
+    "rssStartMb": 61.47,
+    "rssWarmup60sMb": 108.14,
+    "rssPeakMb": 117.68,
+    "rssEndMb": 117.41,
+    "rssPostWarmupDeltaMb": 9.27
+  },
+  "fds": {
+    "fdBaseline": 27,
+    "fdPeak": 33,
+    "fdEndSettled": 27,
+    "fdLeakDelta": 0
+  },
+  "stability": {
+    "unexpectedDaemonExit": false,
+    "daemonExitCodeEarly": null,
+    "unhandledRejections": 0,
+    "finalHealthOk": true,
+    "cmdlineZeroToken": true,
+    "tokenFileMode0600": true,
+    "httpErrorSamples": [],
+    "daemonStderrLines": 0
+  },
+  "leaks": [],
+  "cleanup": {
+    "daemonExit": {
+      "clean": true,
+      "exitCode": 0,
+      "signal": null,
+      "forced": false
+    },
+    "leftoverProcesses": [],
+    "tempDirRemoved": true
+  },
+  "checks": {
+    "daemon_cmdline_zero_token": true,
+    "isolated_token_file_0600": true,
+    "ops_over_15000": true,
+    "zero_unexpected_http_errors": true,
+    "all_endpoint_families_verified": true,
+    "abrupt_drop_reconnect_recovery": true,
+    "zero_crashes_and_unhandled": true,
+    "zero_secret_or_token_leaks": true,
+    "bounded_rss_plateau": true,
+    "zero_fd_drift": true,
+    "http_p95_under_150ms": true,
+    "hostile_rejection_100pct": true,
+    "clean_sigterm_shutdown": true,
+    "zero_leftover_processes": true
+  },
+  "passed": true
+}

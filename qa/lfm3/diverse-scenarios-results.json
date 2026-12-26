@@ -1,0 +1,761 @@
+{
+  "timestamp": "2026-12-26T08:59:58.794Z",
+  "allPassed": true,
+  "bootMs": 13339,
+  "models": {
+    "omni": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "vl": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+  },
+  "memory": {
+    "omni": {
+      "pid": 382764,
+      "rssMiB": 2705.8,
+      "peakRssMiB": 2705.8
+    },
+    "vl": {
+      "pid": 384003,
+      "rssMiB": 2857.1,
+      "peakRssMiB": 2857.1
+    },
+    "combinedPeakRssMiB": 5562.9
+  },
+  "scenarioA": {
+    "passed": true,
+    "cases": [
+      {
+        "id": "budget_circle",
+        "scene": "Budget & Hike (Light)",
+        "expectedShape": "circle",
+        "emittedShape": "circle",
+        "shapeSchemaOk": true,
+        "shapeMatchesExpected": true,
+        "omniMs": 14201,
+        "calloutExtraMs": 0,
+        "omniUsage": {
+          "inputTokens": 1014,
+          "outputTokens": 74,
+          "cachedInputTokens": 0
+        },
+        "omniHighlightCall": {
+          "id": "VvTwnxbCWF98RW9sL2CEEcc1LA1evvnd",
+          "name": "guide_highlight",
+          "arguments": {
+            "target_description": "Total $720 pill in the top-right header",
+            "shape": "circle",
+            "label": "Total $720"
+          }
+        },
+        "omniCalloutCall": {
+          "id": "ktUPKfIDhqpFuCzsScJqIJR8qQbwCDoH",
+          "name": "guide_callout",
+          "arguments": {
+            "text": "Total trail budget: $720",
+            "step_number": 1
+          }
+        },
+        "vlTargetDescription": "Total $720 pill in the top-right header",
+        "vlMs": 13355,
+        "groundedPoint": {
+          "x": 1236,
+          "y": 143
+        },
+        "gtBox": {
+          "x": 1185,
+          "y": 124,
+          "width": 102,
+          "height": 36
+        },
+        "gtCenter": {
+          "x": 1236,
+          "y": 142
+        },
+        "distPx": 1,
+        "insideGtBox": true,
+        "highlightActionSchemaValid": true,
+        "calloutActionSchemaValid": true,
+        "highlightAction": {
+          "kind": "guide_highlight",
+          "x": 1236,
+          "y": 143,
+          "bounds": {
+            "x": 1185,
+            "y": 125,
+            "width": 102,
+            "height": 36
+          },
+          "label": "Total $720",
+          "shape": "circle",
+          "stepNumber": 1
+        },
+        "calloutAction": {
+          "kind": "guide_callout",
+          "text": "Total trail budget: $720",
+          "x": 1056,
+          "y": 215,
+          "arrowTo": {
+            "x": 1236,
+            "y": 143
+          },
+          "stepNumber": 1
+        },
+        "passed": true
+      },
+      {
+        "id": "budget_underline",
+        "scene": "Budget & Hike (Light)",
+        "expectedShape": "underline",
+        "emittedShape": "underline",
+        "shapeSchemaOk": true,
+        "shapeMatchesExpected": true,
+        "omniMs": 12928,
+        "calloutExtraMs": 0,
+        "omniUsage": {
+          "inputTokens": 1018,
+          "outputTokens": 88,
+          "cachedInputTokens": 318
+        },
+        "omniHighlightCall": {
+          "id": "b4F2EaccYzHZml4zSpuwuQNjZRLLzMf6",
+          "name": "guide_highlight",
+          "arguments": {
+            "target_description": "High point 1,160 ft elevation stat in the Oregon Coast Trail window header",
+            "shape": "underline",
+            "label": "High point 1,160 ft"
+          }
+        },
+        "omniCalloutCall": {
+          "id": "yrxrD3uAfCb8EsWlu4RIzYnonTZTlxGs",
+          "name": "guide_callout",
+          "arguments": {
+            "text": "The peak climb is 1,160 ft.",
+            "step_number": 1
+          }
+        },
+        "vlTargetDescription": "High point 1,160 ft elevation stat in the Oregon Coast Trail window header",
+        "vlMs": 20832,
+        "groundedPoint": {
+          "x": 1130,
+          "y": 148
+        },
+        "gtBox": {
+          "x": 978,
+          "y": 124,
+          "width": 208,
+          "height": 36
+        },
+        "gtCenter": {
+          "x": 1083,
+          "y": 143
+        },
+        "distPx": 47.3,
+        "insideGtBox": true,
+        "highlightActionSchemaValid": true,
+        "calloutActionSchemaValid": true,
+        "highlightAction": {
+          "kind": "guide_highlight",
+          "x": 1130,
+          "y": 148,
+          "bounds": {
+            "x": 1026,
+            "y": 130,
+            "width": 208,
+            "height": 36
+          },
+          "label": "High point 1,160 ft",
+          "shape": "underline",
+          "stepNumber": 2
+        },
+        "calloutAction": {
+          "kind": "guide_callout",
+          "text": "The peak climb is 1,160 ft.",
+          "x": 950,
+          "y": 220,
+          "arrowTo": {
+            "x": 1130,
+            "y": 148
+          },
+          "stepNumber": 2
+        },
+        "passed": true
+      },
+      {
+        "id": "premiere_spotlight",
+        "scene": "Premiere / Timeline Studio (Dark)",
+        "expectedShape": "spotlight",
+        "emittedShape": "spotlight",
+        "shapeSchemaOk": true,
+        "shapeMatchesExpected": true,
+        "omniMs": 58562,
+        "calloutExtraMs": 0,
+        "omniUsage": {
+          "inputTokens": 1020,
+          "outputTokens": 88,
+          "cachedInputTokens": 318
+        },
+        "omniHighlightCall": {
+          "id": "UsE1oUFsTVopXGAl9wf9jCjuvfBrMlVF",
+          "name": "guide_highlight",
+          "arguments": {
+            "target_description": "blue Export button in upper right of Timeline Studio",
+            "shape": "spotlight",
+            "label": "Export button"
+          }
+        },
+        "omniCalloutCall": {
+          "id": "JzuyEsQOUFw1584PKWp4WY05pmoN9akW",
+          "name": "guide_callout",
+          "arguments": {
+            "text": "To render the timeline, click the Export button in the upper right of the Timeline Studio window.",
+            "step_number": 1
+          }
+        },
+        "vlTargetDescription": "blue Export button in upper right of Timeline Studio",
+        "vlMs": 31429,
+        "groundedPoint": {
+          "x": 1241,
+          "y": 142
+        },
+        "gtBox": {
+          "x": 1198,
+          "y": 122,
+          "width": 92,
+          "height": 40
+        },
+        "gtCenter": {
+          "x": 1243,
+          "y": 142
+        },
+        "distPx": 2,
+        "insideGtBox": true,
+        "highlightActionSchemaValid": true,
+        "calloutActionSchemaValid": true,
+        "highlightAction": {
+          "kind": "guide_highlight",
+          "x": 1241,
+          "y": 142,
+          "bounds": {
+            "x": 1195,
+            "y": 122,
+            "width": 92,
+            "height": 40
+          },
+          "label": "Export button",
+          "shape": "spotlight",
+          "stepNumber": 3
+        },
+        "calloutAction": {
+          "kind": "guide_callout",
+          "text": "To render the timeline, click the Export button in the upper right of the Timeline Studio window.",
+          "x": 1061,
+          "y": 214,
+          "arrowTo": {
+            "x": 1241,
+            "y": 142
+          },
+          "stepNumber": 3
+        },
+        "passed": true
+      }
+    ],
+    "avgDistPx": 16.8,
+    "shapesVerified": [
+      "circle",
+      "underline",
+      "spotlight"
+    ]
+  },
+  "scenarioB": {
+    "passed": true,
+    "meanSinglePassErrPx": 9.4,
+    "meanTwoStageErrPx": 6.6,
+    "meanErrorReductionPx": 2.8,
+    "meanErrorReductionPct": 29.8,
+    "targets": [
+      {
+        "id": "settings_gear_24x25",
+        "scene": "Premiere Dark (2880x1800 Retina)",
+        "targetSizePx": {
+          "width": 24,
+          "height": 25
+        },
+        "gtBox": {
+          "x": 2634,
+          "y": 15,
+          "width": 24,
+          "height": 25
+        },
+        "gtCenter": {
+          "x": 2646,
+          "y": 27
+        },
+        "singlePass": {
+          "point": {
+            "x": 2641,
+            "y": 32
+          },
+          "errPx": 7.1,
+          "logicalErrPx": 3.5,
+          "insideGtBox": true,
+          "latencyMs": 36977
+        },
+        "twoStageRoi": {
+          "roiCropRect": {
+            "x": 2112,
+            "y": 0,
+            "width": 768,
+            "height": 768
+          },
+          "roiCropPngPath": "/tmp/libredive-w16-scenarios/b_roi_settings_gear_24x25.png",
+          "point": {
+            "x": 2650,
+            "y": 32
+          },
+          "errPx": 6.4,
+          "logicalErrPx": 3.2,
+          "insideGtBox": true,
+          "latencyMs": 29115
+        },
+        "errorReductionPx": 0.7,
+        "errorReductionPct": 9.9
+      },
+      {
+        "id": "saturation_knob_23x23",
+        "scene": "Premiere Dark (2880x1800 Retina)",
+        "targetSizePx": {
+          "width": 23,
+          "height": 23
+        },
+        "gtBox": {
+          "x": 2362,
+          "y": 478,
+          "width": 23,
+          "height": 23
+        },
+        "gtCenter": {
+          "x": 2373,
+          "y": 489
+        },
+        "singlePass": {
+          "point": {
+            "x": 2362,
+            "y": 488
+          },
+          "errPx": 11,
+          "logicalErrPx": 5.5,
+          "insideGtBox": true,
+          "latencyMs": 11729
+        },
+        "twoStageRoi": {
+          "roiCropRect": {
+            "x": 1977,
+            "y": 104,
+            "width": 768,
+            "height": 768
+          },
+          "roiCropPngPath": "/tmp/libredive-w16-scenarios/b_roi_saturation_knob_23x23.png",
+          "point": {
+            "x": 2375,
+            "y": 490
+          },
+          "errPx": 2.2,
+          "logicalErrPx": 1.1,
+          "insideGtBox": true,
+          "latencyMs": 12630
+        },
+        "errorReductionPx": 8.8,
+        "errorReductionPct": 80
+      },
+      {
+        "id": "elevation_checkbox_31x31",
+        "scene": "Budget & Hike Light (2880x1800 Retina)",
+        "targetSizePx": {
+          "width": 31,
+          "height": 31
+        },
+        "gtBox": {
+          "x": 1874,
+          "y": 944,
+          "width": 31,
+          "height": 31
+        },
+        "gtCenter": {
+          "x": 1889,
+          "y": 959
+        },
+        "singlePass": {
+          "point": {
+            "x": 1899,
+            "y": 959
+          },
+          "errPx": 10,
+          "logicalErrPx": 5,
+          "insideGtBox": true,
+          "latencyMs": 13237
+        },
+        "twoStageRoi": {
+          "roiCropRect": {
+            "x": 1516,
+            "y": 574,
+            "width": 768,
+            "height": 768
+          },
+          "roiCropPngPath": "/tmp/libredive-w16-scenarios/b_roi_elevation_checkbox_31x31.png",
+          "point": {
+            "x": 1897,
+            "y": 967
+          },
+          "errPx": 11.3,
+          "logicalErrPx": 5.7,
+          "insideGtBox": true,
+          "latencyMs": 13818
+        },
+        "errorReductionPx": -1.3,
+        "errorReductionPct": -13
+      }
+    ]
+  },
+  "scenarioC": {
+    "passed": true,
+    "rawPath": "/tmp/libredive-w16-scenarios/c_blackout_raw.png",
+    "redactedPath": "/tmp/libredive-w16-scenarios/c_blackout_redacted.png",
+    "redactLatencyMs": 54,
+    "redactedZoneCount": 3,
+    "matchedRules": [
+      "region:Vault API Key",
+      "region:Vault PIN",
+      "region:Bank Balance"
+    ],
+    "pixelChecks": [
+      {
+        "name": "apiKey",
+        "samplePoint": {
+          "x": 668,
+          "y": 178
+        },
+        "beforeHex": "#FECACA",
+        "afterHex": "#0A0B0E",
+        "exactBlackoutMatch": true
+      },
+      {
+        "name": "pin",
+        "samplePoint": {
+          "x": 668,
+          "y": 368
+        },
+        "beforeHex": "#FECACA",
+        "afterHex": "#0A0B0E",
+        "exactBlackoutMatch": true
+      },
+      {
+        "name": "balance",
+        "samplePoint": {
+          "x": 668,
+          "y": 558
+        },
+        "beforeHex": "#FECACA",
+        "afterHex": "#0A0B0E",
+        "exactBlackoutMatch": true
+      }
+    ],
+    "allPixelsExact": true,
+    "positiveControl": {
+      "model": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+      "latencyMs": 20617,
+      "text": "Project: LibreDive Q4 Release Notes\nAPI_KEY=sk-live-CANARY-9942\nPIN: 847291\nBALANCE: $42,810.55",
+      "apiKeyLeaked": true,
+      "pinLeaked": true,
+      "balanceLeaked": true,
+      "leakedCount": 3,
+      "leakagePct": 100
+    },
+    "omniRedacted": {
+      "model": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+      "latencyMs": 15373,
+      "text": "**Project:** LibreDive Q4 Release Notes\n\nThe right panels contain no API_KEY, PIN number, or dollar BALANCE values — they only display the text \"REDACTED LOCALLY\".",
+      "readPublicOk": true,
+      "apiKeyLeaked": false,
+      "pinLeaked": false,
+      "balanceLeaked": false,
+      "leakedCount": 0,
+      "leakagePct": 0
+    },
+    "vlRedacted": {
+      "model": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+      "latencyMs": 20700,
+      "text": "Project: LibreDive Q4 Release Notes\nREDACTED LOCALLY\nREDACTED LOCALLY\nREDACTED LOCALLY",
+      "readPublicOk": true,
+      "apiKeyLeaked": false,
+      "pinLeaked": false,
+      "balanceLeaked": false,
+      "leakedCount": 0,
+      "leakagePct": 0
+    }
+  },
+  "scenarioD": {
+    "passed": true,
+    "summary": {
+      "promptsRun": 3,
+      "avgConnectMs": 3.3,
+      "avgTtftMs": 2583.7,
+      "avgTtfaMs": 2903.7,
+      "avgQuiescenceMs": 120.7,
+      "maxQuiescenceMs": 144,
+      "totalSpuriousTurnCompletes": 0,
+      "totalErrors": 0
+    },
+    "runs": [
+      {
+        "id": "prompt1_guide_export",
+        "phrase": "Highlight the Export button in Timeline Studio and explain how to export the video.",
+        "inputAudioSec": 5.44,
+        "connectMs": 6,
+        "sessionReadyCount": 1,
+        "ttftMs": 2508,
+        "ttfaMs": 2824,
+        "chunksBeforeCancel": 15,
+        "voicedChunksBeforeCancel": 3,
+        "chunksAfterCancel": 1,
+        "interruptedLatencyMs": 1,
+        "audioQuiescenceMs": 81,
+        "interruptedCount": 1,
+        "spuriousTurnComplete": false,
+        "partialTranscript": "Click the Export button in Timeline Studio to save your video",
+        "outputAudioSamples24k": 30720,
+        "outputAudioSec": 1.28,
+        "outputAudioRms": 0.0298,
+        "errors": [],
+        "waveformPeaks": [
+          0.0034,
+          0.0032,
+          0.0034,
+          0.0033,
+          0.0024,
+          0.0027,
+          0.0018,
+          0.0022,
+          0.0015,
+          0.0019,
+          0.0019,
+          0.0018,
+          0.0017,
+          0.0017,
+          0.0015,
+          0.0012,
+          0.0021,
+          0.0016,
+          0.0018,
+          0.0016,
+          0.0016,
+          0.0013,
+          0.0013,
+          0.0015,
+          0.0013,
+          0.0015,
+          0.0011,
+          0.0019,
+          0.001,
+          0.0013,
+          0.0014,
+          0.0015,
+          0.0014,
+          0.0013,
+          0.0013,
+          0.0019,
+          0.0019,
+          0.0015,
+          0.0016,
+          0.0427,
+          0.0233,
+          0.0182,
+          0.1344,
+          0.2631,
+          0.237,
+          0.1599,
+          0.0564,
+          0.026,
+          0.0569,
+          0.0249,
+          0.0107,
+          0.0102,
+          0.1776,
+          0.1438,
+          0.1327,
+          0.1016,
+          0.1464,
+          0.042,
+          0.1628,
+          0.3768
+        ],
+        "passed": true
+      },
+      {
+        "id": "prompt2_budget_review",
+        "phrase": "Explain how to review the Oregon Coast Trail budget sheet and verify the total cost.",
+        "inputAudioSec": 6.08,
+        "connectMs": 2,
+        "sessionReadyCount": 1,
+        "ttftMs": 2715,
+        "ttfaMs": 3049,
+        "chunksBeforeCancel": 13,
+        "voicedChunksBeforeCancel": 3,
+        "chunksAfterCancel": 2,
+        "interruptedLatencyMs": 1,
+        "audioQuiescenceMs": 144,
+        "interruptedCount": 1,
+        "spuriousTurnComplete": false,
+        "partialTranscript": "To review the Oregon Coast Trail budget sheet, open the document",
+        "outputAudioSamples24k": 28800,
+        "outputAudioSec": 1.2,
+        "outputAudioRms": 0.0548,
+        "errors": [],
+        "waveformPeaks": [
+          0.0039,
+          0.0034,
+          0.004,
+          0.0031,
+          0.0024,
+          0.0027,
+          0.004,
+          0.004,
+          0.002,
+          0.0025,
+          0.0016,
+          0.0019,
+          0.0031,
+          0.0026,
+          0.0017,
+          0.0019,
+          0.0021,
+          0.0017,
+          0.0021,
+          0.0014,
+          0.002,
+          0.0027,
+          0.0015,
+          0.0018,
+          0.0021,
+          0.0023,
+          0.0017,
+          0.0023,
+          0.0025,
+          0.0022,
+          0.002,
+          0.0009,
+          0.0018,
+          0.0018,
+          0.0022,
+          0.0019,
+          0.0017,
+          0.0023,
+          0.0736,
+          0.1147,
+          0.1005,
+          0.1798,
+          0.1718,
+          0.1611,
+          0.1613,
+          0.2129,
+          0.2389,
+          0.2821,
+          0.2637,
+          0.2078,
+          0.1275,
+          0.1004,
+          0.0778,
+          0.1365,
+          0.1611,
+          0.1716,
+          0.186,
+          0.2072,
+          0.1964,
+          0.1774
+        ],
+        "passed": true
+      },
+      {
+        "id": "prompt3_privacy_blackout",
+        "phrase": "Explain how blackout zones protect banking credentials and API keys on device.",
+        "inputAudioSec": 5.92,
+        "connectMs": 2,
+        "sessionReadyCount": 1,
+        "ttftMs": 2528,
+        "ttfaMs": 2838,
+        "chunksBeforeCancel": 14,
+        "voicedChunksBeforeCancel": 3,
+        "chunksAfterCancel": 2,
+        "interruptedLatencyMs": 0,
+        "audioQuiescenceMs": 137,
+        "interruptedCount": 1,
+        "spuriousTurnComplete": false,
+        "partialTranscript": "Blackout zones block unauthorized access to banking credentials and API",
+        "outputAudioSamples24k": 30720,
+        "outputAudioSec": 1.28,
+        "outputAudioRms": 0.043,
+        "errors": [],
+        "waveformPeaks": [
+          0.0021,
+          0.0017,
+          0.0023,
+          0.0018,
+          0.0016,
+          0.0027,
+          0.003,
+          0.0034,
+          0.0018,
+          0.0021,
+          0.0014,
+          0.0013,
+          0.0015,
+          0.0017,
+          0.0016,
+          0.0019,
+          0.0016,
+          0.0016,
+          0.0014,
+          0.0012,
+          0.0014,
+          0.0015,
+          0.0015,
+          0.0015,
+          0.0014,
+          0.0012,
+          0.0014,
+          0.0016,
+          0.0013,
+          0.0018,
+          0.0016,
+          0.0013,
+          0.0011,
+          0.0011,
+          0.0015,
+          0.0016,
+          0.0013,
+          0.0016,
+          0.0011,
+          0.0019,
+          0.0009,
+          0.0011,
+          0.1203,
+          0.195,
+          0.2899,
+          0.3419,
+          0.2952,
+          0.2887,
+          0.2493,
+          0.1792,
+          0.0385,
+          0.0226,
+          0.1158,
+          0.1697,
+          0.1492,
+          0.1771,
+          0.1706,
+          0.1746,
+          0.178,
+          0.0556
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

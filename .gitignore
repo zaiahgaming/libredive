@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+release/
+*.tsbuildinfo
+
+# Logs & caches
+*.log
+npm-debug.log*
+.vite/
+.turbo/
+.cache/
+coverage/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Local models & binaries
+*.gguf
+*.onnx
+*.bin
+*.safetensors
+models/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Test artifacts
+playwright-report/
+test-results/
+/tmp/

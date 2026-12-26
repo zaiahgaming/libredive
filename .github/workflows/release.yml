@@ -1,0 +1,147 @@
+name: LibreDive Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-desktop:
+    name: Package Desktop (${{ matrix.os_label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            os_label: macOS (Universal DMG & ZIP)
+            pack_script: pack:mac
+            artifact_name: desktop-macos
+          - os: windows-latest
+            os_label: Windows (NSIS & Portable)
+            pack_script: pack:win
+            artifact_name: desktop-windows
+          - os: ubuntu-24.04
+            os_label: Linux (AppImage & DEB)
+            pack_script: pack:linux
+            artifact_name: desktop-linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Linux packaging libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm libopenjp2-tools
+
+      - name: Install npm workspace dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Electron runtime binary is present
+        shell: bash
+        run: |
+          if [ -f node_modules/electron/install.js ] && [ ! -f node_modules/electron/path.txt ]; then
+            node node_modules/electron/install.js
+          fi
+
+      - name: Build all 13 monorepo workspaces
+        run: npm run build
+
+      - name: Package Electron desktop installer (${{ matrix.os_label }})
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install --no-save electron-builder
+          npm run ${{ matrix.pack_script }} --workspace=@libredive/desktop
+
+      - name: Upload packaged desktop artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+          if-no-files-found: error
+
+  build-extension:
+    name: Package Chrome MV3 Companion Extension (.zip)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies & build reproducible Chrome MV3 zip
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:extension
+          node apps/chrome-extension/scripts/pack-zip.mjs
+
+      - name: Copy versioned Chrome extension archive
+        shell: bash
+        run: |
+          RELEASE_TAG="${{ inputs.tag || github.ref_name }}"
+          mkdir -p release-ext
+          cp apps/chrome-extension/release/libredive-chrome-extension-mv3.zip \
+            "release-ext/libredive-chrome-extension-${RELEASE_TAG}.zip"
+          ls -lh release-ext/
+
+      - name: Upload Chrome extension archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension-zip
+          path: release-ext/*.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-desktop, build-extension]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        run: |
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: "LibreDive ${{ inputs.tag || github.ref_name }}"
+          generate_release_notes: true
+          files: release-assets/*

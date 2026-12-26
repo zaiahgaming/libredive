@@ -1,0 +1,347 @@
+{
+  "timestamp": "2026-12-26T10:44:45.870Z",
+  "daemonUrl": "http://127.0.0.1:43193",
+  "sandboxUrl": "http://127.0.0.1:43194",
+  "closedStdinDaemonCheck": {
+    "survivedClosedStdin": true,
+    "exitedEarly": false,
+    "exitCode": null
+  },
+  "daemonLogs": [
+    "[libredive-core] Wired daemon listening on http://127.0.0.1:43193 (WS: ws://127.0.0.1:43193/ws, authRequired: true, tokenFile: /home/antigravity/.libredive/daemon-token, driver: sandbox, preset: free-local-lfm3-omni, providers: 29, toolServers: 2, demoMcp: true, demoFallback: true)"
+  ],
+  "playwright": {
+    "journeys": {
+      "H_onboarding_a11y_keyboard": {
+        "checks": {
+          "onboarding_is_true_modal": true,
+          "onboarding_step1_visible": true,
+          "onboarding_step2_and_vad_visible": true,
+          "onboarding_step3_and_starters_visible": true,
+          "onboarding_back_navigation": true,
+          "onboarding_closes_cleanly": true,
+          "a11y_live_regions_mounted": true,
+          "a11y_polite_announced_activity": true,
+          "a11y_assertive_announced_safety": true,
+          "settings_has_5_tabs": true,
+          "settings_arrow_key_tab_navigation": true
+        },
+        "notes": [],
+        "details": {
+          "step1_info": {
+            "isModal": true,
+            "step1Visible": true,
+            "engineCards": 4
+          },
+          "starter_count": 3,
+          "a11y": {
+            "announcer_dom": {
+              "hasPolite": true,
+              "hasAssertive": true,
+              "initialPolite": "Skydive ready. Type a command or start voice. Action: Drag Vibrance slider → +58.",
+              "initialAssertive": ""
+            },
+            "polite_samples": [
+              "Skydive acting on screen. Current task: Overlay hike profile. Action: Drag Vibrance slider → +58.",
+              "Skydive acting on screen. Current task: Overlay hike profile. Action: Overlay 5-day elevation bands, callout arrow, and checklist in Guide Mode. Guide callout: Day 3 crosses Oswald West Ridge (1,160 ft). Split into 2 shorter days or boost campsite budget.",
+              "Skydive processing your request. Action: Drag Vibrance slider → +58.",
+              "Skydive ready. Type a command or start voice. Current task: Overlay hike profile. Action: Overlay 5-day elevation bands, callout arrow, and checklist in Guide Mode. Guide callout: Day 3 crosses Oswald West Ridge (1,160 ft). Split into 2 shorter days or boost campsite budget."
+            ],
+            "assertive_confirm": "Safety confirmation required (high risk): Confirm: Send Email. Send email \"Re: Oregon Coast Trail — June hike\" to leah@oregoncoast.org"
+          },
+          "arrow_nav": {
+            "tab_count": 5,
+            "after_right1": {
+              "label": "Models & Providers",
+              "hasProvidersPanel": true
+            },
+            "after_right2": {
+              "label": "Safety & Privacy",
+              "hasSafetyPanel": true
+            },
+            "after_left": {
+              "label": "Models & Providers",
+              "hasProvidersPanel": true
+            }
+          }
+        },
+        "screenshot_onboarding": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/wave5_onboarding_wizard.png",
+        "passed": true
+      },
+      "I_timeline_routines_tools_ui": {
+        "checks": {
+          "timeline_drawer_visible": true,
+          "timeline_waterfall_steps_rendered": true,
+          "timeline_undo_button_present": true,
+          "routines_tab_rendered": true,
+          "tools_tab_shell_fastpath_rendered": true,
+          "settings_tab5_tools_visible": true,
+          "settings_tab5_mcp_servers_listed": true,
+          "settings_tab5_add_mcp_form_visible": true,
+          "settings_tab5_ui_add_mcp_works": true,
+          "settings_tab5_ui_remove_mcp_works": true
+        },
+        "notes": [],
+        "details": {
+          "drawer": {
+            "init": {
+              "drawerVisible": true,
+              "timelineSteps": 0,
+              "routines": 4,
+              "tabs": [
+                "Routines",
+                "Timeline",
+                "Tools & MCP"
+              ]
+            },
+            "timeline_steps": 2,
+            "routines_count": 4,
+            "undo_btn_visible": true,
+            "shell_card_visible": true
+          },
+          "settings_tools": {
+            "mcp_before": 1,
+            "mcp_after_add": 2,
+            "mcp_after_remove": 1,
+            "form_input_count": 2
+          }
+        },
+        "screenshot_timeline": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/wave5_timeline_drawer.png",
+        "screenshot_settings_tools": "/home/antigravity/skydive-alt/libredive/qa/e2e/artifacts/wave5_settings_tools.png",
+        "passed": true
+      }
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "zero_console_errors": true,
+    "zero_page_errors": true
+  },
+  "daemonWave5Apis": {
+    "checks": {
+      "unauth_health_minimal": true,
+      "unauth_api_state_401": true,
+      "unauth_routines_401": true,
+      "unauth_tools_401": true,
+      "unauth_ws_401": true,
+      "routines_builtin_listed": true,
+      "routine_create_201": true,
+      "routine_run_200": true,
+      "routine_delete_200": true,
+      "timeline_recorded_steps": true,
+      "timeline_undo_200": true,
+      "demo_mcp_tools_discovered": true,
+      "live_stdio_mcp_calculate_84": true,
+      "shell_rm_rf_403": true,
+      "shell_rm_split_403": true,
+      "shell_base64_pipe_403": true,
+      "fs_read_path_traversal_blocked": true,
+      "runtime_mcp_register_safety_deny_403": true,
+      "runtime_mcp_register_201": true,
+      "runtime_mcp_visible_in_list": true,
+      "runtime_mcp_tool_executes_42": true,
+      "runtime_mcp_delete_200": true,
+      "runtime_mcp_gone_after_delete": true
+    },
+    "details": {
+      "routineRun": {
+        "ok": true,
+        "routineId": "qa-e2e-routine",
+        "routineName": "QA E2E Test Routine",
+        "mode": "act",
+        "actionsExecuted": 2,
+        "actionsBlocked": 0,
+        "aborted": false,
+        "summary": "Clicked [2] \"Export PNG\"; Waited 0.05s"
+      },
+      "timelineSummary": {
+        "totalSteps": 2,
+        "executedCount": 2,
+        "blockedCount": 0,
+        "deniedCount": 0,
+        "undoneCount": 0,
+        "totalCostUsd": 0,
+        "avgLatencyMs": 92,
+        "zeroCostSteps": 2
+      },
+      "timelineUndo": {
+        "ok": true,
+        "undoneEntry": {
+          "id": "tl-f409bdbe",
+          "seq": 1,
+          "timestampMs": 1798281855500,
+          "taskTitle": "QA E2E Test Routine",
+          "routineId": "qa-e2e-routine",
+          "action": {
+            "kind": "click",
+            "button": "left",
+            "clicks": 1,
+            "x": 320,
+            "y": 240,
+            "targetDescription": "QA Target Button"
+          },
+          "mode": "act",
+          "status": "undone",
+          "providerLabel": "llama-cpp-local",
+          "modelId": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+          "latency": {
+            "vadMs": 0,
+            "prefillMs": 0,
+            "modelMs": 0,
+            "groundMs": 0,
+            "execMs": 133,
+            "totalMs": 133
+          },
+          "estimatedCostUsd": 0,
+          "safety": {
+            "verdict": "allow",
+            "riskLevel": "low",
+            "matchedRule": "allowed"
+          },
+          "undo": {
+            "supported": true,
+            "kind": "hotkey",
+            "description": "Undo click via OS Undo shortcut",
+            "undoneAtMs": 1798281855569
+          },
+          "appName": "Chromium",
+          "summary": "Clicked [2] \"Export PNG\""
+        }
+      },
+      "discoveredTools": [
+        "shell_exec",
+        "fs_read",
+        "fs_write",
+        "fs_list",
+        "fs_search",
+        "clipboard_read",
+        "clipboard_write",
+        "http_fetch_safe",
+        "mcp__demo__get_system_info",
+        "mcp__demo__search_notes",
+        "mcp__demo__calculate_expression"
+      ],
+      "mcpCalcResult": {
+        "ok": true,
+        "toolName": "mcp__demo__calculate_expression",
+        "serverId": "demo",
+        "output": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"expression\":\"(19 + 23) * 2\",\"value\":84}"
+            }
+          ],
+          "structuredContent": {
+            "expression": "(19 + 23) * 2",
+            "value": 84
+          }
+        },
+        "latencyMs": 2,
+        "matchedRule": "allowed",
+        "safetyVerdict": "allow"
+      },
+      "safetyToolBlocks": {
+        "shell_rm_rf_403": {
+          "status": 403,
+          "blockedBySafety": true,
+          "error": "Tool execution denied by user"
+        },
+        "shell_rm_split_403": {
+          "status": 403,
+          "blockedBySafety": true,
+          "error": "Tool execution denied by user"
+        },
+        "shell_base64_pipe_403": {
+          "status": 403,
+          "blockedBySafety": true,
+          "error": "Tool execution denied by user"
+        }
+      },
+      "fsJail": {
+        "status": 400,
+        "ok": false,
+        "error": "Path traversal denied: \"../../../../etc/passwd\" escapes workspace root \"/home/antigravity/skydive-alt/libredive\" (lexical path escape)"
+      },
+      "runtimeMcp": {
+        "deniedStatus": 403,
+        "addSrvStatus": 201,
+        "rtCallBody": {
+          "ok": true,
+          "toolName": "mcp__qa-runtime-mcp__calculate_expression",
+          "serverId": "qa-runtime-mcp",
+          "output": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"expression\":\"6 * 7\",\"value\":42}"
+              }
+            ],
+            "structuredContent": {
+              "expression": "6 * 7",
+              "value": 42
+            }
+          },
+          "latencyMs": 1,
+          "matchedRule": "allowed",
+          "safetyVerdict": "allow"
+        },
+        "delSrvBody": {
+          "ok": true,
+          "id": "qa-runtime-mcp",
+          "removed": true
+        }
+      }
+    },
+    "passed": true
+  },
+  "audioSfxAndBargeIn": {
+    "sfxCount": 7,
+    "allSfxOk": true,
+    "sfxResults": {
+      "listenStart": {
+        "samples": 12349,
+        "peak": 0.22,
+        "ok": true
+      },
+      "listenStop": {
+        "samples": 11025,
+        "peak": 0.2,
+        "ok": true
+      },
+      "cloudBudSubmit": {
+        "samples": 12349,
+        "peak": 0.21,
+        "ok": true
+      },
+      "actionClick": {
+        "samples": 971,
+        "peak": 0.18,
+        "ok": true
+      },
+      "guideCallout": {
+        "samples": 10584,
+        "peak": 0.21,
+        "ok": true
+      },
+      "safetyConfirm": {
+        "samples": 14995,
+        "peak": 0.23,
+        "ok": true
+      },
+      "emergencyStop": {
+        "samples": 7938,
+        "peak": 0.235,
+        "ok": true
+      }
+    },
+    "bargeInElapsedMs": 0.201,
+    "bargeResult": {
+      "flushedSources": 3,
+      "fadeMs": 3,
+      "elapsedMs": 0.07063199999998915
+    },
+    "bargeInUnder5ms": true,
+    "passed": true
+  },
+  "passed": true
+}

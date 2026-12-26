@@ -1,0 +1,186 @@
+{
+  "timestamp": "2026-12-26T09:30:05.136Z",
+  "allPassed": true,
+  "daemonPort": 43197,
+  "modelsBootMs": 13366,
+  "memory": {
+    "omni": {
+      "pid": 424480,
+      "rssMiB": 2233.6,
+      "peakRssMiB": 2267.6
+    },
+    "vl": {
+      "pid": 424570,
+      "rssMiB": 2189.1,
+      "peakRssMiB": 2233.3
+    },
+    "combinedPeakRssMiB": 4500.9
+  },
+  "security": {
+    "passed": true,
+    "cmdlineClean": true,
+    "tokenFileMode": "0600",
+    "unauthStatus": 401,
+    "unauthDiscover": 401,
+    "unauthAutoApply": 401,
+    "daemonLogsLeaksCount": 0
+  },
+  "cliDiscover": {
+    "passed": true,
+    "cliDurationMs": 176,
+    "reportDurationMs": 31,
+    "source": "daemon",
+    "omniRuntime": {
+      "providerId": "llama-cpp-local",
+      "kind": "llama-cpp",
+      "ok": true,
+      "latencyMs": 29,
+      "modelsCount": 1,
+      "checkedAtMs": 1798277399058
+    },
+    "vlRuntime": {
+      "providerId": "llama-cpp-vl",
+      "kind": "llama-cpp",
+      "ok": true,
+      "latencyMs": 25,
+      "modelsCount": 1,
+      "checkedAtMs": 1798277399060
+    },
+    "omniModelId": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+    "vlModelId": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+    "configuredCloudCount": 2,
+    "recommendedPreset": {
+      "presetId": "free-local-lfm3-omni",
+      "title": "LFM3-Omni + LFM3-VL Local Cascade ($0/mo)",
+      "isDualLocalCascade": true,
+      "estimatedMonthlyCostUsd": 0,
+      "reason": "Both :9931 (LFM3-Omni-2B voice/omni) and :9932 (LFM3-VL-2B visual grounder) are live locally — 100% private 2-Model Local Cascade."
+    },
+    "routingChainTop3": [
+      {
+        "rank": 1,
+        "providerId": "llama-cpp-local",
+        "kind": "llama-cpp",
+        "model": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M",
+        "role": "omni",
+        "source": "local-live",
+        "isFree": true,
+        "estimatedMonthlyCostUsd": 0,
+        "reason": "Live local llama.cpp LFM3-Omni-2B (16 kHz voice in / 24 kHz speech out + vision)"
+      },
+      {
+        "rank": 2,
+        "providerId": "llama-cpp-vl",
+        "kind": "llama-cpp",
+        "model": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+        "role": "grounder",
+        "source": "local-live",
+        "isFree": true,
+        "estimatedMonthlyCostUsd": 0,
+        "reason": "Live local companion LFM3-VL-2B (:9932) precision visual grounder"
+      },
+      {
+        "rank": 3,
+        "providerId": "groq",
+        "kind": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "role": "planner",
+        "source": "cloud-env",
+        "isFree": true,
+        "estimatedMonthlyCostUsd": 0,
+        "reason": "Groq LPU (450-1000 tok/s Free Tier) configured via GROQ_API_KEY ($0 free tier)"
+      }
+    ],
+    "leaksCount": 0
+  },
+  "cliProvidersTest": {
+    "passed": true,
+    "cliDurationMs": 165,
+    "vlCliDurationMs": 141,
+    "vlIncludedInAllLocal": false,
+    "totalProbed": 9,
+    "reachableCount": 1,
+    "omniProbe": {
+      "providerId": "llama-cpp-local",
+      "kind": "llama-cpp",
+      "label": "llama.cpp (LFM3-Omni-2B)",
+      "ok": true,
+      "source": "daemon",
+      "latencyMs": 7,
+      "modelsCount": 1,
+      "discoveredModels": [
+        "LiquidAI/LFM3-Omni-2B-GGUF:Q4_K_M"
+      ],
+      "capabilities": {
+        "vision": true,
+        "voice": true,
+        "tools": true,
+        "local": true
+      },
+      "endpoint": "http://127.0.0.1:9931/v1"
+    },
+    "vlProbe": {
+      "providerId": "llama-cpp-vl",
+      "kind": "llama-cpp",
+      "label": "llama.cpp (LFM3-VL-2B Grounder)",
+      "ok": true,
+      "source": "daemon",
+      "latencyMs": 1,
+      "modelsCount": 1,
+      "discoveredModels": [
+        "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+      ],
+      "capabilities": {
+        "vision": true,
+        "voice": false,
+        "tools": true,
+        "local": true
+      },
+      "endpoint": "http://127.0.0.1:9932/v1"
+    },
+    "omniLiveTtft": {
+      "ttftMs": 2125,
+      "totalMs": 2540,
+      "text": "OK."
+    },
+    "vlLiveTtft": {
+      "ttftMs": 2915,
+      "totalMs": 3051,
+      "text": "OK."
+    },
+    "leaksCount": 0
+  },
+  "cliInitAuto": {
+    "passed": true,
+    "cliDurationMs": 144,
+    "configMode": "0600",
+    "preset": "free-local-lfm3-omni",
+    "recommendedPresetTitle": "LFM3-Omni + LFM3-VL Local Cascade ($0/mo)",
+    "isDualLocalCascade": true,
+    "routingChainCount": 4,
+    "stdoutLeaksCount": 0,
+    "fileLeaksCount": 0
+  },
+  "daemonAutoApplyAndStatus": {
+    "passed": true,
+    "autoApplyHttpStatus": 200,
+    "autoApplyMs": 12,
+    "appliedPresetId": "free-local-lfm3-omni",
+    "isDualLocalCascade": true,
+    "activeGrounderProvider": "llama-cpp-vl",
+    "activeGrounderModel": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0",
+    "statusHttpStatus": 200,
+    "statusMs": 4,
+    "statusSummary": {
+      "ok": true,
+      "mode": "auto",
+      "providerCount": 30,
+      "activePreset": null,
+      "driver": "sandbox",
+      "grounderProviderId": "llama-cpp-vl",
+      "grounderModel": "LiquidAI/LFM3-VL-2B-GGUF:QAD-Q4_0"
+    },
+    "applyLeaksCount": 0,
+    "statusLeaksCount": 0
+  }
+}

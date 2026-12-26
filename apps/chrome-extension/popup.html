@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LibreDive Browser Bridge</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="shell" aria-label="LibreDive Browser Bridge">
+    <!-- Header with official Skydive 6-Lobed Cloud + Pointer Orb -->
+    <header class="header">
+      <div class="brand">
+        <div class="orb" aria-hidden="true">
+          <svg viewBox="107 108 809 809" width="32" height="32" class="orb-svg">
+            <defs>
+              <linearGradient id="skydiveCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#58D9FB" />
+                <stop offset="45%" stop-color="#0088F0" />
+                <stop offset="100%" stop-color="#265CFF" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#skydiveCloudGrad)"
+              fill-rule="evenodd"
+              d="M 603.735230 168.269149 C 672.363228 149.957148 748.612213 167.718147 802.444214 221.551147 C 856.279213 275.387146 874.038258 351.640144 855.726258 420.262146 L 855.726227 420.270050 C 905.904228 470.543049 928.643240 545.455070 908.939240 618.997070 C 889.237240 692.535072 832.083229 746.043070 763.494232 764.497070 L 763.494385 764.497162 C 745.042385 833.084160 691.538338 890.238155 617.996338 909.940155 C 544.460335 929.644155 469.542359 906.897155 419.266358 856.729156 L 419.266205 856.729126 C 350.638207 875.041126 274.389210 857.280098 220.555210 803.449096 C 166.722210 749.613098 148.959221 673.358146 167.272221 604.736145 L 167.272175 604.736114 C 117.097176 554.459114 94.357271 479.549080 114.060171 406.007080 C 133.763170 332.469078 190.920181 278.961080 259.506180 260.507080 L 259.506180 260.507110 C 277.959179 191.922111 331.461174 134.765120 405.005173 115.062121 C 478.547173 95.354721 553.457169 118.099125 603.735169 168.269123 L 603.735230 168.269149 Z M376.9266 449.1719A61.7136 61.7136 0 0 1 456.2294 372.9819L628.8486 432.9067A61.7136 61.7136 0 0 1 628.9554 549.4705L581.6157 566.0018Q568.2635 570.6644 564.6983 584.3506L552.0582 632.8744A61.7136 61.7136 0 0 1 433.2738 635.2071Z"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">LibreDive</h1>
+          <p class="subtitle">Browser DOM Bridge</p>
+        </div>
+      </div>
+
+      <button
+        id="status-pill"
+        type="button"
+        class="status-pill status-disconnected"
+        title="Click to reconnect to LibreDive daemon"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Disconnected</span>
+      </button>
+    </header>
+
+    <!-- Active Tab Grounding + One-Click Context Push -->
+    <section class="glass-card" aria-label="Active Tab Grounding">
+      <div class="card-row">
+        <span class="card-label">Active Tab Grounding</span>
+        <button id="scan-btn" type="button" class="mini-btn">Scan Page</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <span id="element-count" class="metric-value">0</span>
+          <span class="metric-label">Elements</span>
+        </div>
+        <div class="metric">
+          <span id="redacted-count" class="metric-value">0</span>
+          <span class="metric-label">Redacted</span>
+        </div>
+        <div class="metric">
+          <span id="latency-ms" class="metric-value">—</span>
+          <span class="metric-label">Ground Time</span>
+        </div>
+      </div>
+
+      <p id="tab-domain-note" class="domain-note">Ready to scan active tab</p>
+
+      <button id="push-snapshot-btn" type="button" class="push-btn">
+        Push Page Snapshot to LibreDive
+      </button>
+      <p id="push-feedback" class="push-feedback tone-idle">
+        Ready to push sanitized DOM &amp; blackout rects to LibreDive
+      </p>
+    </section>
+
+    <!-- Privacy Auto-Blackout Domain Controls -->
+    <section class="glass-card privacy-card" aria-label="Privacy Auto-Blackout Controls">
+      <div class="privacy-row">
+        <div class="privacy-copy">
+          <div class="privacy-heading">
+            <span class="privacy-title">Privacy Auto-Blackout</span>
+            <span id="blackout-rule-count" class="rule-pill">0 rules</span>
+          </div>
+          <span class="privacy-desc">Auto-masks passwords, cards &amp; selected domains</span>
+        </div>
+        <label class="switch" aria-label="Toggle Privacy Shield">
+          <input id="privacy-toggle" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="category-row" role="group" aria-label="Sensitive Domain Categories">
+        <button
+          id="cat-banking"
+          type="button"
+          class="cat-chip active"
+          data-category="banking"
+          aria-pressed="true"
+        >
+          Banking
+        </button>
+        <button
+          id="cat-passwords"
+          type="button"
+          class="cat-chip active"
+          data-category="passwordManagers"
+          aria-pressed="true"
+        >
+          Password Managers
+        </button>
+        <button
+          id="cat-auth"
+          type="button"
+          class="cat-chip active"
+          data-category="authOAuth"
+          aria-pressed="true"
+        >
+          Auth / OAuth
+        </button>
+      </div>
+
+      <div class="custom-domain-row">
+        <input
+          id="custom-domain-input"
+          type="text"
+          class="token-input"
+          placeholder="Add domain (e.g. *.corp.bank)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="custom-domain-add-btn" type="button" class="mini-btn">Add</button>
+      </div>
+      <p id="custom-domain-error" class="domain-error" hidden></p>
+      <ul id="custom-domain-list" class="custom-domain-list" aria-label="Custom Blackout Domains"></ul>
+    </section>
+
+    <!-- Daemon Bearer Auth Token -->
+    <section class="glass-card auth-card" aria-label="Daemon Auth Token">
+      <div class="card-row auth-header">
+        <span class="card-label">Daemon Auth Token</span>
+        <span id="auth-token-badge" class="token-badge">Not set</span>
+      </div>
+      <div class="auth-input-row">
+        <input
+          id="auth-token-input"
+          type="password"
+          class="token-input"
+          placeholder="Paste per-boot daemon token…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="auth-token-save-btn" type="button" class="mini-btn">Save</button>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <footer class="actions">
+      <button id="open-skydive-btn" type="button" class="primary-btn">
+        Open Skydive
+      </button>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

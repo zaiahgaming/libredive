@@ -1,0 +1,47 @@
+{
+  "commit": "ac76f1c",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "acts": {
+    "act1_photo_studio": {
+      "sliderValues": [
+        0,
+        8,
+        58,
+        34,
+        46
+      ]
+    },
+    "act2_premiere_dark": {
+      "ok": true
+    },
+    "act3_guide_mode": {
+      "ok": true
+    },
+    "act4_safety_privacy": {
+      "ok": true
+    },
+    "act5_settings_29_providers": {
+      "ok": true
+    },
+    "act6_timeline_drawer": {
+      "ok": true
+    }
+  },
+  "video": {
+    "path": "libredive_demo_reel.mp4",
+    "sizeBytes": 2014343,
+    "durationSec": 70.58,
+    "width": 1440,
+    "height": 900,
+    "codec": "h264",
+    "pixFmt": "yuv420p",
+    "fps": "24/1"
+  },
+  "storyboard": {
+    "path": "libredive_demo_storyboard.png",
+    "sizeBytes": 1043316
+  }
+}

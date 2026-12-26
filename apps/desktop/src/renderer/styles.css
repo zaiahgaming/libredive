@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@libredive/overlay-ui/styles/skydive.css";
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+}
+
+.libredive-window-overlay {
+  pointer-events: none;
+}
+
+.libredive-window-pill,
+.libredive-window-confirm {
+  pointer-events: auto;
+}
+
+.libredive-pill-shell {
+  padding: 14px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.libredive-confirm-shell {
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
